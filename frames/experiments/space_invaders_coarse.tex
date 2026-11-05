@@ -1,0 +1,30 @@
+% Clusters A-D identified by CAR in Space Invaders (layer 4, K = 4), with the
+% descriptions and metrics of the manuscript (Figure 7.15 and Table 7.9).
+\begin{frame}
+  \centering
+  \QualitativeCluster{2cm}{figures/experiments/pictures/space_invaders/qualitative/cluster_3}{D}{Start of the episode.}%
+  \hspace{0.3cm}%
+  \QualitativeCluster{2cm}{figures/experiments/pictures/space_invaders/qualitative/cluster_1}{B}{Middle of the episode.}
+
+  \vspace{0.3cm}
+  \QualitativeCluster{2cm}{figures/experiments/pictures/space_invaders/qualitative/cluster_2}{C}{End of the episode.}%
+  \hspace{0.3cm}%
+  \QualitativeCluster{2cm}{figures/experiments/pictures/space_invaders/qualitative/cluster_0}{A}{The left column is cleared;\\the flying saucer may appear.}
+
+  \vspace{0.4cm}
+  {\small \SpaceInvadersName, layer 4, $K=4$: $\CU = 0.92$, $\AS = 0.69$, $\ACU = 0.61$.\par}
+
+  \note{
+    Voici ces quatre clusters.
+    Ici, la partition suit la progression de l'épisode :
+    le début de la partie, dans le cluster D ;
+    le milieu, dans le cluster B ;
+    la fin, quand il ne reste que quelques envahisseurs, dans le cluster C.
+    Le cluster A isole un comportement précis :
+    l'agent a vidé la colonne de gauche, et se place pour toucher la soucoupe volante
+    qui traverse parfois le haut de l'écran.
+
+    Ces quatre concepts sont très stables d'un substitut à l'autre :
+    l'Adjusted Clustering Universality vaut 0,61.
+  }
+\end{frame}

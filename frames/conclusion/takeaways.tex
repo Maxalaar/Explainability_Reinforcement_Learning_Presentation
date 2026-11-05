@@ -1,0 +1,26 @@
+% What to remember from the thesis (manuscript, Section "Summary of
+% Contributions", subsection "The CAR Method and Its Evaluation"). Same look as
+% the outline frame.
+\begin{frame}
+  \centering
+  \renewcommand{\arraystretch}{2.2}
+  \begin{tabular}{r@{\hspace{0.6cm}}l}
+    {\small\color{black!50} Problem} & {\large Deep RL agents act well, but their strategy stays hidden} \\
+    {\small\color{black!50} Method} & {\large CAR compares the latent clusters of independent surrogates} \\
+    {\small\color{black!50} Result} & {\large Six Atari games: shared, abstract and interpretable clusters} \\
+  \end{tabular}
+
+  \note{
+    Que retenir de cette thèse ?
+    Le problème : les agents entraînés par apprentissage par renforcement profond jouent bien,
+    mais leur stratégie reste cachée dans leur réseau de neurones.
+    La méthode : CAR entraîne plusieurs politiques substituts indépendantes à imiter l'agent,
+    regroupe leurs représentations latentes en clusters, et compare les partitions obtenues.
+    Le résultat : sur six jeux Atari, ces partitions s'accordent,
+    avec une Clustering Universality qui dépasse souvent 0,5 ;
+    elles sont abstraites, puisqu'elles ne se réduisent ni aux observations, ni aux actions,
+    ni à l'architecture ;
+    et elles sont interprétables, comme les situations de jeu que l'on a vues dans Mario Bros.
+    C'est un appui empirique à l'hypothèse de convergence des représentations.
+  }
+\end{frame}

@@ -1,0 +1,33 @@
+% Definition and hypothesis boxes, with the same look as in the manuscript.
+% They are unnumbered: \begin{definition}[options]{Title} ... \end{definition},
+% where the options are tcolorbox options (e.g. equal height group=name).
+
+\tcbset{
+  mydefinition/.style={
+    colback=gray!5,
+    colframe=gray!60,
+    boxrule=0.5pt,
+    arc=3pt,
+    left=6pt,
+    right=6pt,
+    top=4pt,
+    bottom=6pt,
+    fonttitle=\bfseries\small,
+    fontupper=\small,
+    % On slides, text aligned to the left without hyphenation reads better.
+    halign=flush left,
+    before upper={\hyphenpenalty=10000\exhyphenpenalty=10000},
+    coltitle=black
+  },
+  myhypothesis/.style={
+    mydefinition,
+    colback=myred!5,
+    colframe=myred!60
+  }
+}
+
+% Beamer defines its own definition block, replaced by the manuscript one.
+\let\definition\relax
+\let\enddefinition\relax
+\newtcolorbox{definition}[2][]{mydefinition, title={Definition: #2}, #1}
+\newtcolorbox{hypothesis}[2][]{myhypothesis, title={Hypothesis: #2}, #1}

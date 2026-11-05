@@ -1,0 +1,52 @@
+% The two approaches to explainability (manuscript, Section "Explainable
+% Artificial Intelligence"): substitutive explainability replaces the network
+% with an interpretable model, intrinsic explainability examines the network itself.
+% This distinction comes from the taxonomy of the thesis, whose publications are
+% given in the bottom left corner.
+\begin{frame}
+  \centering
+  \source{Taxonomy of explainable RL: JIAF 2024, KES 2026}
+  \begin{tikzpicture}[scale=1.1, every node/.style={transform shape}]
+    % Substitutive: the network is replaced by a decision tree
+    \begin{scope}
+      \ActivatedNetwork{substitutive}{11}{4,5,5,3}
+      \node[font=\large] at (4.3, 2.0) {Substitutive};
+      \draw[->, thick] (4.0, 0) -- (5.0, 0);
+      \begin{scope}[shift={(6.4, 0)}, every node/.style={draw, thick, inner sep=2pt}]
+        \node[circle, minimum size=7pt] (root) at (0, 1.0) {};
+        \node[circle, minimum size=7pt] (left) at (-0.9, 0) {};
+        \node[circle, minimum size=7pt] (right) at (0.9, 0) {};
+        \node[rounded corners=1pt, font=\scriptsize] (leaf-1) at (-1.4, -1.0) {Left};
+        \node[rounded corners=1pt, font=\scriptsize] (leaf-2) at (-0.45, -1.0) {Fire};
+        \node[rounded corners=1pt, font=\scriptsize] (leaf-3) at (0.45, -1.0) {Fire};
+        \node[rounded corners=1pt, font=\scriptsize] (leaf-4) at (1.4, -1.0) {Right};
+        \draw (root) -- (left) (root) -- (right) (left) -- (leaf-1) (left) -- (leaf-2) (right) -- (leaf-3) (right) -- (leaf-4);
+      \end{scope}
+    \end{scope}
+
+    % Intrinsic: the network itself is examined
+    \begin{scope}[shift={(8.9, 0)}]
+      \ActivatedNetwork{intrinsic}{11}{4,5,5,3}
+      \node[font=\large] at (2.25, 2.0) {Intrinsic};
+      % Magnifying glass over the hidden layers
+      \MagnifyingGlass{(2.25, 0)}{0.15cm}{accent}
+    \end{scope}
+  \end{tikzpicture}
+
+  \vspace{0.6cm}
+  {\small Two approaches to explainability.\par}
+
+  \note{
+    Pour expliquer un tel agent, il existe deux grandes approches.
+
+    L'explicabilité substitutive considère que le réseau de neurones est une boîte noire,
+    et qu'il n'y a rien à expliquer à l'intérieur.
+    Elle cherche donc à le remplacer par un modèle directement interprétable,
+    par exemple un arbre de décision qui imite le comportement de l'agent.
+
+    L'explicabilité intrinsèque, elle, suppose que le réseau contient des mécanismes explicables,
+    et que ce qui nous manque, ce sont les bons outils pour les analyser.
+    Elle cherche à expliquer le réseau lui-même, en regardant à l'intérieur.
+    C'est l'approche que j'ai choisie dans cette thèse.
+  }
+\end{frame}

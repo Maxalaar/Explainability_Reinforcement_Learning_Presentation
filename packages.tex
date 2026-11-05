@@ -1,0 +1,43 @@
+% Encoding and font settings: same font as the manuscript.
+\usepackage{fontspec}
+\usefonttheme{serif}
+\setmainfont{Latin Modern Roman}[
+  SmallCapsFont={Latin Modern Roman Caps},
+]
+
+% Typography
+\usepackage{microtype}
+\usepackage{csquotes}
+\usepackage{listofitems}
+
+% Colors and boxes
+\usepackage{xcolor}
+\usepackage{amssymb}
+\usepackage[most]{tcolorbox}
+
+% Tables (the taxonomy of the manuscript is a tabularray table)
+\usepackage{tabularray}
+\usepackage{varwidth}
+
+% Graphics and schemas
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, fit, calc, backgrounds, matrix, decorations.pathreplacing, shapes.callouts}
+
+% Plots
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots, fillbetween}
+\pgfplotsset{compat=1.18}
+
+% PlotNeuralNet (https://github.com/HarisIqbal88/PlotNeuralNet), vendored from
+% the manuscript, for the architecture of the surrogate policies. Its layer
+% styles overwrite the plain TeX \fill macro, saved and restored here. Its
+% styles are loaded by name: their folder is on the TeX search path, set in
+% .latexmkrc.
+\usetikzlibrary{3d}
+\let\originalfill\fill
+\input{styles/plotneuralnet/init}
+\let\fill\originalfill
+
+% Videos (played by pdfpc; other viewers show the poster image)
+\usepackage{multimedia}

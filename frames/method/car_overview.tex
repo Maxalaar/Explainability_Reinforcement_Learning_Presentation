@@ -1,0 +1,200 @@
+% Figure 6.1 of the manuscript (figures/clustering_agent_representations/illustration_method.tex),
+% without its three explanatory sentences (given orally), its highlighting and
+% its glossary links; the encoder that gives the projection labels the dashed arrow.
+% The publication of the method is given in the bottom left corner.
+\begin{frame}
+  \centering
+  \source{CAR: KES 2026}
+  \resizebox{!}{0.76\textheight}{
+    \begin{tikzpicture}
+        \node (observation) [minimum height=1.5cm, minimum width=2.5cm, align=center] at (0, 0) {Observation \\ \large $o$};
+
+        \node[draw, rectangle, text centered, minimum height=1cm, minimum width=2.5cm, align=center, rounded corners=0.2cm] (policy) at ($(observation) + (3cm, 1.35cm)$) {\scalebox{2}{$\InitialPolicy$}};
+
+        \node[align=center] (policy_text) at ($(policy) + (0, 1cm)$) {Initial Policy};
+
+        \node[draw, rectangle, text centered, minimum height=1cm, minimum width=2.5cm, align=center, rounded corners=0.2cm] (surrogate_policy) at ($(observation) + (3cm, -1.35cm)$) {\scalebox{2}{$\SurrogatePolicy{}$}};
+
+        \node[align=center] (surrogate_policy_text) at ($(surrogate_policy) + (0, 1cm)$) {Surrogate Policy};
+
+        \draw[->] (observation) |- (policy);
+        \draw[->] (observation) |- (surrogate_policy);
+
+        \def\B{4};
+        \def\S{5};
+        \def\Bs{1.0};
+        \def\Ss{1.25};
+        \def\xmax{\S+3.2*\Ss};
+
+        \begin{axis}[
+            name=policy_distribution,
+            at={($(policy) + (5cm, 0cm)$)},
+            anchor=center,
+            every axis plot post/.append style={
+                mark=none,domain={-0.05*(\xmax)}:{1.08*\xmax},samples=\numberOfSamplesToPlotCurve,smooth
+            },
+            xmin=0,
+            xmax=\xmax,
+            ymin=0,
+            ymax={1.1*gauss(\B,\B,\Bs)},
+            axis lines=middle,
+            axis line style=thick,
+            enlargelimits=upper, % extend the axes a bit to the right and top
+            ticks=none,
+            x=0.5cm,
+            y=5cm,
+            scale=0.7,
+            xlabel={$\ActionSet$},
+            xlabel style={at={(axis description cs:0.85,0.2)}, anchor=west},
+            % ylabel={probability},
+            ylabel style={at={(axis description cs:0,1.02)},anchor=south},
+            title={action distribution},
+            title style={at={(axis description cs:0.5,-0.15)},anchor=north},
+        ]
+
+        % PLOTS
+        \addplot[name path=A,thick, mygreen] {gauss(x,\B,\Bs)} node[pos=0.5, above, xshift=-0.8cm, yshift=-0.2cm] {$\InitialPolicy\textcolor{black}{(o)}$};
+        \end{axis}
+
+        \begin{axis}[
+            name=surrogate_policy_distribution,
+            at={($(surrogate_policy) + (5cm, 0cm)$)},
+            anchor=center,
+            every axis plot post/.append style={
+                mark=none,domain={-0.05*(\xmax)}:{1.08*\xmax},samples=\numberOfSamplesToPlotCurve,smooth
+            },
+            xmin=0,
+            xmax=\xmax,
+            ymin=0,
+            ymax={1.1*gauss(\B,\B,\Bs)},
+            axis lines=middle,
+            axis line style=thick,
+            enlargelimits=upper, % extend the axes a bit to the right and top
+            ticks=none,
+            x=0.5cm,
+            y=5cm,
+            scale=0.7,
+            xlabel={$\ActionSet$},
+            xlabel style={at={(axis description cs:0.85,0.2)}, anchor=west},
+            % ylabel={probability},
+            ylabel style={at={(axis description cs:0,1.02)},anchor=south},
+            title={action distribution},
+            title style={at={(axis description cs:0.5,-0.15)},anchor=north},
+        ]
+
+        % PLOTS
+        \addplot[name path=B,thick,myred] {gauss(x,\S,\Ss)} node[pos=0.5, above, xshift=1.2cm, yshift=-0.3cm] {$\SurrogatePolicy{}\textcolor{black}{(o)}$};
+        \end{axis}
+
+        \draw[->] (policy) -- ($(policy_distribution.west) + (-0.2cm, 0)$);
+        \draw[->] (surrogate_policy) -- ($(surrogate_policy_distribution.west) + (-0.2cm, 0)$);
+
+        \begin{axis}[
+            name=distribution_match,
+            at={(13.5cm, 0cm)},
+            anchor=center,
+            every axis plot post/.append style={
+                mark=none,domain={-0.05*(\xmax)}:{1.08*\xmax},samples=\numberOfSamplesToPlotCurve,smooth
+            },
+            xmin=0,
+            xmax=\xmax,
+            ymin=0,
+            ymax={1.1*gauss(\B,\B,\Bs)},
+            axis lines=middle,
+            axis line style=thick,
+            enlargelimits=upper, % extend the axes a bit to the right and top
+            ticks=none,
+            x=0.5cm,
+            y=5cm,
+            scale=0.8,
+            xlabel={$\ActionSet$},
+            xlabel style={at={(axis description cs:0.85,0.2)}, anchor=west},
+            % ylabel={probability},
+            ylabel style={at={(axis description cs:0,1.02)},anchor=south},
+            title={\shortstack{difference between \\[0.08cm] distributions}},
+            title style={at={(axis description cs:0.5,-0.15)},anchor=north},
+        ]
+
+        % PLOTS
+        \addplot[name path=A,thick,mygreen] {gauss(x,\B,\Bs)} node[pos=0.5, above, xshift=-0.8cm, yshift=-0.2cm] {$\InitialPolicy\textcolor{black}{(o)}$};
+        \addplot[name path=B,thick,myred] {gauss(x,\S,\Ss)} node[pos=0.5, above, xshift=1.2cm, yshift=-0.3cm] {$\SurrogatePolicy{}\textcolor{black}{(o)}$};
+
+        \addplot[opacity=0.2] fill between[of=A and B, soft clip={domain=0:15}];
+        \end{axis}
+
+
+        \draw[->] ($(policy_distribution.east) + (0.2cm, 0)$) -- ($(policy_distribution.east) + (0.5cm, 0)$) |- ($(distribution_match.west) + (-0.2cm, 0)$);
+        \draw[->] ($(surrogate_policy_distribution.east) + (0.2cm, 0)$) -- ($(surrogate_policy_distribution.east) + (0.5cm, 0)$) |- ($(distribution_match.west) + (-0.2cm, 0)$);
+
+        \begin{scope}[xshift=8cm, yshift=-5cm, scale=0.8, transform shape]
+            \node[draw, minimum width=4cm, minimum height=4cm] (box_2) at (0, 0) {};
+
+            \begin{scope}
+                \clip (box_2.south west) rectangle (box_2.north east);
+
+                \node[draw, dashed, minimum width=1.5cm, circle, minimum height=1.5cm] (circle_1) at (-1.25cm, -1.25cm) {};
+
+                \node[draw, dashed, minimum width=1.5cm, circle, minimum height=1.5cm] (circle_2) at (0cm, 1.75cm) {};
+
+                \node[draw, dashed, minimum width=1.5cm, circle, minimum height=1.5cm] (circle_3) at (1.75cm, 0cm) {};
+            \end{scope}
+
+            \foreach \x/\y in {
+                -1.5/-0.75,
+                -1.25/-1.5,
+                -1/-1.75,
+                -1.75/-1.25,
+                -0.75/-1.25,
+                -1/-1,
+                0.5/1.5,
+                -0.25/1.25,
+                0.0/1.50,
+                -0.5/1.5,
+                0/1.25,
+                1.5/-0.5,
+                1.5/0.5,
+                1.25/0.25,
+                1.5/0,
+                1.25/-0.25
+            }
+            {
+                \node[] (p1) at (\x cm,\y cm) {\textcolor{myblue}{$\times$}};
+            }
+        \end{scope}
+        \draw[->, dashed, preaction={draw=white,line width=6pt}] (surrogate_policy) |- node[pos=0.25, left] {$\SurrogateEncoder$} ($(box_2.west) + (-0.2cm, 0)$);
+
+
+
+        \node[align=center] at ($(box_2.south) + (0, -0.3cm)$) {Latent space $\LatentSet{}$ of $\SurrogatePolicy{}$};
+    \end{tikzpicture}
+  }
+
+  \vspace{0.3cm}
+  {\small Illustration of the Clustering Agent Representation method.\par}
+
+  \note{
+    Pour appliquer ce critère, il faut plusieurs réseaux entraînés indépendamment.
+    C'est ce que fait la méthode que je propose, CAR, pour Clustering Agent Representation.
+    En apprentissage supervisé, c'est simple. En apprentissage par renforcement, non :
+    deux agents entraînés séparément peuvent trouver des stratégies différentes,
+    et on ne saurait plus si les différences viennent des représentations ou des stratégies.
+
+    On part donc d'un agent déjà entraîné, la politique initiale, en vert.
+    On entraîne plusieurs réseaux, les politiques substituts, en rouge,
+    à reproduire son comportement par imitation : pour chaque observation,
+    la distribution d'actions du substitut doit être la plus proche possible
+    de celle de la politique initiale.
+
+    Tous les substituts ont la même architecture, encodeur puis décodeur,
+    mais ils sont entraînés indépendamment, à partir d'initialisations aléatoires différentes.
+    Une fois un substitut entraîné, on extrait ses clusters comme on l'a vu au début :
+    on projette les observations dans son espace latent grâce à son encodeur,
+    et on regroupe automatiquement les points en clusters.
+    Les observations sont les mêmes pour tous les substituts :
+    on peut donc comparer leurs partitions, c'est la base de l'évaluation.
+
+    Attention : malgré le nom, ce n'est pas de l'explicabilité substitutive.
+    Les substituts restent des réseaux de neurones : ils ne simplifient rien,
+    ils fournissent plusieurs réalisations indépendantes de la même politique.
+  }
+\end{frame}

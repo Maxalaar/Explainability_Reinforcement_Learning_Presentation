@@ -1,0 +1,58 @@
+% CU, AS and ACU of Space Invaders as a function of the layer depth
+% (manuscript, Appendix "Additional Results", section Space Invaders; extracted
+% by scripts/experiments_data.py), as for Mario Bros, whose frame defines the
+% styles: the selected layer 4 shaded.
+\begin{frame}
+  \centering
+  \begin{tikzpicture}
+    \begin{groupplot}[
+      group style={group size=3 by 1, horizontal sep=1.3cm},
+      experiment curves, xmin=1, xmax=6, xtick={1,...,6},
+      xticklabels={1, 2, 3, 4, 5, 6a}, xlabel={Layer},
+    ]
+      \nextgroupplot[title={$\CU$}, ymin=0, ymax=1]
+      \begin{pgfonlayer}{axis background}\fill[selected layer] (axis cs:3.6,0) rectangle (axis cs:4.4,1);\end{pgfonlayer}
+      \addplot[name path=upper, draw=none, forget plot] table[x=x, y expr=\thisrow{cu}+\thisrow{cu_std}] {figures/experiments/space_invaders_depth.data};
+      \addplot[name path=lower, draw=none, forget plot] table[x=x, y expr=\thisrow{cu}-\thisrow{cu_std}] {figures/experiments/space_invaders_depth.data};
+      \addplot[detailed environment spread] fill between[of=upper and lower];
+      \addplot[reference trend, domain=1:6, samples=2] {\TrendCU};
+      \addplot[detailed environment curve] table[x=x, y=cu] {figures/experiments/space_invaders_depth.data};
+
+      \nextgroupplot[title={$\AS$}, ymin=0, ymax=1]
+      \begin{pgfonlayer}{axis background}\fill[selected layer] (axis cs:3.6,0) rectangle (axis cs:4.4,1);\end{pgfonlayer}
+      \addplot[name path=upper, draw=none, forget plot] table[x=x, y expr=\thisrow{as}+\thisrow{as_std}] {figures/experiments/space_invaders_depth.data};
+      \addplot[name path=lower, draw=none, forget plot] table[x=x, y expr=\thisrow{as}-\thisrow{as_std}] {figures/experiments/space_invaders_depth.data};
+      \addplot[detailed environment spread] fill between[of=upper and lower];
+      \addplot[reference trend, domain=1:6, samples=2] {\TrendAS};
+      \addplot[detailed environment curve] table[x=x, y=as] {figures/experiments/space_invaders_depth.data};
+
+      \nextgroupplot[title={$\ACU$}, ymin=-0.2, ymax=1]
+      \begin{pgfonlayer}{axis background}\fill[selected layer] (axis cs:3.6,-0.2) rectangle (axis cs:4.4,1);\end{pgfonlayer}
+      \addplot[name path=upper, draw=none, forget plot] table[x=x, y expr=\thisrow{acu}+\thisrow{acu_std}] {figures/experiments/space_invaders_depth.data};
+      \addplot[name path=lower, draw=none, forget plot] table[x=x, y expr=\thisrow{acu}-\thisrow{acu_std}] {figures/experiments/space_invaders_depth.data};
+      \addplot[detailed environment spread] fill between[of=upper and lower];
+      \addplot[reference trend, domain=1:6, samples=2] {\TrendACU};
+      \addplot[detailed environment curve] table[x=x, y=acu] {figures/experiments/space_invaders_depth.data};
+    \end{groupplot}
+  \end{tikzpicture}
+
+  \vspace{0.3cm}
+  {\small \SpaceInvadersName: mean $\pm$ std over $K \in [2, 20]$ in blue, trend of the six environments dashed.\par}
+
+  \note{
+    Même analyse pour Space Invaders, le jeu qui nous a servi d'exemple dans la méthode.
+    Ici, le réseau n'a qu'une couche cachée après la partie convolutive : la couche 6a.
+
+    La Clustering Universality est la plus haute à la deuxième couche, 0,81,
+    puis descend jusqu'à 0,49 à la dernière.
+    L'Abstraction Score monte régulièrement, de 0,28 à 0,74 :
+    les premières couches restent proches des observations.
+    Comme pour Mario Bros, les couches 4 et 5 sont identiques,
+    la couche 5 n'étant que l'aplatissement de la couche 4.
+
+    L'Adjusted Clustering Universality est presque nulle à la première couche,
+    et atteint son maximum, 0,35, à la quatrième couche convolutive :
+    c'est la couche retenue pour Space Invaders.
+    Les deux jeux suivent la même tendance que l'ensemble des six jeux, en pointillés.
+  }
+\end{frame}

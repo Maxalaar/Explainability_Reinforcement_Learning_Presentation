@@ -1,0 +1,53 @@
+% Reinforcement learning loop, figure removed from the manuscript
+% (figures/reinforcement_learning/reinforcement_learning_loop.tex, version of commit 3c0b462).
+\begin{frame}
+  \centering
+  \resizebox{0.75\textwidth}{!}{
+    \begin{tikzpicture}
+        % Nodes
+        \node[draw, circle, align=center] (policy) at (-5, 0) {\scalebox{2}{$\pi$} \\ Policy};
+        \node[draw, circle, align=center] (environment) at (0, 0) {\large Environment};
+
+        % Arrows with labels
+        \draw[->, bend left=20] (policy) to node[above, font=\small, align=center] (action) {Action} (environment);
+        \draw[->, bend left=20] (environment) to node[below, font=\small, align=center] (observation) {Observation} (policy);
+
+        % Agent
+        \node[draw, rectangle, fit=(policy)(action)(observation), inner sep=0.1cm, dashed, rounded corners=0.3cm] (agent_box) {};
+        \node[] (agent_label) at ($(agent_box.north) + (0, 0.3cm)$) {Agent};
+
+        % RL Algorithm
+        \node[draw, rectangle, fit=(agent_box)(agent_label), inner sep=0.1cm, rounded corners=0.3cm] (rl_algorithm_box) {};
+        \node[] (rl_algorithm_label) at ($(rl_algorithm_box.north) + (0, 0.3cm)$) {RL Algorithm};
+
+        % Reward
+        \coordinate (top_environment) at ($(environment.north) + (0, 0.2cm)$);
+        \coordinate (point_rl_algorithm_box) at (rl_algorithm_box.east |- top_environment);
+        \draw[->] (environment.north) -- (top_environment) -- node[above, font=\small] {Reward} (point_rl_algorithm_box);
+    \end{tikzpicture}
+  }
+
+  \vspace{0.3cm}
+  {\small Reinforcement learning loop.\par}
+
+  \note{
+    Comment fonctionne l'apprentissage par renforcement ?
+    Jusqu'ici, pour entraîner un réseau, on connaissait la bonne réponse y pour chaque exemple.
+    Mais comment apprendre à jouer, à conduire ou à raisonner,
+    quand personne ne connaît la bonne action ?
+    On n'a plus de bonne réponse, seulement une récompense.
+
+    L'apprentissage par renforcement est le cadre dans lequel on entraîne des agents.
+    Un agent interagit avec un environnement.
+    À chaque pas de temps, sa politique, pi, reçoit une observation et choisit une action.
+    L'action modifie l'environnement, qui renvoie une nouvelle observation.
+
+    L'environnement renvoie aussi une récompense.
+    Cette récompense ne va pas à l'agent : elle va à l'algorithme d'apprentissage par renforcement,
+    qui englobe l'agent et s'en sert pour mettre à jour sa politique.
+    L'objectif est que l'agent apprenne un comportement qui maximise
+    la somme des récompenses qu'il reçoit au cours du temps.
+    On ne lui dit jamais quelle est la bonne action :
+    il découvre lui-même sa stratégie, par essais et erreurs.
+  }
+\end{frame}

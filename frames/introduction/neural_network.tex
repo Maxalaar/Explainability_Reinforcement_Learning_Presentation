@@ -1,0 +1,113 @@
+% Figure of the manuscript (figures/deep_learning/general_architecture_multilayer_perceptron.tex).
+\begin{frame}
+  \centering
+  \resizebox{0.85\textwidth}{!}{
+        \begin{tikzpicture}[
+            x=0.52cm, y=0.52cm,
+            neuron/.style={circle, draw, minimum size=9pt, inner sep=0pt},
+            arr/.style={-{Stealth[length=3pt, width=2.5pt]}},
+        ]
+
+        %% ── Layers ─────────────────────────────────────────────────────────────────
+        \foreach \lx/\idx in {-9/1, -5/2, -2/3, 2/4, 5/5, 9/6}{
+        \foreach \ly/\jdx in {4/1, 2/2, -2/3, -4/4}{
+            \node[neuron] (L\idx N\jdx) at (\lx,\ly) {};
+        }
+        \draw[dotted, thick] (\lx, 0.75) -- (\lx, -0.75);
+        }
+
+        %% Layer labels (1 unit above top neuron)
+        \node[font=\scriptsize] at (-9,  5.2) {Layer $0$};
+        \node[font=\scriptsize] at (-5,  5.2) {Layer $1$};
+        \node[font=\scriptsize] at (-2,  5.2) {Layer $l{-}1$};
+        \node[font=\scriptsize] at ( 2,  5.2) {Layer $l$};
+        \node[font=\scriptsize] at ( 5,  5.2) {Layer $L{-}1$};
+        \node[font=\scriptsize] at ( 9,  5.2) {Layer $L$};
+
+        %% ── Fully-connected pairs ───────────────────────────────────────────────────
+        \foreach \i in {1,...,4}{
+        \foreach \j in {1,...,4}{
+            \draw[arr] (L1N\i) -- (L2N\j);
+            \draw[arr] (L3N\i) -- (L4N\j);
+            \draw[arr] (L5N\i) -- (L6N\j);
+        }
+        }
+
+        %% ── Horizontal dots between layer groups ────────────────────────────────────
+        \draw[dotted, thick] (-4, 0) -- (-3, 0);
+        \draw[dotted, thick] ( 3, 0) -- ( 4, 0);
+
+        %% ── Input vector ────────────────────────────────────────────────────────────
+        \node (iv0) at (-12.5,  2.4) {$x_1$};
+        \node (iv1) at (-12.5,  1.2) {$x_2$};
+        \node (iv2) at (-12.5,  0.0) {$\vdots$};
+        \node (iv3) at (-12.5, -1.2) {$x_{n_0-1}$};
+        \node (iv4) at (-12.5, -2.4) {$x_{n_0}$};
+
+        \draw (-13.25, 2.8) -- (-13.5, 2.8) -- (-13.5,-2.8) -- (-13.25,-2.8);
+        \draw (-11.75, 2.8) -- (-11.5, 2.8) -- (-11.5,-2.8) -- (-11.75,-2.8);
+
+        \node[align=center, font=\scriptsize] at (-12.5, 4.3)
+        {Input\\vector $\vect{x}$};
+
+        \draw[arr] (iv0.east) -- (L1N1);
+        \draw[arr] (iv1.east) -- (L1N2);
+        \draw[arr] (iv3.east) -- (L1N3);
+        \draw[arr] (iv4.east) -- (L1N4);
+
+        %% ── Output vector ───────────────────────────────────────────────────────────
+        \node (ov0) at (12.5,  2.4) {$\hat{y}_1$};
+        \node (ov1) at (12.5,  1.2) {$\hat{y}_2$};
+        \node (ov2) at (12.5,  0.0) {$\vdots$};
+        \node (ov3) at (12.5, -1.2) {$\hat{y}_{n_L-1}$};
+        \node (ov4) at (12.5, -2.4) {$\hat{y}_{n_L}$};
+
+        \draw (11.75, 2.8) -- (11.5, 2.8) -- (11.5,-2.8) -- (11.75,-2.8);
+        \draw (13.25, 2.8) -- (13.5, 2.8) -- (13.5,-2.8) -- (13.25,-2.8);
+
+        \node[align=center, font=\scriptsize] at (12.5, 4.3)
+        {Model's\\prediction $\hat{\vect{y}}$};
+
+        \draw[arr] (L6N1) -- (ov0.west);
+        \draw[arr] (L6N2) -- (ov1.west);
+        \draw[arr] (L6N3) -- (ov3.west);
+        \draw[arr] (L6N4) -- (ov4.west);
+
+        %% ── Bottom braces ───────────────────────────────────────────────────────────
+
+        % Input layer brace
+        \draw[decorate, decoration={brace, amplitude=4pt, mirror}]
+            (-9.8, -5.2) -- (-8.2, -5.2)
+            node[midway, below=6pt, font=\scriptsize, align=center]
+            {Input\\layer};
+
+        % Hidden layers brace
+        \draw[decorate, decoration={brace, amplitude=4pt, mirror}]
+            (-5.8, -5.2) -- (5.8, -5.2)
+            node[midway, below=6pt, font=\scriptsize, align=center]
+            {Hidden layers};
+
+        % Output layer brace
+        \draw[decorate, decoration={brace, amplitude=4pt, mirror}]
+            (8.2, -5.2) -- (9.8, -5.2)
+            node[midway, below=6pt, font=\scriptsize, align=center]
+            {Output\\layer};
+
+        \end{tikzpicture}
+  }
+
+  \vspace{0.4cm}
+  {\small Architecture of a multilayer perceptron.\par}
+
+  \note{
+    Un réseau de neurones artificiels, c'est une suite de couches de neurones.
+    En entrée, un vecteur : par exemple les pixels d'une image.
+    Chaque neurone d'une couche reçoit les sorties de tous les neurones de la couche précédente,
+    les combine, et transmet le résultat à la couche suivante.
+    En sortie, la prédiction du modèle.
+    Ces combinaisons ne sont pas programmées à la main :
+    elles sont apprises à partir de données.
+    Entre l'entrée et la sortie, les couches cachées : c'est là que le réseau
+    construit ses propres représentations de l'information.
+  }
+\end{frame}

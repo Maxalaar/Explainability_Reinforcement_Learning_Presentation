@@ -1,0 +1,57 @@
+% ================================================================
+%  plot_ellipse.tex — Reusable macro to draw a confidence ellipse
+%
+%  \plotEllipse[<options>]{cx}{cy}{angle}{rx}{ry}
+%
+%  Options (all optional):
+%    color       : stroke color              (default: black)
+%    width       : line width                (default: very thick)
+%    fill        : fill color; none=no fill  (default: none)
+%    fillopacity : fill opacity [0..1]       (default: 0.12)
+%
+%  WHY \edef ON THE WHOLE CALL: pgfplots/TikZ defers \draw commands
+%  inside an axis until \end{axis}. Without \edef, every ellipse
+%  inherits the last assigned macro values (same bug as plot_points).
+%  \edef bakes the current color/width as literal strings.
+%
+%  Example:
+%    \plotEllipse[color=orange]{-3}{1.5}{15}{2.3}{1.2}
+%    \plotEllipse[color=colorA, fill=colorA, fillopacity=0.08]{-3}{1.5}{15}{2.3}{1.2}
+% ================================================================
+\pgfkeys{
+  /plotellipse/.is family, /plotellipse,
+  color/.initial       = black,
+  width/.initial       = very thick,
+  fill/.initial        = none,
+  fillopacity/.initial = 0.12,
+}
+
+\newcommand{\plotEllipse}[6][]{%
+  \pgfkeys{/plotellipse, #1}%
+  \pgfkeysgetvalue{/plotellipse/color}      {\peColor}%
+  \pgfkeysgetvalue{/plotellipse/width}      {\peWidth}%
+  \pgfkeysgetvalue{/plotellipse/fill}       {\peFill}%
+  \pgfkeysgetvalue{/plotellipse/fillopacity}{\peFillOp}%
+  \def\peNone{none}%
+  \ifx\peFill\peNone
+    \edef\peDoEllipse{%
+      \noexpand\draw[\peColor, \peWidth,
+        rotate around={#4:(#2,#3)}]
+        (#2,#3) ellipse (#5cm and #6cm);%
+    }%
+    \peDoEllipse
+  \else
+    \edef\peDoFill{%
+      \noexpand\fill[\peFill, opacity=\peFillOp,
+        rotate around={#4:(#2,#3)}]
+        (#2,#3) ellipse (#5cm and #6cm);%
+    }%
+    \edef\peDoStroke{%
+      \noexpand\draw[\peColor, \peWidth,
+        rotate around={#4:(#2,#3)}]
+        (#2,#3) ellipse (#5cm and #6cm);%
+    }%
+    \peDoFill
+    \peDoStroke
+  \fi
+}

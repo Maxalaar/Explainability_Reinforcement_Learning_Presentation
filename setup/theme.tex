@@ -1,0 +1,63 @@
+% Bare theme: white background, no frame title, no navigation, only the frame
+% number in the bottom right corner.
+
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{normal text}{fg=black}
+\setbeamercolor{structure}{fg=black}
+\setbeamercolor{alerted text}{fg=accent}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{frametitle}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{itemize items}{\textbullet}
+
+\setbeamerfont{frame number}{size=\scriptsize}
+\setbeamercolor{frame number}{fg=black!50}
+% Beamer puts the content of a centered frame slightly above the middle (more
+% space below than above); here it is exactly in the middle.
+\makeatletter
+\define@key{beamerframe}{c}[true]{%
+  \beamer@frametopskip=0pt plus 1fill\relax%
+  \beamer@framebottomskip=0pt plus 1fill\relax%
+  \beamer@frametopskipautobreak=0pt plus .5\paperheight\relax%
+  \beamer@framebottomskipautobreak=0pt plus .5\paperheight\relax%
+}
+
+% The frame number, out of the number of main frames, takes no height, so that
+% the content of a frame is vertically centered on the whole page. The bonus
+% frames, after \appendix, keep counting but show no total.
+\setbeamertemplate{footline}{%
+  \hbox to \paperwidth{%
+    \hfill
+    \smash{\raisebox{2.5mm}{\usebeamerfont{frame number}\usebeamercolor[fg]{frame number}\insertframenumber\ifbeamer@inappendix\else\,/\,\insertmainframenumber\fi}}%
+    \hspace*{3mm}%
+  }%
+}
+\makeatother
+
+% Source of an external figure or video, in the bottom left corner.
+\newcommand{\source}[1]{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=south west, font=\tiny, text=black!50]
+      at ($(current page.south west) + (3mm, 1.8mm)$) {#1};
+  \end{tikzpicture}%
+}
+
+% Frame that announces a part of the presentation: its number in small gray
+% letters, and its title. Usage: \PartFrame[speaker note]{number}{title}.
+\newcommand{\PartFrame}[3][]{%
+  \begin{frame}
+    \centering
+    {\small\color{black!50} Part #2\par}
+    \vspace{0.3cm}
+    {\LARGE #3\par}
+    \note{#1}
+  \end{frame}
+}
+
+% Frame that announces the conclusion: same look as a part frame, without number.
+\newcommand{\ConclusionFrame}{%
+  \begin{frame}
+    \centering
+    {\LARGE Conclusion\par}
+  \end{frame}
+}

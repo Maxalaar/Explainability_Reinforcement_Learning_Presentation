@@ -1,0 +1,33 @@
+% The six Atari environments of the experiments (manuscript, Figure 7.1,
+% figures/experiments/environments.tex).
+\newcommand{\EnvironmentImage}[2]{%
+  \begin{minipage}[t]{3.2cm}
+    \centering
+    \includegraphics[height=2.6cm]{figures/experiments/environments/#1.png}\par
+    \vspace{1mm}{\small #2}
+  \end{minipage}%
+}
+
+\begin{frame}
+  \centering
+  \EnvironmentImage{breakout}{\BreakoutName}\hspace{0.6cm}%
+  \EnvironmentImage{mario_bros}{\MarioBrosName}\hspace{0.6cm}%
+  \EnvironmentImage{ms_pacman}{\MsPacManName}
+
+  \vspace{0.4cm}
+  \EnvironmentImage{pong}{\PongName}\hspace{0.6cm}%
+  \EnvironmentImage{space_invaders}{\SpaceInvadersName}\hspace{0.6cm}%
+  \EnvironmentImage{surround}{\SurroundName}
+
+  \vspace{0.4cm}
+  {\small The six Atari environments of the experiments.\par}
+
+  \note{
+    J'ai évalué CAR sur six jeux Atari, un banc d'essai standard en apprentissage par renforcement,
+    qui offre des tâches variées.
+    Pour chaque jeu, un agent initial est entraîné avec PPO.
+    Trois politiques substituts sont ensuite entraînées indépendamment à l'imiter.
+    Enfin, vingt mille observations sont projetées dans l'espace latent de chaque substitut,
+    à chaque couche analysée, et partitionnées par k-means, avec un nombre de clusters de deux à vingt.
+  }
+\end{frame}

@@ -1,0 +1,103 @@
+% Figure 6.2 of the manuscript
+% (figures/clustering_agent_representations/surrogate_policy_architecture.tex),
+% without its highlighting and the embedding vector below it. It opens the part,
+% before the surrogate policies: the network is that of the agent, the initial
+% policy (green, as in the illustration of CAR), instead of a surrogate policy.
+\begin{frame}
+  \centering
+  \resizebox{0.85\textwidth}{!}{
+    \begin{tikzpicture}[x=3cm,y=1cm]
+    \large
+    \readlist\Nnod{4,5,6,5,3}
+    \def\nstyle{1}
+    \tikzset{
+    node 1/.style={thick,circle,draw,minimum size=18,inner sep=0.5,outer sep=0.6},
+    }
+
+    \foreachitem \N \in \Nnod{
+        \def\lay{\Ncnt}
+        \pgfmathsetmacro\prev{int(\Ncnt-1)}
+        \foreach \i [evaluate={\y=\N/2-\i+0.5; \x=\lay; \n=\nstyle;}] in {1,...,\N}{ % loop over nodes
+            \ifboolexpr{test {\ifnumcomp{\lay}{=}{3}}}
+            {
+                \node[node \n,outer sep=0.6] (N\lay-\i) at (\x,\y) {\textcolor{myblue}{$h^{(\lay)}_{\i}$}};
+            }
+            {
+                \node[node \n,outer sep=0.6] (N\lay-\i) at (\x,\y) {};
+            }
+
+            \ifnum\lay>1
+            \foreach \j in {1,...,\Nnod[\prev]}{ % loop over nodes in previous layer
+                \draw[] (N\prev-\j) -- (N\lay-\i);
+            }
+            \fi
+        }
+    }
+
+    \coordinate (policy_top_margin) at ($(N3-1) + (0, 1.3cm)$);
+    \node[draw, rectangle, fit=(N1-1)(N3-6)(N5-1)(policy_top_margin), inner sep=0.25cm, dashed, rounded corners=0.3cm, color=mygreen] (policy) {};
+      \node[] (policy_label) at ($(policy.north) + (0, 0.5cm)$) {\scalebox{2.5}{$\InitialPolicy$}};
+
+    % Encoder box: encloses the layers up to and including the embedding
+    \node[draw, dashed, rounded corners=0.15cm, color=myblue, fit=(N1-1)(N1-4)(N3-1)(N3-6), inner sep=0.15cm] (encoder_box) {};
+    \node[align=center] (encoder_label) at ($(encoder_box.north) + (0, 0.5cm)$) {\scalebox{1.5}{$\SurrogateEncoder$}};
+
+    % Decoder box: encloses the embedding and the layers up to the output
+    \node[draw, dashed, rounded corners=0.15cm, color=black, fit=(N3-1)(N3-6)(N5-1), inner sep=0.15cm] (decoder_box) {};
+    \node[align=center] (decoder_label) at ($(decoder_box.north) + (0, 0.5cm)$) {\scalebox{1.5}{$f_{dec}$}};
+
+    % Observation
+    \node[minimum height=1cm, minimum width=1cm] (observation_1) at ($(N1-1) + (-1.75cm, 0)$) {\scalebox{1.25}{$o_1$}};
+    \node[minimum height=1cm, minimum width=1cm] (observation_2) at ($(N1-2) + (-1.75cm, 0)$) {\scalebox{1.25}{$o_2$}};
+    \node[minimum height=1cm, minimum width=1cm] (observation_3) at ($(N1-3) + (-1.75cm, 0)$) {\scalebox{1.25}{$o_3$}};
+    \node[minimum height=1cm, minimum width=1cm] (observation_4) at ($(N1-4) + (-1.75cm, 0)$) {\scalebox{1.25}{$o_4$}};
+
+    \node[minimum height=1cm, minimum width=1cm, align=center] (observation_label) at ($(observation_1) + (0, 1.25cm)$) {Observation};
+
+    \draw[thick] (observation_1.north east) -- ($(observation_1.north east) + (-0.1cm, 0)$);
+    \draw[thick] (observation_1.north east) -- (observation_4.south east);
+    \draw[thick] (observation_4.south east) -- ($(observation_4.south east) + (-0.1cm, 0)$);
+
+    \draw[thick] (observation_1.north west) -- ($(observation_1.north west) + (0.1cm, 0)$);
+    \draw[thick] (observation_1.north west) -- (observation_4.south west);
+    \draw[thick] (observation_4.south west) -- ($(observation_4.south west) + (0.1cm, 0)$);
+
+    \draw[->] ($(observation_1.east) + (-0.15cm, 0)$) -- ($(N1-1.west) + (-0.0cm, 0)$);
+    \draw[->] ($(observation_2.east) + (-0.15cm, 0)$) -- ($(N1-2.west) + (-0.0cm, 0)$);
+    \draw[->] ($(observation_3.east) + (-0.15cm, 0)$) -- ($(N1-3.west) + (-0.0cm, 0)$);
+    \draw[->] ($(observation_4.east) + (-0.15cm, 0)$) -- ($(N1-4.west) + (-0.0cm, 0)$);
+
+    % Distribution
+    \node[minimum height=1cm, minimum width=1cm] (distribution_1) at ($(N5-1) + (1.75cm, 0)$) {\scalebox{1.25}{$\ell_1$}};
+    \node[minimum height=1cm, minimum width=1cm] (distribution_2) at ($(N5-2) + (1.75cm, 0)$) {\scalebox{1.25}{$\ell_2$}};
+    \node[minimum height=1cm, minimum width=1cm] (distribution_3) at ($(N5-3) + (1.75cm, 0)$) {\scalebox{1.25}{$\ell_3$}};
+
+    \draw[thick] (distribution_1.north east) -- ($(distribution_1.north east) + (-0.1cm, 0)$);
+    \draw[thick] (distribution_1.north east) -- (distribution_3.south east);
+    \draw[thick] (distribution_3.south east) -- ($(distribution_3.south east) + (-0.1cm, 0)$);
+
+    \draw[thick] (distribution_1.north west) -- ($(distribution_1.north west) + (0.1cm, 0)$);
+    \draw[thick] (distribution_1.north west) -- (distribution_3.south west);
+    \draw[thick] (distribution_3.south west) -- ($(distribution_3.south west) + (0.1cm, 0)$);
+
+    \draw[->] ($(N5-1.east) + (0.0cm, 0)$) -- ($(distribution_1.west) + (0.2cm, 0)$);
+    \draw[->] ($(N5-2.east) + (0.0cm, 0)$) -- ($(distribution_2.west) + (0.2cm, 0)$);
+    \draw[->] ($(N5-3.east) + (0.0cm, 0)$) -- ($(distribution_3.west) + (0.2cm, 0)$);
+
+    \node[minimum height=1cm, minimum width=1cm, align=center] (distribution_label) at ($(distribution_1) + (0, 1.5cm)$) {Parameters \\ for the \\ Distribution};
+
+    \end{tikzpicture}
+  }
+
+  \vspace{0.2cm}
+  {\small Encoder and decoder of the policy network $\InitialPolicy$ of the agent.\par}
+
+  \note{
+    Nous voici dans le cœur de ma contribution.
+    Revenons au réseau de l'agent, sa politique pi.
+    On peut le voir en deux parties.
+    Un encodeur, en bleu, transforme l'observation en une représentation latente, l'embedding.
+    Un décodeur transforme cette représentation en paramètres de la distribution d'actions.
+    C'est la sortie de l'encodeur que l'on va analyser.
+  }
+\end{frame}

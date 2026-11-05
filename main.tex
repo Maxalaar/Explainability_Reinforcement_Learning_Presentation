@@ -1,0 +1,93 @@
+\documentclass[aspectratio=169]{beamer}
+
+% Speaker notes (in French) are hidden by default. To show them on a second
+% screen with pdfpc, uncomment the following line.
+% \setbeameroption{show notes on second screen=right}
+
+\input{packages.tex}
+\input{setup/setup.tex}
+
+\title{Mechanistic Explainability in Reinforcement Learning}
+\author{Maxime Alaarabiou}
+\date{November 23, 2026}
+
+\begin{document}
+
+\input{frames/title.tex}
+\input{frames/outline.tex}
+
+% Part 1: deep learning.
+\PartFrame{1}{Deep Learning}
+\input{frames/introduction/neural_network_publications.tex}
+\input{frames/introduction/function_approximation.tex}
+\input{frames/introduction/neural_network.tex}
+\input{frames/introduction/learning.tex}
+\input{frames/introduction/non_convex_gradient_descents.tex}
+
+% Part 2: reinforcement learning.
+\PartFrame[
+  Parlons maintenant de l'apprentissage par renforcement :
+  ce que c'est, et pourquoi il est devenu central.
+]{2}{Reinforcement Learning}
+\input{frames/introduction/reinforcement_learning.tex}
+\input{frames/introduction/deep_reinforcement_learning_milestones.tex}
+\input{frames/introduction/deep_policy.tex}
+\input{frames/introduction/atari_agent.tex}
+\input{frames/introduction/real_world_agents.tex}
+
+% Part 3: explainability.
+\PartFrame{3}{Explainability}
+\input{frames/introduction/policy_activations.tex}
+\input{frames/introduction/explainability_reasons.tex}
+\input{frames/introduction/explanation.tex}
+\input{frames/introduction/explainability_approaches.tex}
+\input{frames/introduction/latent_projection.tex}
+\input{frames/introduction/concept.tex}
+\input{frames/introduction/latent_space_analysis.tex}
+
+% Part 4: the CAR method.
+\PartFrame{4}{Clustering Agent Representation}
+\input{frames/method/surrogate_policy.tex}
+\input{frames/method/cluster_extraction.tex}
+\input{frames/method/space_invaders_projection.tex}
+\input{frames/method/representation_convergence.tex}
+\input{frames/method/car_overview.tex}
+\input{frames/method/clustering_universality.tex}
+\input{frames/method/abstraction_score.tex}
+\input{frames/method/evaluation_equations.tex}
+
+% Part 5: experiments.
+\PartFrame{5}{Experiments}
+\input{frames/experiments/environments.tex}
+\input{frames/experiments/behavior_reconstruction.tex}
+\input{frames/experiments/surrogate_architecture.tex}
+\input{frames/experiments/curves_depth.tex}
+\input{frames/experiments/curves_clusters.tex}
+\input{frames/experiments/mario_bros_depth.tex}
+\input{frames/experiments/mario_bros_clusters.tex}
+\input{frames/experiments/mario_bros_coarse.tex}
+\input{frames/experiments/mario_bros_fine.tex}
+
+% Conclusion.
+\ConclusionFrame
+\input{frames/conclusion/takeaways.tex}
+\input{frames/conclusion/hypotheses_chain.tex}
+\input{frames/conclusion/contributions.tex}
+\input{frames/conclusion/limitations.tex}
+\input{frames/conclusion/perspectives.tex}
+\input{frames/conclusion/final_remarks.tex}
+
+% Bonus frames, for the questions: numbered after the main frames, without
+% the total (see the footline in setup/theme.tex).
+\appendix
+\input{frames/backup/latent_space_methods.tex}
+\input{frames/experiments/space_invaders_depth.tex}
+\input{frames/experiments/space_invaders_clusters.tex}
+\input{frames/experiments/space_invaders_coarse.tex}
+\input{frames/experiments/space_invaders_fine.tex}
+\input{frames/backup/taxonomy.tex}
+\input{frames/backup/car_pipeline.tex}
+\input{frames/backup/initial_policy_training.tex}
+\input{frames/backup/surrogate_policy_training.tex}
+
+\end{document}

@@ -1,0 +1,65 @@
+% Concept Hypothesis of the manuscript (chapters/latent_space_analysis/
+% concept_hypothesis.tex), without its last sentence, which leads to the next
+% frame (concept structures), and its Figure 3.1 (figures/latent_space_analysis/latent_space.tex).
+\newlength{\lsePanelWd}
+\newlength{\lsePanelHt}
+\newlength{\lsePanelGap}
+\newcommand{\lsePanelWidth}{6cm}
+
+\begin{frame}
+  \centering
+  \begin{minipage}{0.75\textwidth}
+    \begin{hypothesis}{Concept Hypothesis}
+      Neural networks generalize by performing abstraction. Through training,
+      their latent space becomes organized around concepts: task-dependent
+      abstractions that capture regularities relevant to the task.
+    \end{hypothesis}
+  \end{minipage}
+
+  \vspace{0.4cm}
+  \resizebox{!}{0.52\textheight}{
+\begin{tikzpicture}
+
+  \setlength{\lsePanelWd}{\lsePanelWidth}
+  \pgfmathsetlength{\lsePanelHt} {\lsePanelWd * 5  / 6}
+  \pgfmathsetlength{\lsePanelGap}{\lsePanelWd * 0.9}
+
+  % ---- Panel (a) : observed activations (no colour) ----
+  \begin{scope}[xshift=0pt]
+    \begin{axis}[name=axis1, latent embed, width=\lsePanelWd, height=\lsePanelHt]
+      \plotPoints{figures/latent_space_analysis/cluster_a.data}
+      \plotPoints{figures/latent_space_analysis/cluster_b.data}
+      \plotPoints{figures/latent_space_analysis/cluster_c.data}
+    \end{axis}
+    \node[anchor=north, yshift=-6pt] at (axis1.south)
+      {(a) Observed activations};
+  \end{scope}
+
+  % ---- Panel (b) : under the concept hypothesis (coloured) ----
+  \begin{scope}[xshift=\lsePanelGap]
+    \begin{axis}[name=axis2, latent embed, width=\lsePanelWd, height=\lsePanelHt]
+      \plotPoints[color=colorA, mark=*]{figures/latent_space_analysis/cluster_a.data}
+      \plotPoints[color=colorB, mark=square*]{figures/latent_space_analysis/cluster_b.data}
+      \plotPoints[color=colorC, size=2pt, mark=triangle*]{figures/latent_space_analysis/cluster_c.data}
+    \end{axis}
+    \node[anchor=north, yshift=-6pt] at (axis2.south)
+      {(b) Under the concept hypothesis};
+  \end{scope}
+
+\end{tikzpicture}
+  }
+
+  \note{
+    Pour donner un sens à ce nuage, j'introduis la notion de concept.
+    Un concept, c'est une abstraction qui dépend de la tâche :
+    elle capture des régularités dans les entrées qui sont utiles pour prédire la sortie.
+    Pour un agent de Space Invaders, par exemple, \enquote{il reste peu d'ennemis}
+    ou \enquote{un tir arrive sur moi}.
+
+    Toute l'analyse repose sur une hypothèse, que j'appelle l'hypothèse des concepts :
+    les réseaux de neurones généralisent en faisant de l'abstraction,
+    et au cours de l'entraînement, leur espace latent s'organise autour de concepts.
+    À gauche, le nuage tel qu'on l'observe ; à droite, le même nuage,
+    lu sous cette hypothèse : chaque couleur correspond à un concept.
+  }
+\end{frame}

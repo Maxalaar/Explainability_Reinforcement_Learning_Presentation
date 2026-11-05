@@ -1,0 +1,35 @@
+% Table 5.1 of the manuscript
+% (tables/explainability_in_reinforcement_learning/taxonomy_methods.tex),
+% without its table environment, caption and links to the manuscript sections;
+% the frame puts it in a varwidth box, which takes its natural width, to scale it.
+\begin{tblr}{colspec={|Q[c,m]|Q[c,m,4cm]|Q[c,m,7cm]|Q[c,m]|Q[c,m]|Q[c,m]|}}
+    \hline
+    \SetCell[r=2]{c} {\textbf{Explanation \\ Subject}} & \SetCell[r=2]{c} {\textbf{Explanation \\ Form}} & \SetCell[r=2]{c} {\textbf{Explainability \\ Method Family}} & \SetCell[c=3]{} {\textbf{Source of \\ Explanation}} & & \\
+    \hline
+    & & & \rotatebox{-90}{\shortstack{Policy}\hspace*{2mm}} & \rotatebox{-90}{\shortstack{Trajectories}\hspace*{2mm}} & \rotatebox{-90}{\shortstack{Value \\ functions}\hspace*{2mm}} \\
+    \hline
+    \hline
+    \SetCell[r=6]{c} Decision & \SetCell[r=2]{c} {{Policy Model}} & {{\textit{Interpretable policy learning}}} & \scalebox{2}{\checkmark} & & \\
+    \hline
+    & & {{\textit{Policy approximation via interpretable model}}} & \scalebox{2}{\checkmark} & & \\
+    \hline
+    & \SetCell[r=3]{c} {{Saliency Map}} & {\textit{Observation perturbation}} & \scalebox{2}{\checkmark} & & \\
+    \hline
+    & & {\textit{Observation gradient analysis}} & \scalebox{2}{\checkmark} & & \\
+    \hline
+    & & {\textit{Attention-based architecture}} & \scalebox{2}{\checkmark} & & \\
+    \hline
+    & {{Counterfactual}} & {\textit{Latent space usage for counterfactual generation}} & \scalebox{2}{\checkmark} & & \\
+    \hline
+    \hline
+    \SetCell[r=5]{c} Strategy & \SetCell[r=2]{c} {{Agent Trajectory}} & {\textit{Hierarchical decomposition}} & \scalebox{2}{\checkmark} & \scalebox{2}{\checkmark} & \\
+    \hline
+    & & {\textit{Extraction via critic analysis}} & & \scalebox{2}{\checkmark} & \scalebox{2}{\checkmark} \\
+    \hline
+    & {{Trajectory Prediction}} & {\textit{Critic enrichment}} & & & \scalebox{2}{\checkmark} \\
+    \hline
+    & \SetCell[r=2]{c} {{Interaction Model}} & {\textit{Bayesian network learning}} & & \scalebox{2}{\checkmark} & \\
+    \hline
+    & & {{\textit{Latent space usage for MDP generation}}} & \scalebox{2}{\checkmark} & & \\
+    \hline
+\end{tblr}

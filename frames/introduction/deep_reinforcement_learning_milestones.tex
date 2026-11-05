@@ -1,0 +1,42 @@
+% Light version of the deep reinforcement learning timeline of the manuscript
+% (figures/reinforcement_learning/evolution_deep_reinforcement_learning.tex):
+% five milestones, evenly spaced, with the colors of the manuscript and without citations.
+\newcommand{\Milestone}[6]{% x, y, year, name, domain, fill
+  \begin{scope}[on background layer]
+    \draw[thick, dashed] (#1, 0) -- (#1, #2);
+  \end{scope}
+  \node[draw, rounded corners, very thick, fill=#6, text width=3.1cm, minimum height=1.45cm,
+    align=center, font=\small,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}] at (#1, #2)
+    {\textbf{#3}\\ \textbf{#4}\\[1pt] #5};
+}
+
+\begin{frame}
+  \centering
+  \begin{tikzpicture}
+    \draw[thick, -{Stealth[length=3mm]}, line cap=round] (0, 0) -- (13.6, 0);
+    \Milestone{1.5}{1.4}{2013}{Deep Q-Networks}{Atari games}{orange!10}
+    \Milestone{4.0}{-1.4}{2017}{AlphaZero}{Go and chess}{purple!10}
+    \Milestone{6.5}{1.4}{2019}{OpenAI Five}{Dota 2}{red!10}
+    \Milestone{9.0}{-1.4}{2022}{RLHF}{Language models}{yellow!15}
+    \Milestone{11.5}{1.4}{2024}{DeepSeekMath}{Reasoning}{blue!10}
+  \end{tikzpicture}
+
+  \vspace{0.5cm}
+  {\small Milestones of deep reinforcement learning.\par}
+
+  \note{
+    Pourquoi l'apprentissage par renforcement est-il important aujourd'hui ?
+    Il a d'abord fait ses preuves sur les jeux :
+    en 2013, un agent apprend à jouer aux jeux Atari directement à partir des pixels ;
+    en 2017, AlphaZero dépasse les meilleurs humains au go et aux échecs ;
+    en 2019, OpenAI Five bat des joueurs professionnels de Dota 2.
+    Mais il ne s'arrête plus aux jeux.
+    Depuis 2022, il sert à aligner les grands modèles de langage sur les préférences humaines,
+    c'est notamment ce qui a rendu ChatGPT utilisable,
+    et depuis 2024, à améliorer leurs capacités de raisonnement.
+    On le retrouve aussi en robotique ou dans les systèmes de recommandation.
+    L'apprentissage par renforcement n'est plus un sujet de laboratoire :
+    il est au cœur des systèmes d'IA que nous utilisons tous les jours.
+  }
+\end{frame}

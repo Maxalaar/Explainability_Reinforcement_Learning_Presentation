@@ -1,0 +1,30 @@
+% Trained agents playing Space Invaders and Mario Bros, the two environments
+% detailed in the thesis. The videos (160 x 210 pixels, the Atari resolution;
+% Mario Bros taken from the KES 2026 presentation) are played by pdfpc; other
+% viewers show their first frame.
+\begin{frame}
+  \centering
+  \movie[width=4.57cm, height=6cm, autostart, loop]{%
+    \includegraphics[width=4.57cm, height=6cm]{videos/space_invaders_thumbnail.png}%
+  }{videos/space_invaders.mp4}%
+  \hspace{1cm}%
+  \movie[width=4.57cm, height=6cm, autostart, loop]{%
+    \includegraphics[width=4.57cm, height=6cm]{videos/mario_bros_thumbnail.png}%
+  }{videos/mario_bros.mp4}
+
+  \vspace{0.3cm}
+  {\small Reinforcement learning agents playing Space Invaders and Mario Bros.\par}
+
+  \note{
+    Voici ce que ça donne en pratique : des agents entraînés par apprentissage par renforcement
+    qui jouent à Space Invaders et à Mario Bros,
+    deux des jeux Atari sur lesquels portent les expériences de cette thèse.
+    Chaque agent voit exactement ce que verrait un joueur humain : l'image de l'écran.
+    Son réseau de neurones joue le rôle de son cerveau,
+    et ses actions sont les boutons de la manette : aller à gauche, à droite, tirer, sauter.
+    Sa récompense, c'est le score.
+    Personne ne leur a appris à jouer : ils ont découvert seuls leur stratégie,
+    en jouant des milliers de parties.
+    Ils jouent bien\ldots{} mais comment ? Quelle stratégie ont-ils mise en place ?
+  }
+\end{frame}

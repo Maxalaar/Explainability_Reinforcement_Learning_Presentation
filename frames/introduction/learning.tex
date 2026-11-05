@@ -1,0 +1,151 @@
+% Learning in three steps (goal, optimization problem, method), with the notation
+% of the manuscript (chapters/deep_learning/objective.tex and learning.tex), next
+% to its convex gradient descent figure
+% (figures/deep_learning/gradient_descent/simple_gradient_descent).
+% ---------- Customisation ----------
+% Arrow style
+\def\arrowcolor{red}
+\def\arrowtype{->}          % -stealth, -latex, etc.
+\def\arrowthickness{thick}
+
+% Label style
+\def\labelfont{\footnotesize}
+\def\labelfill{white}
+\def\labelprefix{\params}
+
+% Label offset (in axis units)
+\def\labeloffsetx{0}
+\def\labeloffsety{0.75}
+\def\labeloffsetz{-10}
+% -----------------------------------
+
+\begin{frame}
+  \centering
+  \begin{minipage}[c]{0.5\textwidth}
+    \LearningStep{Approximate an unknown function}
+      {\left.
+        \begin{array}{l}
+          f(\vect{x}^{(i)}) = \vect{y}^{(i)} \\[1mm]
+          \hat{f}_{\params}(\vect{x}^{(i)}) = \hat{\vect{y}}^{(i)}
+        \end{array}
+      \right\}
+      \quad \hat{\vect{y}}^{(i)} \approx \vect{y}^{(i)}}
+    \vspace{0.7cm}
+
+    \LearningStep{Minimize the loss over the dataset}
+      {\min_{\params} \frac{1}{N} \sum_{i=1}^{N} \fullLoss{\params}{i}}
+    \vspace{0.7cm}
+
+    \LearningStep{Stochastic gradient descent}
+      {\params_{k+1} = \params_{k} - \eta \nabla_{\params} \loss{\params_{k}}{i}}
+  \end{minipage}%
+  \hfill
+  \begin{minipage}[c]{0.47\textwidth}
+    \centering
+  \resizebox{\linewidth}{!}{
+        \begin{tikzpicture}
+        \begin{axis}[
+                view={-60}{60},
+                xlabel={$\theta_{1}$},
+                ylabel={$\theta_{2}$},
+                zlabel={$\mathcal{L}(\theta_{1}, \theta_{2})$},
+                colormap/viridis,
+                % colorbar,
+                % colorbar style={
+                %     y dir=reverse,
+                %     yticklabel={\pgfmathparse{-\tick}\pgfmathprintnumber{\pgfmathresult}},
+                % },
+                mesh/ordering=y varies,
+                scaled z ticks=false,
+        ]
+
+        % ---------- Loss surface ----------
+        \addplot3[
+            surf,
+            shader=flat,
+            opacity=0.8,
+            faceted color=none,
+            point meta=-z,
+        ] table {figures/deep_learning/loss_surface.data};
+
+        % ---------- Optimization path ----------
+        \pgfplotstableread{figures/deep_learning/optimization_path.data}\datatable
+        \pgfplotstablegetrowsof{\datatable}
+        \pgfmathtruncatemacro{\numpts}{\pgfplotsretval}
+        \pgfmathtruncatemacro{\lastpoint}{\numpts-1}
+        \pgfmathtruncatemacro{\lastseg}{\numpts-2}
+
+        % 1. Draw every segment with an arrow
+        \foreach \i in {0,...,\lastseg}{
+            \pgfmathtruncatemacro{\j}{\i+1}
+            \pgfplotstablegetelem{\i}{0}\of\datatable \let\xstart\pgfplotsretval
+            \pgfplotstablegetelem{\i}{1}\of\datatable \let\ystart\pgfplotsretval
+            \pgfplotstablegetelem{\i}{2}\of\datatable \let\zstart\pgfplotsretval
+            \pgfplotstablegetelem{\j}{0}\of\datatable \let\xend\pgfplotsretval
+            \pgfplotstablegetelem{\j}{1}\of\datatable \let\yend\pgfplotsretval
+            \pgfplotstablegetelem{\j}{2}\of\datatable \let\zend\pgfplotsretval
+            \addplot3[
+                \arrowcolor,
+                \arrowtype,
+                \arrowthickness,
+                mark=none,
+            ] coordinates {
+                (\xstart,\ystart,\zstart) (\xend,\yend,\zend)
+            };
+        }
+
+        % 2. Place a label on every point
+        \foreach \k in {0,...,\lastpoint}{
+            \pgfmathtruncatemacro{\labelidx}{\k+1}
+            \pgfplotstablegetelem{\k}{0}\of\datatable \let\x\pgfplotsretval
+            \pgfplotstablegetelem{\k}{1}\of\datatable \let\y\pgfplotsretval
+            \pgfplotstablegetelem{\k}{2}\of\datatable \let\z\pgfplotsretval
+            % Expand coordinates immediately, but protect font commands
+            \edef\templabel{
+                \noexpand\node[
+                    font=\noexpand\labelfont,
+                    fill=\noexpand\labelfill,
+                    inner sep=1pt,
+                ] at (axis cs: \x+\labeloffsetx,\y+\labeloffsety,\z+\labeloffsetz)
+                    {$\noexpand\labelprefix_{\labelidx}$};
+            }
+            \templabel
+        }
+
+        \end{axis}
+        \end{tikzpicture}
+  }
+
+
+    \vspace{0.1cm}
+    {\small Gradient descent in a case $\mathcal{L}(\theta_{1}, \theta_{2}) = \theta_{1}^2 + \theta_{2}^2$.\par}
+  \end{minipage}
+
+  \note{
+    L'entraînement d'un réseau de neurones se résume en trois étapes.
+
+    D'abord, l'objectif. On veut approcher une fonction f, qui associe à une entrée x une sortie y.
+    Cette fonction, on ne la connaît pas : on n'en connaît que des réalisations, des exemples.
+    Le réseau, avec ses paramètres thêta, est une fonction f chapeau qui produit une prédiction y chapeau.
+    On veut que f chapeau soit le plus proche possible de f,
+    donc que pour une même entrée x, y chapeau soit le plus proche possible de y.
+
+    Ensuite, on traduit cet objectif mathématiquement :
+    on mesure l'écart entre y chapeau et y avec une fonction de perte,
+    et on cherche les paramètres qui minimisent cette perte en moyenne sur les exemples.
+
+    Enfin, pour résoudre ce problème, on utilise la descente de gradient stochastique :
+    à chaque étape, on tire un exemple au hasard, on calcule le gradient de la perte,
+    qui indique dans quelle direction elle augmente,
+    et on déplace les paramètres d'un petit pas, de taille êta, dans la direction opposée.
+
+    Pour se donner une intuition, prenons un réseau qui n'aurait que deux paramètres,
+    thêta 1 et thêta 2.
+    On peut alors dessiner la perte comme une surface.
+    On part d'un point tiré au hasard, thêta 1,
+    puis chaque mise à jour descend la pente : thêta 2, thêta 3, et ainsi de suite,
+    jusqu'au minimum de la perte.
+    Ici, la surface est convexe : elle n'a qu'un seul creux,
+    et quel que soit le point de départ, on arrive toujours au même endroit.
+  }
+\end{frame}

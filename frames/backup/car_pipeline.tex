@@ -1,0 +1,20 @@
+% Bonus frame. Figure 7.1 of the manuscript: the five stages of the CAR
+% pipeline (figures/experiments/car_pipeline.tex).
+\begin{frame}
+  \centering
+  \resizebox{!}{0.82\textheight}{\input{figures/experiments/car_pipeline.tex}}
+
+  \vspace{0.2cm}
+  {\small The CAR pipeline.\par}
+
+  \note{
+    Concrètement, CAR s'exécute en cinq étapes, à partir d'un fichier de configuration.
+    Un : entraîner la politique initiale, ici avec PPO.
+    Deux : générer un jeu de données de trajectoires en la faisant jouer.
+    Trois : entraîner les politiques substituts à imiter ses actions sur ces trajectoires.
+    Ensuite, deux branches.
+    Quatre : évaluer les substituts face à la politique initiale, avec la Behavior Reconstruction.
+    Cinq : analyser leur espace latent sur les trajectoires,
+    avec la Clustering Universality, l'Abstraction Score et l'Adjusted Clustering Universality.
+  }
+\end{frame}

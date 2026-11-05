@@ -1,0 +1,40 @@
+% ================================================================
+%  plot_points.tex — Reusable macro to render a point cloud
+%
+%  \plotPoints[<options>]{<file.data>}
+%
+%  Options (all optional):
+%    color   : fill & stroke color of the markers  (default: black)
+%    size    : marker radius                        (default: 1.5pt)
+%    opacity : fill opacity [0..1]                  (default: 0.85)
+%    mark    : pgfplots marker shape                (default: *)
+%              Common values: * (circle), square*, triangle*, diamond*
+%
+%  Example:
+%    \plotPoints[color=blue!70!cyan, size=3pt]{cluster_a.data}
+%    \plotPoints[color=red, mark=square*]{cluster_b.data}
+%    \plotPoints[color=green, mark=triangle*]{cluster_c.data}
+% ================================================================
+\pgfkeys{
+  /plotpoints/.is family, /plotpoints,
+  color/.initial   = black,
+  size/.initial    = 1.5pt,
+  opacity/.initial = 0.85,
+  mark/.initial    = *,
+}
+
+\newcommand{\plotPoints}[2][]{%
+  \pgfkeys{/plotpoints, #1}%
+  \pgfkeysgetvalue{/plotpoints/color}  {\ppColor}%
+  \pgfkeysgetvalue{/plotpoints/size}   {\ppSize}%
+  \pgfkeysgetvalue{/plotpoints/opacity}{\ppOpacity}%
+  \pgfkeysgetvalue{/plotpoints/mark}   {\ppMark}%
+  \edef\ppAddPlot{%
+    \noexpand\addplot[%
+      only marks, forget plot, mark=\ppMark,%
+      mark size=\ppSize,%
+      mark options={fill=\ppColor, draw=\ppColor, fill opacity=\ppOpacity}%
+    ] file {#2};%
+  }%
+  \ppAddPlot
+}

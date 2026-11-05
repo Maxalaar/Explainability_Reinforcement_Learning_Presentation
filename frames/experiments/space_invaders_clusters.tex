@@ -1,0 +1,46 @@
+% CU, AS and ACU of Space Invaders at layer 4 as a function of the number of
+% clusters (manuscript, Appendix "Additional Results", section Space Invaders;
+% extracted by scripts/experiments_data.py), as for Mario Bros, whose frames
+% define the styles; the circled value, K = 4, is the partition of the next frame.
+\begin{frame}
+  \centering
+  \begin{tikzpicture}
+    \begin{groupplot}[
+      group style={group size=3 by 1, horizontal sep=1.3cm},
+      experiment curves, xmin=2, xmax=20, xtick={2, 5, 10, 15, 20}, xlabel={Number of clusters},
+    ]
+      \nextgroupplot[title={$\CU$}, ymin=0, ymax=1]
+      \addplot[reference trend, domain=2:20, samples=2] {\ClustersTrendCU};
+      \addplot[detailed environment curve] table[x=x, y=cu] {figures/experiments/space_invaders_clusters.data};
+      \addplot[detailed partitions={x == 4}] table[x=x, y=cu] {figures/experiments/space_invaders_clusters.data};
+
+      \nextgroupplot[title={$\AS$}, ymin=0, ymax=1]
+      \addplot[reference trend, domain=2:20, samples=2] {\ClustersTrendAS};
+      \addplot[detailed environment curve] table[x=x, y=as] {figures/experiments/space_invaders_clusters.data};
+      \addplot[detailed partitions={x == 4}] table[x=x, y=as] {figures/experiments/space_invaders_clusters.data};
+
+      \nextgroupplot[title={$\ACU$}, ymin=-0.2, ymax=1]
+      \addplot[reference trend, domain=2:20, samples=2] {\ClustersTrendACU};
+      \addplot[detailed environment curve] table[x=x, y=acu] {figures/experiments/space_invaders_clusters.data};
+      \addplot[detailed partitions={x == 4}] table[x=x, y=acu] {figures/experiments/space_invaders_clusters.data};
+    \end{groupplot}
+  \end{tikzpicture}
+
+  \vspace{0.3cm}
+  {\small \SpaceInvadersName, layer 4, in blue; trend of the six environments dashed.\par}
+
+  \note{
+    À la quatrième couche, voici l'effet du nombre de clusters sur Space Invaders.
+
+    Le cas de deux clusters est l'inverse de Mario Bros :
+    l'Abstraction Score est très élevé, 0,94, mais les substituts ne s'accordent pas,
+    avec une Clustering Universality de 0,31.
+
+    Avec quatre clusters, entourés, les deux sont réunis :
+    la Clustering Universality atteint 0,92, l'Abstraction Score 0,69,
+    et l'Adjusted Clustering Universality son maximum, 0,61.
+    C'est la partition que nous allons regarder.
+    Au-delà, l'Adjusted Clustering Universality reste entre 0,2 et 0,4,
+    proche de la tendance des six jeux.
+  }
+\end{frame}

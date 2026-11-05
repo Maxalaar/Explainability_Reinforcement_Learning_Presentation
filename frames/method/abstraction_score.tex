@@ -1,0 +1,82 @@
+% The three baselines of the Abstraction Score (manuscript, Subsection "Abstraction
+% Score"), with its notation: the latent clustering C_i of a surrogate policy is
+% compared with the clusterings of the raw observations, of the action distribution
+% of the initial policy, and of an untrained network of the same architecture, from
+% which it must differ. The three baselines are placed around it, on the vertices
+% of an equilateral triangle.
+% The partition C_i is the point cloud of Figure 3.11 (d).
+\begin{frame}
+  \centering
+  % The centers of the three baselines are the vertices of an equilateral
+  % triangle centered on the latent clustering: at distance \Radius from it, at
+  % 90 (top), 210 (bottom left) and 330 degrees (bottom right).
+  \pgfmathsetmacro{\Radius}{3.4}
+  \begin{tikzpicture}[inequality/.style={font=\Large}]
+    % The latent clustering is raised slightly above the center of the triangle,
+    % so that it looks centered on the frame.
+    \coordinate (center) at (0, 0.45);
+    \coordinate (top) at (90:\Radius);
+    \coordinate (left) at (210:\Radius);
+    \coordinate (right) at (330:\Radius);
+
+    % Latent clustering of a surrogate policy, at the center
+    \begin{axis}[latent embed, width=4.0cm, height=3.3cm, at={(center)}, anchor=center, name=partition]
+      \plotEllipse[color=colorA, width=very thick, fill=colorA, fillopacity=0.08]{-3}{1.5}{15}{1.02}{0.58}
+      \plotEllipse[color=colorB, width=very thick, fill=colorB, fillopacity=0.08]{-2.5}{-4}{10}{0.95}{0.51}
+      \plotEllipse[color=colorC, width=very thick, fill=colorC, fillopacity=0.08]{4.2}{-0.5}{-20}{0.65}{1.16}
+      \plotPoints[color=colorA, mark=*]{figures/latent_space_analysis/cluster_a.data}
+      \plotPoints[color=colorB, mark=square*]{figures/latent_space_analysis/cluster_b.data}
+      \plotPoints[color=colorC, size=2pt, mark=triangle*]{figures/latent_space_analysis/cluster_c.data}
+    \end{axis}
+    \node[anchor=east] at ($(partition.west) + (-0.05, 0)$) {$\mathcal{C}_i$};
+
+    % Top: untrained network of the same architecture, centered on its vertex
+    \pic[network layer gap=0.45cm, network neuron gap=0.38cm] (untrained) at ($(top) + (-1.125, 0)$) {network={3,4,4,3}};
+    \node[anchor=west, align=left] at ($(top) + (1.0, 0)$) {$\BaselineClustering{untr}$\\[0.5mm] \small Untrained network};
+
+    % Bottom left: raw observations, centered on their vertex
+    \foreach \index in {3,2,1}
+      \node[inner sep=0pt, draw=black!40] (observation-\index) at ($(left) + ({0.15*(2 - \index)}, {0.15*(\index - 2)})$)
+        {\includegraphics[height=1.3cm]{figures/environments/space_invaders_observation_\index.png}};
+    \node[anchor=east, align=right] at ($(left) + (-0.85, 0)$) {$\BaselineClustering{obs}$\\[0.5mm] \small Observations};
+
+    % Bottom right: action distribution of the initial policy, centered on its vertex
+    \begin{axis}[
+      at={(right)}, anchor=center, name=actions,
+      width=1.8cm, height=1.1cm, scale only axis,
+      axis lines=middle, axis line style=thick, ticks=none,
+      xmin=0, xmax=8, ymin=0, ymax=0.45, enlargelimits=upper,
+      every axis plot post/.append style={mark=none, domain=0:8, samples=\numberOfSamplesToPlotCurve, smooth},
+    ]
+      \addplot[thick, mygreen] {gauss(x, 4, 1)};
+    \end{axis}
+    \node[anchor=west, align=left] at ($(right) + (1.1, 0)$) {$\BaselineClustering{act}$\\[0.5mm] \small Actions of $\InitialPolicy$};
+
+    % The latent clustering must differ from each baseline
+    \node[inequality] at ($(center)!0.52!(top)$) {$\neq$};
+    \node[inequality] at ($(center)!0.53!(left)$) {$\neq$};
+    \node[inequality] at ($(center)!0.53!(right)$) {$\neq$};
+  \end{tikzpicture}
+
+  \vspace{0.4cm}
+  {\small The three baselines of the Abstraction Score.\par}
+
+  \note{
+    Une Clustering Universality élevée ne suffit pas.
+    Les substituts pourraient être d'accord pour une mauvaise raison :
+    parce que leurs clusters recopient simplement quelque chose de trivial.
+
+    On compare donc la partition de chaque substitut à trois références, calculées
+    avec le même algorithme de clustering.
+    Les observations brutes : la partition ne fait-elle que regrouper des images qui se ressemblent ?
+    Les actions de la politique initiale : ne fait-elle que regrouper les observations
+    où l'agent fait la même chose ?
+    Un réseau de même architecture, jamais entraîné : la structure était-elle déjà là
+    avant tout apprentissage ?
+
+    La partition du substitut doit donc être différente de chacune de ces trois références.
+    On mesure la similarité avec chacune par l'Adjusted Rand Index.
+    L'Abstraction Score vaut 1 quand la partition ne ressemble à aucune d'elles :
+    elle capture alors une abstraction apprise par l'agent.
+  }
+\end{frame}

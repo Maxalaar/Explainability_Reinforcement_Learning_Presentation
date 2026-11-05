@@ -1,0 +1,58 @@
+% Definition of Explanation of the manuscript (chapters/explainability_in_reinforcement_learning/
+% explanation_in_artificial_intelligence.tex) and its explanation process figure
+% (figures/explainability_in_reinforcement_learning/explanation_process_illustration.tex),
+% with the texts of its blocks reduced to their names (the descriptions are given
+% orally) and without the links, the highlighting and the legend row.
+\begin{frame}
+  \centering
+  \begin{minipage}{0.75\textwidth}
+    \begin{definition}{Explanation}
+      An explanation is any interpretable information that enables an observer
+      to refine or correct their mental model of the object of the explanation.
+    \end{definition}
+  \end{minipage}
+
+  \vspace{0.5cm}
+  \pgfmathsetmacro{\blockDistance}{6.6}
+  \pgfmathsetmacro{\blockSize}{3.6}
+  \pgfmathsetmacro{\blockTextWidth}{3.1}
+  \pgfmathsetmacro{\badgeSize}{0.65}
+  \resizebox{0.8\textwidth}{!}{
+    \begin{tikzpicture}[execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}]
+      % Nodes
+      \node[draw, rectangle, align=center, text width=\blockTextWidth cm, minimum width=\blockSize cm, minimum height=\blockSize cm] (box1) at (0, 0) {\textbf{Object}};
+      \node[draw, rectangle, align=center, text width=\blockTextWidth cm, minimum width=\blockSize cm, minimum height=\blockSize cm] (box2) at (\blockDistance, 0) {\textbf{Explanation}};
+      \node[draw, rectangle, align=center, text width=\blockTextWidth cm, minimum width=\blockSize cm, minimum height=\blockSize cm] (box3) at (2*\blockDistance, 0) {\textbf{Mental model}};
+      % Step numbers
+      \node[circle, draw, fill=white, font=\bfseries\large, inner sep=0pt, minimum size=\badgeSize cm] at (box1.north west) {1};
+      \node[circle, draw, fill=white, font=\bfseries\large, inner sep=0pt, minimum size=\badgeSize cm] at (box2.north west) {2};
+      \node[circle, draw, fill=white, font=\bfseries\large, inner sep=0pt, minimum size=\badgeSize cm] at (box3.north west) {3};
+      % Arrows
+      \draw[-{Latex[length=3mm]}] (box1) -- node[midway, above, align=center] {\textbf{Explainability}\\\textbf{method}} (box2);
+      \draw[-{Latex[length=3mm]}] (box2) -- node[midway, above, align=center] {\textbf{Interpretation}} (box3);
+      % Brace
+      % It spans the interpretation and the mental model: from the right edge of
+      % the explanation block to the right edge of the mental model block.
+      \coordinate (C) at (\blockDistance+\blockSize/2, 2.6);
+      \coordinate (D) at (2*\blockDistance+\blockSize/2, 2.6);
+      \draw [decorate, decoration={brace, amplitude=10pt}, thick]
+        (C) -- node[above=12pt, align=center] {Subjective analysis \\ by the observer} (D);
+    \end{tikzpicture}
+  }
+
+  \note{
+    Avant d'aller plus loin, il faut préciser ce qu'on entend par expliquer.
+    Une information est interprétable quand un observateur peut la comprendre directement,
+    sans avoir à la transformer.
+    Une explication, c'est une information interprétable qui permet à un observateur
+    d'affiner ou de corriger son modèle mental de l'objet qu'il cherche à comprendre.
+
+    Le processus est donc le suivant : à partir de l'objet, ici l'agent,
+    une méthode d'explicabilité extrait une information interprétable ;
+    l'observateur l'interprète, et met à jour son modèle mental de l'agent.
+
+    Les activations que nous avons vues sont bien de l'information sur l'agent,
+    mais elles ne sont pas interprétables : ce ne sont donc pas des explications.
+    Il faut une méthode pour les transformer.
+  }
+\end{frame}

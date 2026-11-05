@@ -1,0 +1,25 @@
+% Bonus frame. Table 5.1 of the manuscript: the taxonomy of explainability
+% methods in reinforcement learning (figures/explainability/taxonomy_methods.tex).
+\begin{frame}
+  \centering
+  \resizebox*{!}{0.8\textheight}{\begin{varwidth}{2\textwidth}\input{figures/explainability/taxonomy_methods.tex}\end{varwidth}}
+
+  \vspace{0.2cm}
+  {\small Taxonomy of explainability methods in reinforcement learning.\par}
+
+  \note{
+    Voici la taxonomie des méthodes d'explicabilité en apprentissage par renforcement.
+    Chaque explication est caractérisée par trois éléments.
+    Son sujet : une décision isolée, ou la stratégie de l'agent dans son ensemble,
+    ce qui est propre à la dimension temporelle de l'apprentissage par renforcement.
+    Sa forme : un modèle de la politique, une carte de saillance, un contrefactuel,
+    une trajectoire, une prédiction de trajectoire, ou un modèle d'interaction.
+    Et sa source : la politique, les trajectoires, ou les fonctions de valeur.
+
+    Cette revue mène à trois constats.
+    Aucune méthode n'explique le processus d'apprentissage lui-même.
+    Il manque des métriques unifiées pour évaluer les explications.
+    Et les approches substitutives, qui remplacent la politique par un modèle plus simple, dominent.
+    D'où le besoin d'une méthode intrinsèque, évaluée objectivement : c'est CAR.
+  }
+\end{frame}

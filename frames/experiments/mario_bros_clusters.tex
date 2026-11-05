@@ -1,0 +1,55 @@
+% CU, AS and ACU of Mario Bros at layer 3 as a function of the number of
+% clusters (manuscript, Appendix "Additional Results", section Mario Bros;
+% extracted by scripts/experiments_data.py), with the trend of the six environments
+% (previous slides) dashed; the circled values, K = 3 and K = 5, are the
+% partitions detailed in the next two slides.
+% Circled values of K: detailed partitions={<condition on x>}.
+\pgfplotsset{
+  detailed partitions/.style={
+    only marks, mark=o, mark size=3pt, accent, line width=0.9pt,
+    x filter/.expression={(#1) ? x : nan},
+  },
+}
+
+\begin{frame}
+  \centering
+  \begin{tikzpicture}
+    \begin{groupplot}[
+      group style={group size=3 by 1, horizontal sep=1.3cm},
+      experiment curves, xmin=2, xmax=20, xtick={2, 5, 10, 15, 20}, xlabel={Number of clusters},
+    ]
+      \nextgroupplot[title={$\CU$}, ymin=0, ymax=1]
+      \addplot[reference trend, domain=2:20, samples=2] {\ClustersTrendCU};
+      \addplot[detailed environment curve] table[x=x, y=cu] {figures/experiments/mario_bros_clusters.data};
+      \addplot[detailed partitions={x == 3 || x == 5}] table[x=x, y=cu] {figures/experiments/mario_bros_clusters.data};
+
+      \nextgroupplot[title={$\AS$}, ymin=0, ymax=1]
+      \addplot[reference trend, domain=2:20, samples=2] {\ClustersTrendAS};
+      \addplot[detailed environment curve] table[x=x, y=as] {figures/experiments/mario_bros_clusters.data};
+      \addplot[detailed partitions={x == 3 || x == 5}] table[x=x, y=as] {figures/experiments/mario_bros_clusters.data};
+
+      \nextgroupplot[title={$\ACU$}, ymin=-0.2, ymax=1]
+      \addplot[reference trend, domain=2:20, samples=2] {\ClustersTrendACU};
+      \addplot[detailed environment curve] table[x=x, y=acu] {figures/experiments/mario_bros_clusters.data};
+      \addplot[detailed partitions={x == 3 || x == 5}] table[x=x, y=acu] {figures/experiments/mario_bros_clusters.data};
+    \end{groupplot}
+  \end{tikzpicture}
+
+  \vspace{0.3cm}
+  {\small \MarioBrosName, layer 3, in blue; trend of the six environments dashed.\par}
+
+  \note{
+    À cette troisième couche, voici maintenant l'effet du nombre de clusters.
+
+    Avec deux clusters, la Clustering Universality vaut 0,99 :
+    les substituts sont presque parfaitement d'accord.
+    Mais l'Abstraction Score est nul : cette partition est déjà donnée par l'une des références.
+    L'Adjusted Clustering Universality est donc nulle, elle aussi.
+    C'est exactement le cas où la Clustering Universality seule serait trompeuse.
+
+    Dès trois clusters, l'Abstraction Score remonte autour de 0,65 et y reste.
+    L'Adjusted Clustering Universality atteint alors son maximum, 0,50, avec trois clusters,
+    puis 0,40 avec cinq ; au-delà, elle reste autour de 0,2 à 0,3.
+    Ce sont ces deux partitions, entourées, que nous allons regarder.
+  }
+\end{frame}

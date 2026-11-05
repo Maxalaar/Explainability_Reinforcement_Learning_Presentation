@@ -1,0 +1,126 @@
+% Shared TikZ styles and pictures for the schemas.
+
+% Overlay keys: an element with "visible on=<2->" keeps its place in the
+% layout but is only drawn from the second step on.
+\tikzset{
+  invisible/.style={opacity=0, text opacity=0},
+  visible on/.style={alt={#1{}{invisible}}},
+  alt/.code args={<#1>#2#3}{\alt<#1>{\pgfkeysalso{#2}}{\pgfkeysalso{#3}}},
+}
+
+\tikzset{
+  >={Stealth[length=2.2mm]},
+  arrow/.style={->, line width=0.6pt},
+  block/.style={draw, rounded corners=2mm, line width=0.6pt, align=center,
+    minimum height=1cm, inner sep=2mm},
+  neuron/.style={circle, draw=black!70, fill=white, minimum size=3.2mm,
+    inner sep=0pt, line width=0.4pt},
+  connection/.style={black!25, line width=0.25pt},
+  % Fully connected network. Usage: \pic (net) at (x, y) {network={4,6,6,3}};
+  % The neuron i of layer l is the node (net-l-i), counted from the bottom.
+  network layer gap/.store in=\NetworkLayerGap,
+  network neuron gap/.store in=\NetworkNeuronGap,
+  network layer gap=1.1cm,
+  network neuron gap=0.5cm,
+  pics/network/.style={code={
+    \foreach \size [count=\layer] in {#1} {
+      \foreach \index in {1,...,\size} {
+        \node[neuron] (-\layer-\index)
+          at (\layer*\NetworkLayerGap, {(\index - (\size + 1) / 2) * \NetworkNeuronGap}) {};
+      }
+    }
+    \foreach \size [count=\layer, remember=\size as \previous (initially 0)] in {#1} {
+      \ifnum\layer>1
+        \pgfmathtruncatemacro{\previouslayer}{\layer - 1}
+        \foreach \index in {1,...,\size} {
+          \foreach \other in {1,...,\previous} {
+            \begin{scope}[on background layer]
+              \draw[connection] (-\layer-\index) -- (-\previouslayer-\other);
+            \end{scope}
+          }
+        }
+      \fi
+    }
+  }}
+}
+
+% The agent of the running example: a Space Invaders observation goes through
+% the policy network (node names net-l-i), which outputs an action.
+% Layer 3 is the one whose latent representation is shown.
+\newcommand{\AgentNetwork}{%
+  \node[inner sep=0pt] (observation) at (0, 0)
+    {\includegraphics[height=2.6cm]{figures/environments/space_invaders_observation_1.png}};
+  \node[below=1mm of observation, font=\small] {Observation};
+  \pic (net) at (0.6, 0) {network={6,8,8,6,3}};
+  \draw[arrow] (observation.east) -- ($(net-1-3)!0.5!(net-1-4) + (-0.3, 0)$);
+  \foreach \action [count=\index] in {Right, Fire, Left}
+    \node[right=2mm of net-5-\index, font=\small] {\action};
+  \node[font=\small] at ($(net-5-3) + (0.55, 0.6)$) {Action};
+}
+
+
+% Policy network whose neurons are colored by their activation (illustrative
+% values, drawn at random). Usage: \ActivatedNetwork{name}{seed}{layer sizes},
+% inside a tikzpicture; the neuron i of layer l is the node (name-l-i).
+\newcommand{\ActivatedNetwork}[3]{%
+  \readlist\ActivatedSizes{#3}%
+  \pgfmathsetseed{#2}%
+  \foreachitem \N \in \ActivatedSizes{%
+    \edef\layer{\Ncnt}%
+    \pgfmathtruncatemacro{\previous}{\Ncnt - 1}%
+    \foreach \i in {1,...,\N}{%
+      \pgfmathtruncatemacro{\activation}{5 + 85*rnd}%
+      \node[circle, draw, thick, minimum size=7pt, inner sep=0pt, fill=accent!\activation]
+        (#1-\layer-\i) at (\layer*0.9, {(\N + 1)/2*0.5 - \i*0.5}) {};
+      \ifnum\layer>1
+        \foreach \j in {1,...,\ActivatedSizes[\previous]}{%
+          \begin{scope}[on background layer]
+            \draw[black!60, line width=0.3pt] (#1-\previous-\j) -- (#1-\layer-\i);
+          \end{scope}
+        }%
+      \fi
+    }%
+  }%
+}
+
+% Magnifying glass: the "search" icon of Lucide (lucide.dev, ISC license),
+% drawn from its SVG geometry (24 x 24 grid, circle of radius 8 centered on
+% (11, 11), handle from (16.7, 16.7) to (21, 21), round caps), with the
+% thinner stroke width of 1 that Lucide allows, better suited to a large icon.
+% Usage: \MagnifyingGlass{lens center}{grid unit}{color}.
+\newcommand{\MagnifyingGlass}[3]{%
+  \begin{scope}[shift={#1}, x=#2, y=-#2, line width=#2, line cap=round, draw=#3]
+    \draw (0, 0) circle (8);
+    \draw (5.7, 5.7) -- (10, 10);
+  \end{scope}
+}
+
+% Plotting helpers of the manuscript (setup/plots.tex), used by its figures.
+\def\numberOfSamplesToPlotCurve{50}
+% Gaussian probability density function.
+\pgfmathdeclarefunction{gauss}{3}{%
+  \pgfmathparse{1/(#3*sqrt(2*pi))*exp(-((#1-#2)^2)/(2*#3^2))}%
+}
+
+% Step of a slide that presents equations in steps: a centered sentence ending
+% with a colon, and the equation centered below. Usage: \LearningStep{sentence}{equation}.
+\newcommand{\LearningStep}[2]{%
+  {\centering #1:\par}
+  \vspace{0.25cm}
+  {\centering $\displaystyle #2$\par}
+}
+
+% Cluster of a qualitative analysis: two screenshots side by side, the letter
+% of the cluster and its description below, in a column of fixed width so that
+% the descriptions do not wrap.
+% Usage: \QualitativeCluster{image height}{directory}{letter}{description}.
+\newcommand{\QualitativeCluster}[4]{%
+  \begin{minipage}[t]{4.3cm}
+    \centering
+    \includegraphics[height=#1]{#2/image_1.png}\hspace{0.1cm}%
+    \includegraphics[height=#1]{#2/image_2.png}\par
+    \vspace{1mm}
+    {\small\textbf{#3}\par}
+    {\footnotesize #4\par}
+  \end{minipage}%
+}

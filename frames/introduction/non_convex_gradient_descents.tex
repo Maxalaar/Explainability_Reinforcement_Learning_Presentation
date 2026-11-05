@@ -1,0 +1,60 @@
+% Figure of the manuscript (figures/deep_learning/gradient_descent/multiple_gradient_descents_non_convex).
+\pgfplotsset{
+  loss surface/.style={
+    width=6.0cm, height=4.0cm,
+    colormap/viridis,
+    mesh/ordering=y varies,
+    scaled z ticks=false,
+    xticklabels={}, yticklabels={}, zticklabels={},
+    title style={font=\small, yshift=-1mm},
+  },
+  surface plot/.style={surf, shader=flat, opacity=0.8, faceted color=none, point meta=-z},
+  path plot/.style={red, line width=1.2pt},
+}
+
+\begin{frame}
+  \centering
+  \begin{tikzpicture}
+    \begin{groupplot}[
+      group style={group size=2 by 2, horizontal sep=1.6cm, vertical sep=0.7cm},
+      loss surface,
+    ]
+      \nextgroupplot[view={-45}{45}, title={Goldstein-Price}]
+      \addplot3[surface plot] table {figures/deep_learning/loss_surface_goldstein.data};
+      \addplot3[path plot] table {figures/deep_learning/optimization_path_goldstein_a.data};
+      \addplot3[path plot] table {figures/deep_learning/optimization_path_goldstein_b.data};
+
+      \nextgroupplot[view={-45}{-45}, title={Rosenbrock}]
+      \addplot3[surface plot] table {figures/deep_learning/loss_surface_rosenbrock.data};
+      \addplot3[path plot] table {figures/deep_learning/optimization_path_rosenbrock_a.data};
+      \addplot3[path plot] table {figures/deep_learning/optimization_path_rosenbrock_b.data};
+
+      \nextgroupplot[view={-45}{45}, title={Sombrero}]
+      \addplot3[surface plot] table {figures/deep_learning/loss_surface_sombrero.data};
+      \addplot3[path plot] table {figures/deep_learning/optimization_path_sombrero_a.data};
+      \addplot3[path plot] table {figures/deep_learning/optimization_path_sombrero_b.data};
+
+      \nextgroupplot[view={-135}{45}, title={Ackley}]
+      \addplot3[surface plot] table {figures/deep_learning/loss_surface_ackley.data};
+      \addplot3[path plot] table {figures/deep_learning/optimization_path_ackley_a.data};
+      \addplot3[path plot] table {figures/deep_learning/optimization_path_ackley_b.data};
+    \end{groupplot}
+  \end{tikzpicture}
+
+  \vspace{0.1cm}
+  {\small Comparison of loss surfaces and gradient descent trajectories.\par}
+
+  \note{
+    Mais la perte d'un vrai réseau de neurones n'est pas convexe.
+    Voici quatre surfaces non convexes classiques.
+    Sur chacune, deux descentes de gradient partent de points différents,
+    et elles n'arrivent jamais au même endroit :
+    chacune suit la pente de son voisinage et s'arrête dans un minimum local,
+    ou ralentit dans une zone plate.
+    Le résultat de l'entraînement dépend donc du point de départ,
+    et il n'y a plus de garantie d'atteindre le minimum global.
+
+    Et pourtant, en pratique, cette procédure simple suffit à entraîner
+    des réseaux très complexes. Comprendre pourquoi reste une question de recherche ouverte.
+  }
+\end{frame}

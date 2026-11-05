@@ -1,0 +1,34 @@
+% Notation of the manuscript (setup/notation.tex), used by the equations and
+% figures taken from it.
+
+\newcommand{\vect}[1]{\mathbf{#1}}
+\newcommand{\mat}[1]{\mathbf{#1}}
+\newcommand{\params}{\boldsymbol{\theta}}
+\newcommand{\loss}[2]{\mathcal{L}^{(#2)}\left(#1\right)}
+\newcommand{\fullLoss}[2]{\mathcal{L}\left(\hat{f}_{#1}(\vect{x}^{(#2)}), \vect{y}^{(#2)}\right)}
+\newcommand{\CU}{\mathrm{CU}}
+\newcommand{\InitialPolicy}{\textcolor{mygreen}{\pi}}
+\newcommand{\SurrogatePolicy}[1]{\textcolor{myred}{\pi'_{#1}}}
+\DeclareMathOperator{\MSE}{MSE}
+\newcommand{\ObsSet}{\mathcal{O}}
+\newcommand{\ActionSet}{\mathcal{A}}
+\newcommand{\ObsData}{\mathcal{O}_{\mathrm{data}}}
+\newcommand{\logits}{\boldsymbol{\ell}}
+\newcommand{\ClusteringFunction}{f_{\mathrm{clust}}}
+\newcommand{\LatentSet}[1]{\textcolor{myblue}{\mathcal{H}_{#1}}}
+\NewDocumentCommand{\Decoder}{o}{f_{\mathrm{dec}\IfValueT{#1}{,#1}}}
+\NewDocumentCommand{\Encoder}{o}{f_{\mathrm{enc}\IfValueT{#1}{,#1}}}
+\NewDocumentCommand{\SurrogateEncoder}{o}{\textcolor{myblue}{\IfValueTF{#1}{\Encoder[#1]}{\Encoder}}}
+\DeclareMathOperator{\ARI}{ARI}
+\newcommand{\AS}{\mathrm{AS}}
+\newcommand{\ACU}{\mathrm{ACU}}
+\NewDocumentCommand{\BaselineClustering}{o m}{\mathcal{C}_{\mathrm{#2}\IfValueT{#1}{,#1}}}
+\newcommand{\Similarity}[2]{\rho^{\mathrm{#1}}_{#2}}
+
+% Names of the six Atari environments (manuscript, setup/environments.tex).
+\newcommand{\BreakoutName}{\textsc{Breakout}}
+\newcommand{\MarioBrosName}{\textsc{Mario Bros}}
+\newcommand{\MsPacManName}{\textsc{Ms.\ Pac-Man}}
+\newcommand{\PongName}{\textsc{Pong}}
+\newcommand{\SpaceInvadersName}{\textsc{Space Invaders}}
+\newcommand{\SurroundName}{\textsc{Surround}}

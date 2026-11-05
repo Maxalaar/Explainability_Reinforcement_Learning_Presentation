@@ -1,0 +1,39 @@
+% Why are there no reinforcement learning agents in the real world? Frame of the
+% KES and AAMAS presentations (frames/agent_far_real_world.tex), in the style of
+% this presentation: no bold, a thin arrow.
+\begin{frame}
+  \centering
+  {\LARGE No RL agents that interact with the \enquote{real world}?\par}
+
+  \vspace{0.5cm}
+  {\large\color{black!50}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{c}
+      real-time environments \\
+      embodied agents \\
+      human--machine interaction \\
+      no human supervision \\
+      $\vdots$
+    \end{tabular}\par}
+
+  \vspace{0.3cm}
+  \begin{tikzpicture}
+    \draw[->, thick] (0, 0) -- (0, -0.9);
+  \end{tikzpicture}
+
+  \vspace{0.3cm}
+  {\LARGE Explainability\par}
+
+  \note{
+    Ces agents sont donc très performants.
+    Alors pourquoi ne les voit-on pas agir dans le monde réel ?
+    Pas d'agents dans des environnements en temps réel, pas d'agents incarnés,
+    peu d'interactions directes avec des humains, et jamais sans supervision.
+
+    Si l'on objecte que les modèles de langage sont entraînés par renforcement :
+    on les utilise, mais toujours sous supervision humaine, leurs sorties sont relues.
+    Aucun agent n'agit seul dans le monde réel.
+
+    L'une des raisons principales, c'est le manque d'explicabilité.
+  }
+\end{frame}

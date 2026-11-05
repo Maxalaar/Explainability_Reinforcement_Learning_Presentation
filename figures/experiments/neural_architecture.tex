@@ -1,0 +1,506 @@
+% Figure 7.3 of the manuscript (figures/experiments/neural_architecture.tex),
+% without its figure environment and caption: the architecture of the
+% surrogate policies, with the numbering of the analyzed layers. The only
+% change is the "connection" style, set locally because the defense defines
+% its own for fully connected networks (setup/schemas.tex).
+
+% ============================================================
+% Parameters
+% ============================================================
+
+% General text size (in pt), used for the box captions/shapes.
+\providecommand{\NeuralArchTextSize}{14}
+
+% Horizontal shift of heads A and B
+\providecommand{\NeuralArchBoxShiftX}{0.2cm}
+
+% Margins around boxes A and B (horizontal, and vertical top/bottom set
+% independently so the box can be made asymmetric)
+\providecommand{\NeuralArchBoxMarginX}{2cm}
+\providecommand{\NeuralArchBoxMarginYTop}{1cm}
+\providecommand{\NeuralArchBoxMarginYBottom}{0.4cm}
+
+% ------------------------------------------------------------
+% Bubbles
+% ------------------------------------------------------------
+% There are two kinds of bubble (circle + text) in the diagram: the small
+% numbered ones (1-5, 6a, 6b/7b/8b) and the two big "A"/"B" ones. For both,
+% the same four things can be set independently:
+%   - the BUBBLE's position, as an offset from its anchor point
+%   - the TEXT's position, as an offset from the SAME anchor point
+%   - the TEXT size
+%   - the BUBBLE size
+% The bubble and the text are two separate nodes, so moving one does not
+% move the other. (+X = right, +Y = up.)
+
+% --- Small numbered bubbles -----------------------------------------------
+% Anchor = the "-north" point of the box each one marks.
+\providecommand{\NeuralArchNumBubbleOffsetX}{0.06cm}
+\providecommand{\NeuralArchNumBubbleOffsetY}{0.45cm}
+\providecommand{\NeuralArchNumTextOffsetX}{0cm}
+\providecommand{\NeuralArchNumTextOffsetY}{0.45cm}
+\providecommand{\NeuralArchNumTextSize}{11}       % pt
+\providecommand{\NeuralArchNumBubbleSize}{0.7cm}
+
+% --- Big "A"/"B" bubbles ------------------------------------------------
+% One common set of parameters for all four of them: the in-diagram A, the
+% in-diagram B, and their two counterparts in the legend below. Anchor = the
+% top-right corner of box A/B in the diagram, or the local origin of the
+% legend's own little picture (see the Legend section).
+\providecommand{\NeuralArchLetterBubbleOffsetX}{0cm}
+\providecommand{\NeuralArchLetterBubbleOffsetY}{0cm}
+\providecommand{\NeuralArchLetterTextOffsetX}{-0.05cm}
+\providecommand{\NeuralArchLetterTextOffsetY}{0cm}
+\providecommand{\NeuralArchLetterTextSize}{18}    % pt
+\providecommand{\NeuralArchLetterBubbleSize}{0.9cm}
+
+% ------------------------------------------------------------
+% Layer captions (the "shape + name" text below every layer: Observation,
+% Conv1-4, Flatten, and the Dense layers of both heads)
+% ------------------------------------------------------------
+% Each caption sits a FIXED gap below its OWN box's "-south" anchor (not on
+% a shared row), so it stays visually attached to its own layer regardless
+% of how tall that layer's box is.
+\providecommand{\NeuralArchLayerCaptionOffsetY}{-1.5}
+\providecommand{\NeuralArchLayerCaptionTextSize}{14}  % pt, the (non-bold) dimension line
+\providecommand{\NeuralArchLayerCaptionSkip}{2pt}     % gap between the dimension and name lines
+
+% ============================================================
+% Figure
+% ============================================================
+
+\begin{tikzpicture}[
+  connection/.style={ultra thick, every node/.style={sloped, allow upside down}, draw=\edgecolor, opacity=0.7},
+]
+
+% --------------------------------------------------------
+% General text size
+% --------------------------------------------------------
+
+\fontsize{\NeuralArchTextSize pt}
+         {\dimexpr\NeuralArchTextSize pt*6/5\relax}
+\selectfont
+
+% --------------------------------------------------------
+% Bubbles: shared style + fonts + placement macro
+% --------------------------------------------------------
+
+% Drawn as a \draw path rather than a \node: a second \node here (alongside
+% the text node below) desyncs from its text specifically when this whole
+% bubble sits inside a legend node using a non-"center" anchor (TikZ
+% typesets that node's content twice -- once to measure, once to render --
+% and two sibling \node's positions can drift apart between those passes).
+% A path has no such anchor bookkeeping, so it stays put.
+\tikzset{
+    bubblePath/.style={
+        draw,
+        thick,
+        fill=white
+    }
+}
+
+\newcommand{\NeuralArchNumFont}{%
+    \fontsize{\NeuralArchNumTextSize pt}
+             {\dimexpr\NeuralArchNumTextSize pt*6/5\relax}
+             \selectfont\bfseries
+}
+\newcommand{\NeuralArchLetterFont}{%
+    \fontsize{\NeuralArchLetterTextSize pt}
+             {\dimexpr\NeuralArchLetterTextSize pt*6/5\relax}
+             \selectfont\bfseries
+}
+
+% This font/size optically centers a bit right of the box TikZ computes
+% for a single bold capital, so re-centering it needs a small symmetric
+% kern (shifts the ink without changing the measured width).
+\newcommand{\NeuralArchCircleLetter}[1]{\kern-0.75pt#1\kern0.75pt}
+
+% A bubble: independent bubble + text nodes, both placed relative to the
+% same anchor coordinate, so either can be moved without moving the other.
+% The text node is named (#1) so it can be used as a \tikz baseline anchor,
+% e.g. when reusing the same bubble inline in the legend.
+% #1 = text node name           #2 = anchor coordinate     #3 = bubble offset (X,Y)
+% #4 = bubble size              #5 = text offset (X,Y)     #6 = text font   #7 = text content
+\newcommand{\NeuralArchBubble}[7]{%
+    \draw[bubblePath] ($(#2)+(#3)$) circle ({(#4)/2});
+    \node[font=#6, inner sep=0pt, anchor=center] (#1) at ($(#2)+(#5)$) {#7};
+}
+
+% Small numbered bubble (1-5, 6a, 6b/7b/8b), anchored on box #3's "-north".
+% #1 = optional (X,Y) bubble offset, overriding \NeuralArchNumBubbleOffsetX/Y
+% #2 = optional (X,Y) text offset, overriding \NeuralArchNumTextOffsetX/Y
+% #3 = box name, #4 = label text
+% e.g. \NeuralArchNumLabel[0.2cm,0.5cm][0cm,0.3cm]{c1}{1}
+\NewDocumentCommand{\NeuralArchNumLabel}{
+    O{\NeuralArchNumBubbleOffsetX,\NeuralArchNumBubbleOffsetY}
+    O{\NeuralArchNumTextOffsetX,\NeuralArchNumTextOffsetY}
+    m m}{%
+    \NeuralArchBubble{numtext-#3}{#3-north}{#1}{\NeuralArchNumBubbleSize}{#2}{\NeuralArchNumFont}{#4}%
+}
+
+% Big "A"/"B" bubble -- used identically for the in-diagram A/B and for
+% their legend counterparts, so all four share the same parameters.
+% #1 = optional (X,Y) bubble offset, overriding \NeuralArchLetterBubbleOffsetX/Y
+% #2 = optional (X,Y) text offset, overriding \NeuralArchLetterTextOffsetX/Y
+% #3 = anchor coordinate (e.g. boxA.north east, or 0,0 in the legend)
+% #4 = letter (A or B)
+\NewDocumentCommand{\NeuralArchBigLabel}{
+    O{\NeuralArchLetterBubbleOffsetX,\NeuralArchLetterBubbleOffsetY}
+    O{\NeuralArchLetterTextOffsetX,\NeuralArchLetterTextOffsetY}
+    m m}{%
+    \NeuralArchBubble{lettertext-#4}{#3}{#1}{\NeuralArchLetterBubbleSize}{#2}{\NeuralArchLetterFont}{\NeuralArchCircleLetter{#4}}%
+}
+
+% --------------------------------------------------------
+% Layer captions: shape + name below Observation/Conv/Flatten, all on one
+% shared row (see \NeuralArchLayerCaptionRefBox above).
+% --------------------------------------------------------
+
+\newcommand{\NeuralArchLayerCaptionFont}{%
+    \fontsize{\NeuralArchLayerCaptionTextSize pt}
+             {\dimexpr\NeuralArchLayerCaptionTextSize pt*6/5\relax}
+             \selectfont
+}
+
+% #1 = box name   #2 = dimension text (not bold)   #3 = layer name (bold)
+% Named "layercap-#1" so it can be included in a \node[fit=...] (e.g. the
+% dashed boxes around heads A/B), since it extends below its box and would
+% otherwise be ignored by a fit computed from the box's own corners alone.
+\newcommand{\NeuralArchLayerCaption}[3]{%
+    \node[align=center, anchor=north, font=\NeuralArchLayerCaptionFont]
+        (layercap-#1) at ($(#1-south)+(0,\NeuralArchLayerCaptionOffsetY)$)
+        {#2 \\[\NeuralArchLayerCaptionSkip] \bfseries #3};
+}
+
+
+% --------------------------------------------------------
+% Observation
+% --------------------------------------------------------
+
+\pic[shift={(0,0,0)}] at (0,0,0)
+    {Box={
+        name=obs,
+        caption=,                     % désactivé : on place le texte nous-même (shape + nom)
+        xlabel={{"",""}},
+        zlabel=,
+        fill=ObservationColor,
+        height=42,
+        width=6,
+        depth=42
+    }};
+
+\NeuralArchLayerCaption{obs}{64 $\times$ 64 $\times$ 4}{Observation}
+
+
+% --------------------------------------------------------
+% Convolutional trunk
+% --------------------------------------------------------
+
+\pic[shift={(2,0,0)}] at (obs-east)
+    {Box={
+        name=c1,
+        caption=,                     % désactivé : on place le texte nous-même (shape + nom)
+        xlabel={{"",""}},
+        zlabel=,
+        fill=ConvColor,
+        height=34,
+        width=6,
+        depth=34
+    }};
+
+\NeuralArchLayerCaption{c1}{31 $\times$ 31 $\times$ 16}{Conv}
+\NeuralArchNumLabel{c1}{1}
+
+\draw [connection] (obs-east) -- node {\midarrow} (c1-west);
+
+
+\pic[shift={(1.5,0,0)}] at (c1-east)
+    {Box={
+        name=c2,
+        caption=,
+        xlabel={{"",""}},
+        zlabel=,
+        fill=ConvColor,
+        height=26,
+        width=9,
+        depth=26
+    }};
+
+\NeuralArchLayerCaption{c2}{14 $\times$ 14 $\times$ 32}{Conv}
+\NeuralArchNumLabel{c2}{2}
+
+\draw [connection] (c1-east) -- node {\midarrow} (c2-west);
+
+
+\pic[shift={(1.5,0,0)}] at (c2-east)
+    {Box={
+        name=c3,
+        caption=,
+        xlabel={{"",""}},
+        zlabel=,
+        fill=ConvColor,
+        height=18,
+        width=12,
+        depth=18
+    }};
+
+\NeuralArchLayerCaption{c3}{6 $\times$ 6 $\times$ 64}{Conv}
+\NeuralArchNumLabel{c3}{3}
+
+\draw [connection] (c2-east) -- node {\midarrow} (c3-west);
+
+
+\pic[shift={(1.5,0,0)}] at (c3-east)
+    {Box={
+        name=c4,
+        caption=,
+        xlabel={{"",""}},
+        zlabel=,
+        fill=ConvColor,
+        height=12,
+        width=16,
+        depth=12
+    }};
+
+\NeuralArchLayerCaption{c4}{2 $\times$ 2 $\times$ 128}{Conv}
+\NeuralArchNumLabel{c4}{4}
+
+\draw [connection] (c3-east) -- node {\midarrow} (c4-west);
+
+
+% --------------------------------------------------------
+% Flatten
+% --------------------------------------------------------
+
+\pic[shift={(1.3,0,0)}] at (c4-east)
+    {Box={
+        name=flatten,
+        caption=,                     % désactivé : on place le texte nous-même
+        fill=FlattenColor,
+        opacity=0.85,
+        height=3,
+        width=2,
+        depth=42
+    }};
+
+\NeuralArchLayerCaption{flatten}{512}{Flatten}
+\NeuralArchNumLabel{flatten}{5}
+
+\draw [connection] (c4-east) -- node {\midarrow} (flatten-west);
+
+
+% ============================================================
+% Head A
+% ============================================================
+
+\pic[
+    shift={(\NeuralArchBoxShiftX,3.2,0)}
+] at (flatten-east)
+    {Box={
+        name=aFc1,
+        caption=,
+        fill=FcColor,
+        opacity=0.7,
+        height=3,
+        width=2,
+        depth=16
+    }};
+\NeuralArchLayerCaption{aFc1}{128}{Dense}
+\NeuralArchNumLabel{aFc1}{6a}
+
+\draw [connection] (flatten-east) -- node {\midarrow} (aFc1-west);
+
+
+\pic[shift={(2,0,0)}] at (aFc1-east)
+    {Box={
+        name=aOut,
+        caption=,
+        fill=OutputColor,
+        opacity=0.8,
+        height=3,
+        width=3,
+        depth=8
+    }};
+
+
+\node[align=center]
+    at ($(aOut-south)+(0,-1.2)$)
+    {\bfseries Distribution};
+
+
+\draw [connection]
+    (aFc1-east) -- node {\midarrow} (aOut-west);
+
+
+% ------------------------------------------------------------
+% Box A
+% ------------------------------------------------------------
+
+\node[
+    fit=(aFc1-nearnorthwest)
+        (aFc1-farsouthwest)
+        (aOut-nearsoutheast)
+        (aOut-farnortheast)
+        (layercap-aFc1),
+    inner sep=0pt
+] (boxA-fit) {};
+
+\coordinate (boxA-sw) at
+    ($(boxA-fit.south west) - (\NeuralArchBoxMarginX,\NeuralArchBoxMarginYBottom)$);
+\coordinate (boxA-ne) at
+    ($(boxA-fit.north east) + (\NeuralArchBoxMarginX,\NeuralArchBoxMarginYTop)$);
+
+\node[fit=(boxA-sw)(boxA-ne), inner sep=0pt] (boxA) {};
+
+\draw[dashed, rounded corners=0.1cm] (boxA.south west) rectangle (boxA.north east);
+
+
+% ------------------------------------------------------------
+% Label A + bubble
+% ------------------------------------------------------------
+% Anchor = coin HAUT-DROIT (north east) de la boîte A. Les paramètres
+% partagés des bulles A/B (voir section Paramètres/Bulles) déplacent la
+% bulle et le texte indépendamment par rapport à ce coin.
+
+\NeuralArchBigLabel{boxA.north east}{A}
+
+
+% ============================================================
+% Head B
+% ============================================================
+
+\pic[
+    shift={(\NeuralArchBoxShiftX,-3.2,0)}
+] at (flatten-east)
+    {Box={
+        name=bFc1,
+        caption=,
+        fill=FcColor,
+        opacity=0.7,
+        height=3,
+        width=2,
+        depth=30
+    }};
+\NeuralArchLayerCaption{bFc1}{512}{Dense}
+\NeuralArchNumLabel{bFc1}{6b}
+
+\draw [connection] (flatten-east) -- node {\midarrow} (bFc1-west);
+
+
+\pic[shift={(1.5,0,0)}] at (bFc1-east)
+    {Box={
+        name=bFc2,
+        caption=,
+        fill=FcColor,
+        opacity=0.7,
+        height=3,
+        width=2,
+        depth=22
+    }};
+\NeuralArchLayerCaption{bFc2}{256}{Dense}
+\NeuralArchNumLabel{bFc2}{7b}
+
+\draw [connection]
+    (bFc1-east) -- node {\midarrow} (bFc2-west);
+
+
+\pic[shift={(1.5,0,0)}] at (bFc2-east)
+    {Box={
+        name=bFc3,
+        caption=,
+        fill=FcColor,
+        opacity=0.7,
+        height=3,
+        width=2,
+        depth=16
+    }};
+\NeuralArchLayerCaption{bFc3}{128}{Dense}
+\NeuralArchNumLabel{bFc3}{8b}
+
+\draw [connection]
+    (bFc2-east) -- node {\midarrow} (bFc3-west);
+
+
+\pic[shift={(1.5,0,0)}] at (bFc3-east)
+    {Box={
+        name=bOut,
+        caption=,
+        fill=OutputColor,
+        opacity=0.8,
+        height=3,
+        width=3,
+        depth=8
+    }};
+
+
+\node[align=center]
+    at ($(bOut-south)+(0,-1.2)$)
+    {\bfseries Distribution};
+
+
+\draw [connection]
+    (bFc3-east) -- node {\midarrow} (bOut-west);
+
+
+% ------------------------------------------------------------
+% Box B
+% ------------------------------------------------------------
+
+\node[
+    fit=(bFc1-nearnorthwest)
+        (bFc1-farsouthwest)
+        (bOut-nearsoutheast)
+        (bOut-farnortheast)
+        (layercap-bFc1)
+        (layercap-bFc2)
+        (layercap-bFc3),
+    inner sep=0pt
+] (boxB-fit) {};
+
+\coordinate (boxB-sw) at
+    ($(boxB-fit.south west) - (\NeuralArchBoxMarginX,\NeuralArchBoxMarginYBottom)$);
+\coordinate (boxB-ne) at
+    ($(boxB-fit.north east) + (\NeuralArchBoxMarginX,\NeuralArchBoxMarginYTop)$);
+
+\node[fit=(boxB-sw)(boxB-ne), inner sep=0pt] (boxB) {};
+
+\draw[dashed, rounded corners=0.1cm] (boxB.south west) rectangle (boxB.north east);
+
+
+% ------------------------------------------------------------
+% Label B + bubble
+% ------------------------------------------------------------
+% Idem pour le label B : ancre = coin HAUT-DROIT de la boîte B, mêmes
+% paramètres partagés que le label A.
+
+\NeuralArchBigLabel{boxB.north east}{B}
+
+
+% ============================================================
+% Legend
+% ============================================================
+
+\node[
+    align=center,
+    anchor=north,
+    yshift=-0.3cm
+] at (current bounding box.south) {
+
+    % Circle A -- same \NeuralArchBigLabel macro and parameters as the
+    % in-diagram A, anchored on the local origin of this mini picture.
+    \tikz[baseline=(lettertext-A.base)]{
+        \NeuralArchBigLabel{0,0}{A}
+    }
+    \quad \PongName, \SpaceInvadersName
+    \qquad\qquad
+
+    % Circle B -- idem, same macro and parameters as the in-diagram B.
+    \tikz[baseline=(lettertext-B.base)]{
+        \NeuralArchBigLabel{0,0}{B}
+    }
+    \quad \BreakoutName, \MarioBrosName, \MsPacManName, \SurroundName
+
+};
+
+
+\end{tikzpicture}

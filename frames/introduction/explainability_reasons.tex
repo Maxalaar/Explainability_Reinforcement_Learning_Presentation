@@ -1,0 +1,27 @@
+% Why agents must be explained: the guarantees required before deploying them
+% in safety-critical applications (manuscript, introduction of the chapter
+% "Explainability in Reinforcement Learning"). Same look as the outline frame.
+\begin{frame}
+  \centering
+  \renewcommand{\arraystretch}{2.2}
+  \begin{tabular}{r@{\hspace{0.6cm}}l}
+    {\small\color{black!50} 1} & {\Large Validate the agent before its deployment} \\
+    {\small\color{black!50} 2} & {\Large Identify the origin of a failure} \\
+    {\small\color{black!50} 3} & {\Large Certify that a failure will not occur again} \\
+  \end{tabular}
+
+  \note{
+    Et pourtant, il faut pouvoir expliquer ces agents. Pourquoi ?
+    Aujourd'hui, la plupart des agents sont déployés dans des environnements à faible risque,
+    ou sous supervision humaine.
+    Pour les utiliser dans des applications critiques, il faut des garanties fortes :
+    valider le fonctionnement de l'agent avant de le déployer ;
+    identifier l'origine d'un dysfonctionnement quand il se produit ;
+    et certifier qu'une défaillance observée ne se reproduira pas.
+
+    Plus généralement, il faut pouvoir vérifier que sa stratégie correspond bien
+    aux intentions de ceux qui l'ont conçu : c'est le problème de l'alignement.
+    Un agent peut maximiser sa récompense par une stratégie que personne n'avait prévue,
+    et on ne peut la détecter que si on la comprend.
+  }
+\end{frame}

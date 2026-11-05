@@ -1,0 +1,69 @@
+% From many observations to a point cloud: each observation goes through the
+% policy network (\ActivatedNetwork, illustrative activations), and the latent
+% representation of one hidden layer becomes a point of the latent space. The
+% point cloud is panel (a) of Figure 3.1 of the manuscript
+% (figures/latent_space_analysis/latent_space.tex). Above it, the Mechanistic
+% Hypothesis of the manuscript (chapters/explainability_in_reinforcement_learning/
+% explanation_in_artificial_intelligence.tex).
+\begin{frame}
+  \centering
+  \begin{minipage}{0.75\textwidth}
+    \begin{hypothesis}{Mechanistic Hypothesis}
+      Every AI system results from a sequence of causal computations. Because
+      the rules governing these interactions are mechanical, the behavior of
+      the system can be explained.
+    \end{hypothesis}
+  \end{minipage}
+
+  \vspace{0.3cm}
+  \resizebox{!}{0.5\textheight}{
+  \begin{tikzpicture}
+    % Observations
+    \foreach \index in {4,3,2,1}
+      \node[inner sep=0pt, draw=black!40] (observation-\index) at ({-0.22*\index}, {0.22*\index - 0.3})
+        {\includegraphics[height=2.4cm]{figures/environments/space_invaders_observation_\index.png}};
+    \node[] at ($(observation-4.north) + (0.33, 0.35)$) {Observations};
+
+    % Policy network, with the observed hidden layer
+    \begin{scope}[shift={(0.6, 0)}]
+      \ActivatedNetwork{policy}{11}{4,5,5,3}
+    \end{scope}
+    \node[draw=accent, line width=1pt, rounded corners=1.5mm, fit=(policy-3-1)(policy-3-5), inner sep=1.5mm] (layer) {};
+    \draw[->, thick] (observation-1.east) -- ($(policy-1-2)!0.5!(policy-1-3) + (-0.35, 0)$);
+    \node[] at ($(policy-2-1) + (0.45, 0.85)$) {\scalebox{1.6}{$\pi$}};
+
+    % Latent space: one point per observation
+    \begin{axis}[
+      latent embed, width=6cm, height=5cm,
+      at={(6.6cm, -2.35cm)}, anchor=south west, name=space,
+    ]
+      \plotPoints{figures/latent_space_analysis/cluster_a.data}
+      \plotPoints{figures/latent_space_analysis/cluster_b.data}
+      \plotPoints{figures/latent_space_analysis/cluster_c.data}
+    \end{axis}
+    \node[] at ($(space.north) + (0, 0.3)$) {Latent space};
+    \draw[->, thick, accent] (layer.north) to[out=60, in=160] ($(space.north west) + (0.3, -0.4)$);
+  \end{tikzpicture}
+  }
+
+  \vspace{0.2cm}
+  {\small Projection of observations into the latent space.\par}
+
+  \note{
+    Dans l'approche intrinsèque, je me place plus précisément dans l'explicabilité mécanistique :
+    expliquer le réseau en transformant ses représentations internes en information interprétable.
+    Elle repose sur l'hypothèse mécanistique :
+    un système d'IA n'est qu'une suite de calculs causaux, régis par des règles mécaniques ;
+    son comportement peut donc être expliqué.
+    S'il ne l'est pas, c'est une limite de nos connaissances, pas une propriété du système.
+
+    Concrètement, on prend un grand nombre d'observations, ici des images du jeu.
+    On les fait passer dans le réseau, et on regarde ce que produit une couche cachée :
+    pour chaque observation, un vecteur, sa représentation latente.
+    Chaque observation devient ainsi un point, et l'ensemble de ces points forme
+    un nuage : l'espace latent de la couche.
+
+    Ce nuage n'est pas aléatoire : il a une structure, façonnée par l'apprentissage.
+    Toute la question est de savoir ce que signifie cette structure.
+  }
+\end{frame}

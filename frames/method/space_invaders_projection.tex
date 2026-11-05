@@ -1,0 +1,69 @@
+% Figure 6.3 of the manuscript (figures/clustering_agent_representations/space_invaders_projection.tex),
+% without its legend: the descriptions of the clusters are given orally.
+\NewDocumentCommand{\insertImageWithLine}{m m m m m}{
+    \node[draw=#5, line width=6pt, inner sep=0] (#1) at (#2,#3) {
+        \includegraphics[width=2.5cm]{#4}
+    };
+}
+
+\definecolor{custom_blue}{HTML}{40568d}
+\definecolor{custom_yellow}{HTML}{fee826}
+\definecolor{custom_purple}{HTML}{440053}
+\definecolor{custom_light_green}{HTML}{5eca61}
+\definecolor{custom_dark_green}{HTML}{22928d}
+
+\begin{frame}
+  \centering
+  \resizebox{!}{0.8\textheight}{
+        \begin{tikzpicture}
+            \begin{pgfonlayer}{background}
+                \node[anchor=south west,inner sep=0] (image) at (0,0) {
+                    \includegraphics[]{figures/clustering_agent_representations/resources/projection_2d.pdf}
+                };
+            \end{pgfonlayer}
+
+            \begin{scope}[x={(image.south east)},y={(image.north west)}]
+                \node[circle, draw, inner sep=0.2cm, fill=white] (cluster_1) at (0.4,0.75) {\textbf{1}};
+                \insertImageWithLine{image_1}{0.17}{0.85}{figures/clustering_agent_representations/pictures/space_invaders/5_clusters/early_game/image_1.png}{custom_blue}
+                \insertImageWithLine{image_1}{0.35}{0.95}{figures/clustering_agent_representations/pictures/space_invaders/5_clusters/early_game/image_2.png}{custom_blue}
+
+                \node[circle, draw, inner sep=0.2cm, fill=white] (cluster_2) at (0.65,0.63) {\textbf{2}};
+                \insertImageWithLine{image_1}{0.57}{0.85}{figures/clustering_agent_representations/pictures/space_invaders/5_clusters/finish_right_group/image_1.png}{custom_yellow}
+                \insertImageWithLine{image_1}{0.75}{0.85}{figures/clustering_agent_representations/pictures/space_invaders/5_clusters/finish_right_group/image_2.png}{custom_yellow}
+
+                \node[circle, draw, inner sep=0.2cm, fill=white] (cluster_3) at (0.775,0.50) {\textbf{3}};
+                \insertImageWithLine{image_1}{0.9}{0.55}{figures/clustering_agent_representations/pictures/space_invaders/5_clusters/catch_flying_saucer/image_1.png}{custom_purple}
+                \insertImageWithLine{image_1}{0.85}{0.25}{figures/clustering_agent_representations/pictures/space_invaders/5_clusters/catch_flying_saucer/image_2.png}{custom_purple}
+
+                \node[circle, draw, inner sep=0.2cm, fill=white] (cluster_4) at (0.525,0.25) {\textbf{4}};
+                \insertImageWithLine{image_1}{0.65}{0.125}{figures/clustering_agent_representations/pictures/space_invaders/5_clusters/late_game/image_1.png}{custom_light_green}
+                \insertImageWithLine{image_1}{0.40}{0.125}{figures/clustering_agent_representations/pictures/space_invaders/5_clusters/late_game/image_2.png}{custom_light_green}
+
+                \node[circle, draw, inner sep=0.2cm, fill=white] (cluster_5) at (0.25,0.45) {\textbf{5}};
+                \insertImageWithLine{image_1}{0.075}{0.50}{figures/clustering_agent_representations/pictures/space_invaders/5_clusters/mid_game/image_1.png}{custom_dark_green}
+                \insertImageWithLine{image_1}{0.175}{0.20}{figures/clustering_agent_representations/pictures/space_invaders/5_clusters/mid_game/image_2.png}{custom_dark_green}
+            \end{scope}
+        \end{tikzpicture}
+  }
+
+  \vspace{0.2cm}
+  {\small Latent space of a policy network trained on Space Invaders, with five clusters.\par}
+
+  \note{
+    Voici ce que donne cette extraction sur un réseau qui joue à Space Invaders,
+    avec cinq clusters.
+    Le nuage est une projection en deux dimensions de son espace latent ;
+    les clusters, eux, sont calculés dans l'espace latent complet.
+    Pour chaque cluster, deux observations représentatives.
+
+    Chaque cluster correspond à une phase de jeu que l'on peut interpréter :
+    1, le début de partie, avec peu ou pas d'envahisseurs éliminés ;
+    2, le groupe d'envahisseurs de droite a été éliminé ;
+    3, la poursuite de la soucoupe bonus ;
+    4, la fin de partie, avec quelques envahisseurs rapides près du sol ;
+    5, le milieu de partie, les envahisseurs descendent mais sont déjà moins nombreux.
+
+    Personne n'a indiqué ces phases au réseau : il les a construites seul
+    pour décider de ses actions, et le clustering les retrouve automatiquement.
+  }
+\end{frame}

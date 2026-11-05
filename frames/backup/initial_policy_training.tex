@@ -1,0 +1,21 @@
+% Bonus frame. Figure 7.4a of the manuscript: training of the initial policies
+% with PPO (figures/experiments/initial_policy_training.tex).
+\begin{frame}
+  \centering
+  \input{figures/experiments/initial_policy_training.tex}
+
+  \vspace{0.2cm}
+  {\small Training of the initial policies with PPO.\par}
+
+  \note{
+    Voici l'entraînement des politiques initiales avec PPO.
+    Pour chaque jeu, le retour moyen par épisode est normalisé :
+    0 et 100\,\% correspondent au plus bas et au plus haut retour moyen observés pendant l'entraînement.
+    Dans tous les jeux, le retour augmente puis atteint un plateau, et l'entraînement s'arrête.
+    Il faut quelques centaines d'itérations pour Pong,
+    plusieurs milliers pour Surround et Ms. Pac-Man.
+    On garde le meilleur point de sauvegarde, pas le dernier.
+    Chaque politique atteint un score du même ordre que les scores de référence de la littérature :
+    c'est une cible raisonnable à imiter.
+  }
+\end{frame}
