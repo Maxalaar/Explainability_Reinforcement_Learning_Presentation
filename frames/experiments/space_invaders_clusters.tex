@@ -1,7 +1,16 @@
 % CU, AS and ACU of Space Invaders at layer 4 as a function of the number of
 % clusters (manuscript, Appendix "Additional Results", section Space Invaders;
-% extracted by scripts/experiments_data.py), as for Mario Bros, whose frames
-% define the styles; the circled value, K = 4, is the partition of the next frame.
+% extracted by scripts/experiments_data.py), with the trend of the six environments
+% (previous slides) dashed; the circled value, K = 4, is the partition of the
+% next frame. The styles are shared with the Mario Bros frames.
+% Circled values of K: detailed partitions={<condition on x>}.
+\pgfplotsset{
+  detailed partitions/.style={
+    only marks, mark=o, mark size=3pt, accent, line width=0.9pt,
+    x filter/.expression={(#1) ? x : nan},
+  },
+}
+
 \begin{frame}
   \centering
   \begin{tikzpicture}
@@ -32,8 +41,7 @@
   \note{
     À la quatrième couche, voici l'effet du nombre de clusters sur Space Invaders.
 
-    Le cas de deux clusters est l'inverse de Mario Bros :
-    l'Abstraction Score est très élevé, 0,94, mais les substituts ne s'accordent pas,
+    Avec deux clusters, l'Abstraction Score est très élevé, 0,94, mais les substituts ne s'accordent pas,
     avec une Clustering Universality de 0,31.
 
     Avec quatre clusters, entourés, les deux sont réunis :

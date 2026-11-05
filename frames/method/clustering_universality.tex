@@ -1,6 +1,38 @@
 % Figure 6.4 of the manuscript (figures/clustering_agent_representations/clustering_universality_illustration.tex),
 % complete this time, with the brace and the value of the Clustering Universality.
-% The macro \surrogatepolicy is defined in frames/method/representation_convergence.tex.
+% --- Macro pour une surrogate policy + son ensemble ---
+\newcommand{\surrogatepolicy}[7]{%
+    % #1 : xshift
+    % #2 : index (1,2,3,…)
+    % #3 : liste des coordonnées X des points
+    % #4 : liste des coordonnées Y des points
+    % #5 : liste des coordonnées X des circlepattern
+    % #6 : liste des coordonnées Y des circlepattern
+    % #7 : liste des diamètres des circlepattern
+    \node[policybox] (policy#2) at (#1,0)
+        {\scalebox{2}{$\SurrogatePolicy{#2}$}};
+
+    \begin{scope}[xshift=#1, yshift=-4cm, scale=0.8, transform shape]
+        \node[pointset] (box#2) at (0,0) {};
+        \begin{scope}
+            \clip (box#2.south west) rectangle (box#2.north east);
+            % Circlepattern avec diamètres spécifiques
+            \foreach \cx/\cy [count=\i] in {#5} {
+                \pgfmathsetmacro{\currentcy}{{#6}[\i-1]}
+                \pgfmathsetmacro{\diameter}{{#7}[\i-1]}
+                \node[draw, dashed, circle, minimum size=\diameter] at (\cx cm, \currentcy cm) {};
+            }
+        \end{scope}
+
+        % Points avec E_i dans un cercle bleu
+        \foreach \x/\y [count=\i] in {#3} {
+            \pgfmathsetmacro{\currenty}{{#4}[\i-1]}
+            \node[draw=myblue, circle, inner sep=2pt, fill=white] at (\x cm, \currenty cm) {\scalebox{0.8}{\textcolor{myblue}{\small $\i$}}};
+        }
+    \end{scope}
+    \draw[->, dashed, preaction={draw=white,line width=6pt}] (policy#2) -- ($(box#2.north)+(0,0)$);
+}
+
 \begin{frame}
   \centering
   \resizebox{0.8\textwidth}{!}{
@@ -72,9 +104,11 @@
   {\small Illustration of Clustering Universality in the ideal case.\par}
 
   \note{
-    Il reste à mesurer si l'hypothèse de convergence est vérifiée.
-    Vous vous souvenez de cette figure : c'est exactement ce que mesure
-    la Clustering Universality.
+    Il reste à mesurer si ces réseaux convergent vers les mêmes concepts.
+    Sur la figure, trois substituts placent les mêmes sept observations
+    à des endroits différents de leur espace latent,
+    mais ils les regroupent de la même façon.
+    C'est exactement ce que mesure la Clustering Universality.
     Est-ce que les substituts, entraînés indépendamment,
     regroupent les observations de la même façon ?
     Pour comparer deux partitions, on utilise l'Adjusted Rand Index :

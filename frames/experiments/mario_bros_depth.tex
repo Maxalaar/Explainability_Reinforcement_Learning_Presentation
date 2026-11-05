@@ -2,14 +2,7 @@
 % Appendix "Additional Results", section Mario Bros; extracted by
 % scripts/experiments_data.py): mean across K in blue with its standard
 % deviation, the trend of the six environments (previous slides) dashed, the
-% selected layer 3 shaded. The styles are shared with the Space Invaders frames.
-\pgfplotsset{
-  detailed environment curve/.style={accent, line width=1.5pt, mark=*, mark size=1.2pt},
-  detailed environment spread/.style={accent!15},
-  reference trend/.style={black!45, dashed, line width=0.8pt},
-}
-\tikzset{selected layer/.style={fill=accent!8}}
-
+% selected layer 3 shaded. The styles are defined in the Space Invaders frame.
 \begin{frame}
   \centering
   \begin{tikzpicture}
@@ -48,7 +41,7 @@
   {\small \MarioBrosName: mean $\pm$ std over $K \in [2, 20]$ in blue, trend of the six environments dashed.\par}
 
   \note{
-    Prenons un jeu en détail : Mario Bros.
+    Même analyse pour Mario Bros.
     En bleu, ses métriques couche par couche, moyennées sur les nombres de clusters,
     avec l'écart-type en bande claire ; en pointillés, la tendance des six jeux.
 
@@ -56,11 +49,12 @@
     puis descend jusqu'à 0,37 à la dernière couche.
     L'Abstraction Score monte de 0,44 à 0,83, puis retombe à 0,68 à la dernière couche :
     juste avant la sortie, la partition se rapproche de celle des actions.
-    Les couches 4 et 5 donnent les mêmes valeurs :
+    Comme pour Space Invaders, les couches 4 et 5 donnent les mêmes valeurs :
     la couche 5 n'est que l'aplatissement de la couche 4.
 
     L'Adjusted Clustering Universality est presque nulle aux deux extrémités du réseau,
     et atteint son maximum, 0,24, à la troisième couche convolutive.
     C'est cette couche que l'on retient pour Mario Bros.
+    Mario Bros suit, lui aussi, la tendance des six jeux, en pointillés.
   }
 \end{frame}

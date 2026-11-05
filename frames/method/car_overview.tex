@@ -173,6 +173,11 @@
   {\small Illustration of the Clustering Agent Representation method.\par}
 
   \note{
+    Les clusters de Space Invaders semblent avoir un sens. Mais comment en juger objectivement ?
+    Mon idée : des réseaux entraînés indépendamment sur la même tâche
+    devraient développer les mêmes concepts :
+    c'est ce que j'appelle l'hypothèse de convergence des représentations.
+    Des clusters que des réseaux indépendants retrouvent tous sont donc fiables.
     Pour appliquer ce critère, il faut plusieurs réseaux entraînés indépendamment.
     C'est ce que fait la méthode que je propose, CAR, pour Clustering Agent Representation.
     En apprentissage supervisé, c'est simple. En apprentissage par renforcement, non :
@@ -187,7 +192,7 @@
 
     Tous les substituts ont la même architecture, encodeur puis décodeur,
     mais ils sont entraînés indépendamment, à partir d'initialisations aléatoires différentes.
-    Une fois un substitut entraîné, on extrait ses clusters comme on l'a vu au début :
+    Une fois un substitut entraîné, on extrait ses clusters :
     on projette les observations dans son espace latent grâce à son encodeur,
     et on regroupe automatiquement les points en clusters.
     Les observations sont les mêmes pour tous les substituts :

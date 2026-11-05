@@ -7,16 +7,7 @@
 % explanation_in_artificial_intelligence.tex).
 \begin{frame}
   \centering
-  \begin{minipage}{0.75\textwidth}
-    \begin{hypothesis}{Mechanistic Hypothesis}
-      Every AI system results from a sequence of causal computations. Because
-      the rules governing these interactions are mechanical, the behavior of
-      the system can be explained.
-    \end{hypothesis}
-  \end{minipage}
-
-  \vspace{0.3cm}
-  \resizebox{!}{0.5\textheight}{
+  \resizebox{!}{0.62\textheight}{%
   \begin{tikzpicture}
     % Observations
     \foreach \index in {4,3,2,1}
@@ -43,7 +34,7 @@
     \end{axis}
     \node[] at ($(space.north) + (0, 0.3)$) {Latent space};
     \draw[->, thick, accent] (layer.north) to[out=60, in=160] ($(space.north west) + (0.3, -0.4)$);
-  \end{tikzpicture}
+  \end{tikzpicture}%
   }
 
   \vspace{0.2cm}

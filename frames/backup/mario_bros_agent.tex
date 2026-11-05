@@ -1,0 +1,20 @@
+% Trained agent playing Mario Bros, the environment of the following bonus
+% frames. The video (160 x 210 pixels, the Atari resolution; taken from the
+% KES 2026 presentation) is played by pdfpc (its path is relative to the PDF,
+% in build/); other viewers show its first frame.
+\begin{frame}
+  \centering
+  \movie[width=4.57cm, height=6cm, autostart, loop]{%
+    \includegraphics[width=4.57cm, height=6cm]{videos/mario_bros_thumbnail.png}%
+  }{../videos/mario_bros.mp4}
+
+  \vspace{0.3cm}
+  {\small Reinforcement learning agent playing Mario Bros.\par}
+
+  \note{
+    Voici l'agent qui joue à Mario Bros, l'autre jeu que l'on peut regarder en détail.
+    Mario se déplace sur des plateformes, frappe les ennemis par en dessous
+    pour les retourner, puis les élimine ;
+    le bloc POW, au centre, retourne tous les ennemis au sol d'un coup.
+  }
+\end{frame}

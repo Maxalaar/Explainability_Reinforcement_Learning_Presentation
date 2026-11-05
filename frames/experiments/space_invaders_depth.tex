@@ -1,7 +1,15 @@
 % CU, AS and ACU of Space Invaders as a function of the layer depth
 % (manuscript, Appendix "Additional Results", section Space Invaders; extracted
-% by scripts/experiments_data.py), as for Mario Bros, whose frame defines the
-% styles: the selected layer 4 shaded.
+% by scripts/experiments_data.py): mean across K in blue with its standard
+% deviation, the trend of the six environments (previous slides) dashed, the
+% selected layer 4 shaded. The styles are shared with the Mario Bros frames.
+\pgfplotsset{
+  detailed environment curve/.style={accent, line width=1.5pt, mark=*, mark size=1.2pt},
+  detailed environment spread/.style={accent!15},
+  reference trend/.style={black!45, dashed, line width=0.8pt},
+}
+\tikzset{selected layer/.style={fill=accent!8}}
+
 \begin{frame}
   \centering
   \begin{tikzpicture}
@@ -40,19 +48,21 @@
   {\small \SpaceInvadersName: mean $\pm$ std over $K \in [2, 20]$ in blue, trend of the six environments dashed.\par}
 
   \note{
-    Même analyse pour Space Invaders, le jeu qui nous a servi d'exemple dans la méthode.
+    Prenons un jeu en détail : Space Invaders, le jeu qui nous a servi d'exemple.
+    En bleu, ses métriques couche par couche, moyennées sur les nombres de clusters,
+    avec l'écart-type en bande claire ; en pointillés, la tendance des six jeux.
     Ici, le réseau n'a qu'une couche cachée après la partie convolutive : la couche 6a.
 
     La Clustering Universality est la plus haute à la deuxième couche, 0,81,
     puis descend jusqu'à 0,49 à la dernière.
     L'Abstraction Score monte régulièrement, de 0,28 à 0,74 :
     les premières couches restent proches des observations.
-    Comme pour Mario Bros, les couches 4 et 5 sont identiques,
+    Les couches 4 et 5 donnent les mêmes valeurs,
     la couche 5 n'étant que l'aplatissement de la couche 4.
 
     L'Adjusted Clustering Universality est presque nulle à la première couche,
     et atteint son maximum, 0,35, à la quatrième couche convolutive :
     c'est la couche retenue pour Space Invaders.
-    Les deux jeux suivent la même tendance que l'ensemble des six jeux, en pointillés.
+    Space Invaders suit la même tendance que l'ensemble des six jeux, en pointillés.
   }
 \end{frame}

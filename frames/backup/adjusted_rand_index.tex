@@ -1,0 +1,63 @@
+% Bonus frame, taken from the Inside the Machine Brain presentation
+% (frames/adjusted_rand_index.tex): the formula of the Adjusted Rand Index,
+% used by the Clustering Universality, with its notation.
+\begin{frame}
+  \centering
+  \[
+  \scalebox{0.75}{$\displaystyle
+      \ARI(\mathcal{C}_i, \mathcal{C}_j)
+      =
+      \frac{
+          \displaystyle\sum_{k,l}\binom{n_{kl}}{2}
+          -
+          \dfrac{
+              \displaystyle\sum_{k}\binom{a_k}{2}
+              \cdot
+              \displaystyle\sum_{l}\binom{b_l}{2}
+          }{\dbinom{n}{2}}
+      }{
+          \dfrac{1}{2}\!\left[
+              \displaystyle\sum_{k}\binom{a_k}{2}
+              +
+              \displaystyle\sum_{l}\binom{b_l}{2}
+          \right]
+          -
+          \dfrac{
+              \displaystyle\sum_{k}\binom{a_k}{2}
+              \cdot
+              \displaystyle\sum_{l}\binom{b_l}{2}
+          }{\dbinom{n}{2}}
+      }
+  $}
+  \]
+
+  \vspace{0.3cm}
+  \renewcommand{\arraystretch}{1.5}
+  \resizebox{0.95\textwidth}{!}{%
+  \begin{tabular}[t]{r@{\quad}l}
+    $\mathcal{C}_i,\mathcal{C}_j$ & Two clusterings of $n$ elements \\
+    $n_{kl}$ & \# elements in cluster $k$ of $\mathcal{C}_i$ \textbf{and} $l$ of $\mathcal{C}_j$ \\
+    $a_k = \sum_l n_{kl}$ & Size of cluster $k$ in $\mathcal{C}_i$ \\
+    $b_l = \sum_k n_{kl}$ & Size of cluster $l$ in $\mathcal{C}_j$ \\
+  \end{tabular}%
+  \hspace{0.8cm}%
+  \begin{tabular}[t]{r@{\quad}l}
+    $\tbinom{m}{2}$ & \# pairs among $m$ elements \\
+    \textbf{Num.} & Observed $-$ expected agreements \\
+    \textbf{Den.} & Max possible $-$ expected agreements \\
+    \textbf{Range} & $[-1,1]$: \quad $1$ perfect,\; $0$ random \\
+  \end{tabular}%
+  }
+
+  \note{
+    L'Adjusted Rand Index compare deux partitions des mêmes observations.
+    Il compte les paires d'observations sur lesquelles les deux partitions s'accordent,
+    c'est-à-dire regroupées ensemble dans les deux, ou séparées dans les deux.
+    Au numérateur, cet accord observé moins l'accord attendu par hasard ;
+    au dénominateur, l'accord maximal possible moins ce même accord attendu.
+    Il vaut 1 si les deux partitions sont identiques, 0 si leur accord n'est pas meilleur
+    que le hasard, et il peut être négatif.
+    Contrairement à une simple proportion d'accord, il ne dépend pas
+    de la taille ni du nombre des clusters.
+  }
+\end{frame}
