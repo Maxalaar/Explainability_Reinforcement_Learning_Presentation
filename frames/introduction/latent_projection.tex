@@ -1,60 +1,62 @@
 % From many observations to a point cloud: each observation goes through the
-% policy network (\ActivatedNetwork, illustrative activations), and the latent
-% representation of one hidden layer becomes a point of the latent space. The
-% point cloud is panel (a) of Figure 3.1 of the manuscript
-% (figures/latent_space_analysis/latent_space.tex). Above it, the Mechanistic
-% Hypothesis of the manuscript (chapters/explainability_in_reinforcement_learning/
-% explanation_in_artificial_intelligence.tex).
-\begin{frame}
+% policy network (\ActivatedNetwork, illustrative activations), and the
+% representation built by one hidden layer (highlighted in light red, as in the
+% "Beyond inputs and outputs" frame) becomes a point of the latent space. The
+% point cloud is panel (b) of Figure 3.1 of the manuscript
+% (figures/latent_space_analysis/latent_space.tex): its points are colored by
+% concept, as under the concept hypothesis (this frame merges the former
+% "concept" frame).
+% Same look as the policy network frames: dashed boxes with rounded corners,
+% labels above them, big double arrows, and three colors: the observations in
+% observationColor (blue), the policy and its representations in policyColor
+% (red), the latent space in mygreen, the third color, in place of the action.
+\begin{frame}{Latent space}
   \centering
-  \resizebox{!}{0.62\textheight}{%
+  \Body{%
   \begin{tikzpicture}
+    % Top and bottom of the three boxes, so that they have the same height
+    \coordinate (top) at (0, 1.9);
+    \coordinate (bottom) at (0, -1.9);
+
     % Observations
     \foreach \index in {4,3,2,1}
-      \node[inner sep=0pt, draw=black!40] (observation-\index) at ({-0.22*\index}, {0.22*\index - 0.3})
+      \node[inner sep=0pt, draw=black!40] (observation-\index) at ({-0.22*\index}, {0.22*\index - 0.55})
         {\includegraphics[height=2.4cm]{figures/environments/space_invaders_observation_\index.png}};
-    \node[] at ($(observation-4.north) + (0.33, 0.35)$) {Observations};
+    \node[part box=observationColor, inner xsep=0.25cm, inner ysep=0pt,
+      fit=(observation-4.west |- top)(observation-1.east |- bottom)] (observations) {};
+    \node[part label=observationColor, font=\large] at ($(observations.north) + (0, 0.3)$) {Observations};
 
-    % Policy network, with the observed hidden layer
-    \begin{scope}[shift={(0.6, 0)}]
+    % Policy network, with the hidden layer whose representation is observed
+    \begin{scope}[shift={(2.1, 0)}]
       \ActivatedNetwork{policy}{11}{4,5,5,3}
     \end{scope}
-    \node[draw=accent, line width=1pt, rounded corners=1.5mm, fit=(policy-3-1)(policy-3-5), inner sep=1.5mm] (layer) {};
-    \draw[->, thick] (observation-1.east) -- ($(policy-1-2)!0.5!(policy-1-3) + (-0.35, 0)$);
-    \node[] at ($(policy-2-1) + (0.45, 0.85)$) {\scalebox{1.6}{$\pi$}};
+    \begin{scope}[on background layer]
+      \node[fill=policyColor!10, rounded corners=1.5mm, inner sep=1.5mm,
+        fit=(policy-3-1)(policy-3-5)] (layer) {};
+    \end{scope}
+    \node[part box=policyColor, inner xsep=0.3cm, inner ysep=0pt,
+      fit=(policy-1-1.west |- top)(policy-4-1.east |- bottom)] (policy) {};
+    \node[part label=policyColor, font=\large] at ($(policy.north) + (0, 0.3)$)
+      {Policy \scalebox{1.4}{$\pi$}};
 
     % Latent space: one point per observation
     \begin{axis}[
-      latent embed, width=6cm, height=5cm,
-      at={(6.6cm, -2.35cm)}, anchor=south west, name=space,
+      latent embed, width=4.6cm, height=3.6cm,
+      at={(9.7cm, 0cm)}, anchor=center, name=space,
     ]
-      \plotPoints{figures/latent_space_analysis/cluster_a.data}
-      \plotPoints{figures/latent_space_analysis/cluster_b.data}
-      \plotPoints{figures/latent_space_analysis/cluster_c.data}
+      \plotPoints[color=colorA, mark=*]{figures/latent_space_analysis/cluster_a.data}
+      \plotPoints[color=colorB, mark=square*]{figures/latent_space_analysis/cluster_b.data}
+      \plotPoints[color=colorC, size=2pt, mark=triangle*]{figures/latent_space_analysis/cluster_c.data}
     \end{axis}
-    \node[] at ($(space.north) + (0, 0.3)$) {Latent space};
-    \draw[->, thick, accent] (layer.north) to[out=60, in=160] ($(space.north west) + (0.3, -0.4)$);
+    \node[part box=mygreen, inner xsep=0.2cm, inner ysep=0pt,
+      fit=(space.west |- top)(space.east |- bottom)] (latent) {};
+    \node[part label=mygreen, font=\large] at ($(latent.north) + (0, 0.3)$) {Latent space};
+
+    % Arrows
+    % (thinner than on the policy network frames, since this figure is enlarged)
+    \draw[big arrow=observationColor, double distance=3pt, line width=0.8pt] (observations.east) -- (policy.west);
+    \draw[big arrow=mygreen, double distance=3pt, line width=0.8pt] (policy.east) -- (latent.west);
   \end{tikzpicture}%
   }
-
-  \vspace{0.2cm}
-  {\small Projection of observations into the latent space.\par}
-
-  \note{
-    Dans l'approche intrinsèque, je me place plus précisément dans l'explicabilité mécanistique :
-    expliquer le réseau en transformant ses représentations internes en information interprétable.
-    Elle repose sur l'hypothèse mécanistique :
-    un système d'IA n'est qu'une suite de calculs causaux, régis par des règles mécaniques ;
-    son comportement peut donc être expliqué.
-    S'il ne l'est pas, c'est une limite de nos connaissances, pas une propriété du système.
-
-    Concrètement, on prend un grand nombre d'observations, ici des images du jeu.
-    On les fait passer dans le réseau, et on regarde ce que produit une couche cachée :
-    pour chaque observation, un vecteur, sa représentation latente.
-    Chaque observation devient ainsi un point, et l'ensemble de ces points forme
-    un nuage : l'espace latent de la couche.
-
-    Ce nuage n'est pas aléatoire : il a une structure, façonnée par l'apprentissage.
-    Toute la question est de savoir ce que signifie cette structure.
-  }
+  \Takeaway{The representations of many observations form the latent space}
 \end{frame}

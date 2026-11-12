@@ -1,0 +1,43 @@
+% Follows the two examples of explainability methods. Top: non-mechanistic
+% explainability (the interpretable model and the heatmap seen so far) only
+% uses the observation and the action. Bottom: mechanistic explainability also
+% uses the representation built by the hidden layers of the policy (highlighted
+% in light red, the color of the policy) (manuscript, Definition of Mechanistic Explainability,
+% research_context.tex); the red arrow starts directly from the policy. Both use the same arrows, in the color of their
+% source, toward a block of the same style.
+% Same figure as the "Activations of the policy" frame (\PolicyNetworkFigure).
+\begin{frame}{Beyond inputs and outputs}
+  \centering
+  \Body{\PolicyNetworkFigure{%
+    \tikzset{
+      approach/.style={draw, very thick, rounded corners=0.3cm, fill=white,
+        inner xsep=0.5cm, inner ysep=0.3cm, font=\LARGE},
+      source arrow/.style={-{Stealth[length=4mm]}, very thick, rounded corners=0.5cm},
+    }
+
+    % The hidden layers, behind the neurons and the connections: the representation
+    \begin{scope}[on background layer]
+      \node[fill=policyColor!10, rounded corners=0.3cm, inner sep=0.2cm,
+        fit=(N2-1)(N3-1)(N3-6)(N5-5)] (hidden) {};
+    \end{scope}
+
+    % Top: non-mechanistic explainability uses the observation and the action
+    \node[approach] (non mechanistic) at ($(policy.north) + (0, 2.3)$)
+      {Non-mechanistic explainability};
+    \draw[source arrow, observationColor]
+      ($(observation box.north) + (0, 1.1)$) |- (non mechanistic.west);
+    \draw[source arrow, actionColor]
+      ($(actions box.north) + (0, 1.1)$) |- (non mechanistic.east);
+
+    % Bottom: mechanistic explainability also uses the policy (its representations)
+    \node[approach] (mechanistic) at ($(policy.south) + (0, -2.3)$)
+      {\textbf{Mechanistic explainability}};
+    \draw[source arrow, observationColor]
+      (observation box.south) |- (mechanistic.west);
+    \draw[source arrow, policyColor]
+      (policy.south) -- (mechanistic.north);
+    \draw[source arrow, actionColor]
+      (actions box.south) |- (mechanistic.east);
+  }}
+  \Takeaway{Mechanistic explainability also studies the internal representations}
+\end{frame}

@@ -83,15 +83,18 @@
   }%
 }
 
-% Magnifying glass: the "search" icon of Lucide (lucide.dev, ISC license),
-% drawn from its SVG geometry (24 x 24 grid, circle of radius 8 centered on
-% (11, 11), handle from (16.7, 16.7) to (21, 21), round caps), with the
-% thinner stroke width of 1 that Lucide allows, better suited to a large icon.
-% Usage: \MagnifyingGlass{lens center}{grid unit}{color}.
-\newcommand{\MagnifyingGlass}[3]{%
-  \begin{scope}[shift={#1}, x=#2, y=-#2, line width=#2, line cap=round, draw=#3]
-    \draw (0, 0) circle (8);
-    \draw (5.7, 5.7) -- (10, 10);
+% Gray magnifying glass: a lens slightly veiled in white and a thick handle
+% toward the bottom right. All its sizes are proportional to the lens radius.
+% Usage: \MagnifyingGlass{lens center}{lens radius}.
+\newcommand{\MagnifyingGlass}[2]{%
+  \pgfmathsetlengthmacro{\MagnifyingGlassLens}{0.18*#2}%
+  \pgfmathsetlengthmacro{\MagnifyingGlassHandle}{0.32*#2}%
+  \begin{scope}[shift={#1}, x=#2, y=#2]
+    % The handle starts on the lens circle, with a flat end hidden under the
+    % lens, so that it does not stick out inside the lens; its outer end is round.
+    \draw[black!70, line width=\MagnifyingGlassHandle] (0.7071, -0.7071) -- (1.65, -1.65);
+    \fill[black!70] (1.65, -1.65) circle (0.16);
+    \draw[black!70, line width=\MagnifyingGlassLens, fill=white, fill opacity=0.4] (0, 0) circle (1);
   \end{scope}
 }
 
@@ -124,3 +127,98 @@
     {\footnotesize #4\par}
   \end{minipage}%
 }
+
+% Outlined person icon, shared by the programmed versus learned frames.
+\tikzset{
+  % Outlined person icon, with its name below. Usage: \pic at (x, y) {human};
+  pics/human/.style={code={
+    \draw[thick] (0, 0.55) circle (0.3);
+    \draw[thick] (-0.55, -0.45) arc (180:0:0.55) -- cycle;
+    \node[font=\large] at (0, -0.8) {Human};
+  }},
+}
+
+% Colors of the three parts of an agent, shared by the reinforcement learning
+% frame and the policy network frames: observation, policy, action.
+\colorlet{observationColor}{myblue}
+\colorlet{policyColor}{myred}
+\colorlet{actionColor}{mygreen}
+
+% Big double arrow, entering or leaving the policy. Usage: \draw[big arrow=color] ...
+% Each part (observation, policy, action) is in a dashed box with rounded
+% corners, with its label above it, in its color: part box=color, part label=color.
+\tikzset{
+  part box/.style={draw=#1, very thick, dashed, rounded corners=0.3cm, rectangle},
+  part label/.style={text=#1, font=\LARGE, anchor=base},
+  big arrow/.style={-{Implies}, double, double distance=5pt, line width=1.2pt,
+    draw=#1, shorten <=2mm, shorten >=2mm},
+}
+
+% Policy network of the "deep_policy" and "black_box_policy" frames (from
+% figures/deep_policy.tex of the KES and AAMAS presentations), on one Space
+% Invaders observation: every neuron is colored by its activation
+% (illustrative values, drawn at random with a fixed seed, so that both frames
+% show the same activations); the chosen action, Fire, is in bold. The
+% observation, the policy and the actions are in dashed boxes with rounded
+% corners, in observationColor, policyColor and actionColor; one big arrow enters the policy and one leaves it.
+% The argument is TikZ code drawn last, over the figure; it can use the nodes
+% "policy", "observation box", "actions box" and the neurons N<layer>-<index>.
+% Usage: \PolicyNetworkFigure{code}.
+\newcommand{\PolicyNetworkFigure}[1]{%
+  \begin{tikzpicture}[x=1.75cm, y=1cm]
+    \large
+    \readlist\Nnod{4,5,6,6,5,3}
+    \tikzset{neuron/.style={thick, circle, draw, minimum size=10, inner sep=0.5, outer sep=0.6}}
+    \pgfmathsetseed{11}
+
+    % Neurons, colored by their activation
+    \foreachitem \N \in \Nnod{
+      \def\lay{\Ncnt}
+      \pgfmathsetmacro\prev{int(\Ncnt-1)}
+      \foreach \i [evaluate={\y=\N/2-\i+0.5; \x=\lay;}] in {1,...,\N}{
+        \pgfmathtruncatemacro{\activation}{5 + 85*rnd}
+        \node[neuron, fill=accent!\activation] (N\lay-\i) at (\x,\y) {};
+        \ifnum\lay>1
+          \foreach \j in {1,...,\Nnod[\prev]}{
+            \draw[] (N\prev-\j) -- (N\lay-\i);
+          }
+        \fi
+      }
+    }
+
+    % Output: the most activated neuron gives the chosen action
+    \node[neuron, fill=accent!8] at (N6-1) {};
+    \node[neuron, fill=accent!90] at (N6-2) {};
+    \node[neuron, fill=accent!15] at (N6-3) {};
+
+    % Policy
+    \node[part box=policyColor, fit=(N1-1)(N3-6)(N3-1)(N6-1), inner sep=0.25cm] (policy) {};
+    \node[part label=policyColor] at ($(policy.north) + (0, 0.45cm)$)
+      {Policy \scalebox{1.6}{$\pi$}};
+
+    % Observation, in a box of the height of the policy
+    \node[inner sep=0pt] (observation) at ($(policy.west) + (-2.1, 0)$)
+      {\includegraphics[height=4.5cm]{figures/environments/space_invaders_observation_1.png}};
+    \node[part box=observationColor, inner xsep=0.25cm, inner ysep=0pt,
+      fit=(observation.west |- policy.north)(observation.east |- policy.south)] (observation box) {};
+    \node[part label=observationColor] at ($(observation box.north) + (0, 0.45cm)$) {Observation};
+    \draw[big arrow=observationColor] (observation box.east) -- (policy.west);
+
+    % Actions, in a box of the height of the policy
+    \node[text=actionColor, font=\LARGE, align=left, anchor=west] (actions) at ($(policy.east) + (1.3, 0)$)
+      {Left\\[4pt]\textbf{Fire}\\[4pt]Right};
+    \node[part box=actionColor, inner xsep=0.35cm, inner ysep=0pt,
+      fit=(actions.west |- policy.north)(actions.east |- policy.south)] (actions box) {};
+    \node[part label=actionColor] at ($(actions box.north) + (0, 0.45cm)$) {Action};
+    \draw[big arrow=actionColor] (policy.east) -- (actions box.west);
+
+    #1
+  \end{tikzpicture}%
+}
+
+% Colors of the evaluation metrics, shared by their figures and their equations:
+% the Adjusted Rand Index (and the agreement it measures), in mygreen, one of the
+% three standard colors, and the agreement expected by chance, in gray. The
+% partitions of the surrogate policies are in myred (their color).
+\colorlet{ariColor}{mygreen}
+\colorlet{baselineColor}{black!45}

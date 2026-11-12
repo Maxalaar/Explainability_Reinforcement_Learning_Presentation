@@ -2,8 +2,8 @@
 % clusters (manuscript, Appendix "Additional Results", section Mario Bros;
 % extracted by scripts/experiments_data.py), with the trend of the six environments
 % (previous slides) dashed; the circled values, K = 3 and K = 5, are the
-% partitions detailed in the next two slides. The styles are defined in the
-% Space Invaders frames.
+% partitions detailed in the next two slides. The styles are defined in
+% setup/experiments.tex.
 \begin{frame}
   \centering
   \begin{tikzpicture}
@@ -30,20 +30,4 @@
 
   \vspace{0.3cm}
   {\small \MarioBrosName, layer 3, in blue; trend of the six environments dashed.\par}
-
-  \note{
-    À cette troisième couche, voici maintenant l'effet du nombre de clusters.
-
-    Le cas de deux clusters est l'inverse de Space Invaders :
-    la Clustering Universality vaut 0,99 :
-    les substituts sont presque parfaitement d'accord.
-    Mais l'Abstraction Score est nul : cette partition est déjà donnée par l'une des références.
-    L'Adjusted Clustering Universality est donc nulle, elle aussi.
-    C'est exactement le cas où la Clustering Universality seule serait trompeuse.
-
-    Dès trois clusters, l'Abstraction Score remonte autour de 0,65 et y reste.
-    L'Adjusted Clustering Universality atteint alors son maximum, 0,50, avec trois clusters,
-    puis 0,40 avec cinq ; au-delà, elle reste autour de 0,2 à 0,3.
-    Ce sont ces deux partitions, entourées, que nous allons regarder.
-  }
 \end{frame}

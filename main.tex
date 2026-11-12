@@ -1,9 +1,5 @@
 \documentclass[aspectratio=169]{beamer}
 
-% Speaker notes (in French) are hidden by default. To show them on a second
-% screen with pdfpc, uncomment the following line.
-% \setbeameroption{show notes on second screen=right}
-
 \input{packages.tex}
 \input{setup/setup.tex}
 
@@ -11,69 +7,64 @@
 \author{Maxime Alaarabiou}
 \date{}
 
+% The order of the frames is given here. The frames are sorted by type in
+% frames/: introduction, method, experiments, conclusion, backup (bonus frames
+% for the questions) and legacy (frames that are no longer used).
+
 \begin{document}
 
 \input{frames/title.tex}
-\input{frames/introduction/atari_agent.tex}
 
-% Part 1: reinforcement learning.
-\PartFrame[
-  Commençons par l'apprentissage par renforcement :
-  ce que c'est, et pourquoi il est devenu central.
-]{1}{Reinforcement Learning}
+% Introduction: from an agent playing Atari to its latent space.
+\input{frames/introduction/ia_play_atari.tex}
 \input{frames/introduction/reinforcement_learning.tex}
 \input{frames/introduction/deep_policy.tex}
-\input{frames/introduction/deep_reinforcement_learning_milestones.tex}
-\input{frames/introduction/real_world_agents.tex}
-
-% Part 2: explainability.
-\PartFrame{2}{Explainability}
-\input{frames/introduction/explanation.tex}
+\input{frames/introduction/black_box_policy.tex}
 \input{frames/introduction/explainability_reasons.tex}
-\input{frames/introduction/policy_activations.tex}
+\input{frames/introduction/xrl.tex}
 \input{frames/introduction/explainability_approaches.tex}
+\input{frames/introduction/substitutive_example.tex}
+\input{frames/introduction/intrinsic_example.tex}
+\input{frames/introduction/mechanistic_gap.tex}
 \input{frames/introduction/latent_projection.tex}
-\input{frames/introduction/concept.tex}
-\input{frames/introduction/latent_space_analysis.tex}
-\input{frames/method/space_invaders_projection.tex}
+\input{frames/introduction/latent_space_methods.tex}
 
-% Part 3: the CAR method.
-\PartFrame{3}{Clustering Agent Representation}
+% Method: the Clustering Agent Representation method and its metrics.
+\input{frames/method/space_invaders_projection.tex}
+\input{frames/method/convergence_hypothesis.tex}
 \input{frames/method/car_overview.tex}
+\input{frames/method/adjusted_rand_index.tex}
 \input{frames/method/clustering_universality.tex}
 \input{frames/method/abstraction_score.tex}
-\input{frames/method/evaluation_equations.tex}
+\input{frames/method/adjusted_clustering_universality.tex}
 
-% Part 4: experiments.
-\PartFrame{4}{Experiments}
-\input{frames/experiments/environments.tex}
-\input{frames/experiments/surrogate_architecture.tex}
-\input{frames/experiments/curves_depth.tex}
-\input{frames/experiments/curves_clusters.tex}
-\input{frames/experiments/space_invaders_depth.tex}
-\input{frames/experiments/space_invaders_clusters.tex}
-\input{frames/experiments/space_invaders_coarse.tex}
-\input{frames/experiments/space_invaders_fine.tex}
+% Experiments (to do).
+% \input{frames/experiments/environments.tex}
+% \input{frames/experiments/surrogate_architecture.tex}
+% \input{frames/experiments/curves_depth.tex}
+% \input{frames/experiments/curves_clusters.tex}
+% \input{frames/experiments/space_invaders_depth.tex}
+% \input{frames/experiments/space_invaders_clusters.tex}
+% \input{frames/experiments/space_invaders_coarse.tex}
+% \input{frames/experiments/space_invaders_fine.tex}
 
-% Conclusion.
-\ConclusionFrame
-\input{frames/conclusion/hypotheses_chain.tex}
-\input{frames/conclusion/takeaways.tex}
-\input{frames/conclusion/final_remarks.tex}
+% Conclusion (to do).
+% \input{frames/conclusion/hypotheses_chain.tex}
+% \input{frames/conclusion/takeaways.tex}
+% \input{frames/conclusion/final_remarks.tex}
 
 % Bonus frames, for the questions: numbered after the main frames, without
 % the total (see the footline in setup/theme.tex).
-\appendix
-\input{frames/backup/latent_space_methods.tex}
-\input{frames/backup/mario_bros_agent.tex}
-\input{frames/experiments/mario_bros_depth.tex}
-\input{frames/experiments/mario_bros_clusters.tex}
-\input{frames/experiments/mario_bros_coarse.tex}
-\input{frames/experiments/mario_bros_fine.tex}
-\input{frames/backup/taxonomy.tex}
-\input{frames/backup/car_pipeline.tex}
-\input{frames/backup/adjusted_rand_index.tex}
-\input{frames/backup/initial_policy_training.tex}
-\input{frames/backup/surrogate_policy_training.tex}
+% \appendix
+% \input{frames/backup/mario_bros_agent.tex}
+% \input{frames/experiments/mario_bros_depth.tex}
+% \input{frames/experiments/mario_bros_clusters.tex}
+% \input{frames/experiments/mario_bros_coarse.tex}
+% \input{frames/experiments/mario_bros_fine.tex}
+% \input{frames/backup/taxonomy.tex}
+% \input{frames/backup/car_pipeline.tex}
+% \input{frames/backup/adjusted_rand_index.tex}
+% \input{frames/backup/initial_policy_training.tex}
+% \input{frames/backup/surrogate_policy_training.tex}
 
 \end{document}

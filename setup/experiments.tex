@@ -1,0 +1,39 @@
+% Trends and plot styles of the experiment frames (frames/experiments/), shared
+% by the main frames and the Mario Bros bonus frames. Defined here so that each
+% of these frames compiles even when the others are commented out in main.tex.
+
+% Linear trends of the six environments: \TrendCU, \TrendAS, \TrendACU (depth)
+% and \ClustersTrendCU, \ClustersTrendAS, \ClustersTrendACU (number of clusters).
+\input{figures/experiments/curves_depth_trends.tex}
+\input{figures/experiments/curves_clusters_trends.tex}
+
+% Curves of the six environments (in gray) and their trend (in blue).
+\pgfplotsset{
+  experiment curves/.style={
+    width=4.6cm, height=4.2cm,
+    axis lines=left, grid=major, grid style={black!10},
+    tick label style={font=\scriptsize}, label style={font=\small},
+    title style={font=\small, yshift=-1mm},
+    unbounded coords=jump,
+  },
+  environment curve/.style={black!30, line width=0.6pt, mark=none},
+  summary curve/.style={accent, line width=2pt, mark=none},
+}
+
+% Curves of one detailed environment (Space Invaders, Mario Bros): mean across
+% K with its standard deviation, the trend of the six environments dashed, the
+% selected layer shaded.
+\pgfplotsset{
+  detailed environment curve/.style={accent, line width=1.5pt, mark=*, mark size=1.2pt},
+  detailed environment spread/.style={accent!15},
+  reference trend/.style={black!45, dashed, line width=0.8pt},
+}
+\tikzset{selected layer/.style={fill=accent!8}}
+
+% Circled values of K: detailed partitions={<condition on x>}.
+\pgfplotsset{
+  detailed partitions/.style={
+    only marks, mark=o, mark size=3pt, accent, line width=0.9pt,
+    x filter/.expression={(#1) ? x : nan},
+  },
+}

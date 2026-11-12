@@ -1,0 +1,38 @@
+% Explaining a behavior, in the style of the "From programmed to learned
+% behavior" frame (boxes: information, arrows: transformations). A coded
+% behavior can be explained by asking the human who wrote it; a learned
+% behavior has no author to ask, so it has to be explained from itself.
+% The two Behavior boxes and the two Explanation boxes are aligned; the bottom
+% arrow passes where the human is in the top row (from x = -1.5 to 9.3).
+\begin{frame}{Explaining a learned behavior}
+  \centering
+  \resizebox{0.7\textwidth}{!}{
+    \begin{tikzpicture}[
+        box/.style={draw, thick, rounded corners=10pt, minimum width=3cm,
+          minimum height=2.2cm, align=center, font=\large},
+        transformation/.style={-{Stealth[length=3mm]}, thick,
+          shorten <=1.5mm, shorten >=1.5mm},
+        transformation label/.style={font=\large, above},
+      ]
+      % Top: the behavior is explained by the human who coded it.
+      \node[font=\large\bfseries, myred] at (3.9, 1.65) {Classical programming};
+      \node[box, draw=myred, fill=myred!6] (coded) at (0, 0) {Coded\\Behavior};
+      \pic at (3.9, 0) {human};
+      \node[box, draw=myred, fill=myred!6] (explanation1) at (7.8, 0) {Explanation};
+      \draw[transformation] (coded.east) -- node[transformation label] {Ask} (3.1, 0);
+      \draw[transformation] (4.7, 0) -- node[transformation label] {Answer} (explanation1.west);
+
+      % Dashed separation between the two paradigms.
+      \draw[dashed, black!50] (-1.5, -1.65) -- (9.3, -1.65);
+
+      \node[font=\large\bfseries, mygreen] at (3.9, -2.3) {Machine learning};
+
+      % Bottom: no author to ask, the behavior has to be explained from itself.
+      \begin{scope}[yshift=-4.0cm]
+        \node[box, draw=mygreen, fill=mygreen!6] (learned) at (0, 0) {Learned\\Behavior};
+        \node[box, draw=mygreen, fill=mygreen!6] (explanation2) at (7.8, 0) {Explanation};
+        \draw[transformation] (learned.east) -- node[transformation label] {Explain} (explanation2.west);
+      \end{scope}
+    \end{tikzpicture}
+  }
+\end{frame}

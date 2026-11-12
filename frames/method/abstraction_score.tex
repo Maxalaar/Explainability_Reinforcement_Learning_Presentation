@@ -1,82 +1,113 @@
-% The three baselines of the Abstraction Score (manuscript, Subsection "Abstraction
-% Score"), with its notation: the latent clustering C_i of a surrogate policy is
-% compared with the clusterings of the raw observations, of the action distribution
-% of the initial policy, and of an untrained network of the same architecture, from
-% which it must differ. The three baselines are placed around it, on the vertices
-% of an equilateral triangle.
-% The partition C_i is the point cloud of Figure 3.11 (d).
-\begin{frame}
+% Abstraction Score (manuscript, Subsection "Abstraction Score"), with the same
+% visual grammar as the Clustering Universality frame: on the left, the latent
+% clustering C_i of a surrogate policy (in myred); on the right, the clusterings
+% of the three baselines, each below what it clusters: the raw observations (in
+% myblue), the actions of the initial policy (in mygreen) and an untrained
+% network of the same architecture (in black), the four columns spread over the
+% width. The same seven numbered points
+% are grouped differently in each clustering (illustrative). Each baseline is
+% linked to C_i by an arrow at right angles, labeled with its similarity rho
+% (an ARI), in its color; below, on one line,
+% the equation of the Abstraction Score, with the same colors.
+
+% A clustering of the seven points, in a square latent space with its label in
+% the top left corner. The clusters are given as three lists of points, placed
+% around three fixed centers. Usage:
+% \BaselineSpace{name}{x}{label}{label color}{cluster 1}{cluster 2}{cluster 3},
+% each cluster being a list of point numbers, e.g. {1,2,3}.
+\newcommand{\BaselineSpace}[7]{%
+  \begin{scope}[xshift=#2]
+    % (white background, behind the clusters)
+    \begin{scope}[on background layer]
+      \node[fill=white, minimum size=4.8cm, outer sep=0pt] (#1) at (0, -3.9) {};
+    \end{scope}
+    % Three clusters, away from the label in the top left corner
+    \foreach \members/\cx/\cy [count=\k] in {{#5}/1.05/-2.85, {#6}/-1.05/-4.1, {#7}/0.95/-5.05} {
+      \foreach \p [count=\m] in \members {
+        \pgfmathsetmacro{\px}{\cx + 0.45*cos(90 + 120*(\m - 1))}
+        \pgfmathsetmacro{\py}{\cy + 0.45*sin(90 + 120*(\m - 1))}
+        \node[draw=myblue, circle, inner sep=1.5pt, fill=white, font=\large, text=myblue]
+          (#1-\p) at (\px, \py) {\p};
+      }
+      \begin{scope}[on background layer]
+        \node[draw, dashed, circle, fill=myblue!10, minimum size=1.9cm] at (\cx, \cy) {};
+      \end{scope}
+    }
+    \draw[thick] (#1.south west) rectangle (#1.north east);
+    \node[anchor=north west, inner sep=0pt] at ($(#1.north west) + (0.2, -0.2)$)
+      {\scalebox{1.6}{\Large$\textcolor{#4}{#3}$}};
+  \end{scope}%
+}
+
+\begin{frame}{Abstraction Score}
   \centering
-  % The centers of the three baselines are the vertices of an equilateral
-  % triangle centered on the latent clustering: at distance \Radius from it, at
-  % 90 (top), 210 (bottom left) and 330 degrees (bottom right).
-  \pgfmathsetmacro{\Radius}{3.4}
-  \begin{tikzpicture}[inequality/.style={font=\Large}]
-    % The latent clustering is raised slightly above the center of the triangle,
-    % so that it looks centered on the frame.
-    \coordinate (center) at (0, 0.45);
-    \coordinate (top) at (90:\Radius);
-    \coordinate (left) at (210:\Radius);
-    \coordinate (right) at (330:\Radius);
+  \Body{
+    \begin{tikzpicture}[
+        source arrow/.style={->, thick},
+        rho link/.style={-{Stealth[length=4mm]}, very thick, rounded corners=0.4cm},
+        rho label/.style={fill=white, font=\huge, inner sep=3pt},
+      ]
+      % Columns: C_i, observations, actions, untrained network
+      \def\XObs{9.5}
+      \def\XAct{19}
+      \def\XUntr{28.5}
 
-    % Latent clustering of a surrogate policy, at the center
-    \begin{axis}[latent embed, width=4.0cm, height=3.3cm, at={(center)}, anchor=center, name=partition]
-      \plotEllipse[color=colorA, width=very thick, fill=colorA, fillopacity=0.08]{-3}{1.5}{15}{1.02}{0.58}
-      \plotEllipse[color=colorB, width=very thick, fill=colorB, fillopacity=0.08]{-2.5}{-4}{10}{0.95}{0.51}
-      \plotEllipse[color=colorC, width=very thick, fill=colorC, fillopacity=0.08]{4.2}{-0.5}{-20}{0.65}{1.16}
-      \plotPoints[color=colorA, mark=*]{figures/latent_space_analysis/cluster_a.data}
-      \plotPoints[color=colorB, mark=square*]{figures/latent_space_analysis/cluster_b.data}
-      \plotPoints[color=colorC, size=2pt, mark=triangle*]{figures/latent_space_analysis/cluster_c.data}
-    \end{axis}
-    \node[anchor=east] at ($(partition.west) + (-0.05, 0)$) {$\mathcal{C}_i$};
+      % --- Sources of the clusterings, above them ---
+      % Latent space of a surrogate policy
+      \node[draw=myred, thick, fill=myred!6, rounded corners=0.25cm, minimum height=1.5cm,
+        minimum width=3.4cm] at (0, 0.6) {\scalebox{2.8}{$\SurrogatePolicy{i}$}};
+      % Raw observations
+      \foreach \index in {3,2,1}
+        \node[inner sep=0pt, draw=black!40] at ({\XObs + 0.25*(2 - \index)}, {0.6 + 0.25*(\index - 2)})
+          {\includegraphics[height=2.2cm]{figures/environments/space_invaders_observation_\index.png}};
+      % Actions of the initial policy
+      \begin{scope}[shift={(\XAct, -0.55)}, scale=1.4]
+        \draw[thick, ->] (-1.3, 0) -- (1.4, 0);
+        \draw[thick, ->] (-1.3, 0) -- (-1.3, 1.4);
+        \draw[mygreen, very thick, domain=-1.2:1.3, samples=50, smooth]
+          plot (\x, {1.1*exp(-(\x - 0.05)^2/0.18)});
+      \end{scope}
+      % Untrained network of the same architecture, centered on its column (its
+      % layers are at 1 to 4 times the layer gap from its origin)
+      \pic[network layer gap=0.9cm, network neuron gap=0.55cm] at (\XUntr - 2.25, 0.6) {network={3,4,4,3}};
 
-    % Top: untrained network of the same architecture, centered on its vertex
-    \pic[network layer gap=0.45cm, network neuron gap=0.38cm] (untrained) at ($(top) + (-1.125, 0)$) {network={3,4,4,3}};
-    \node[anchor=west, align=left] at ($(top) + (1.0, 0)$) {$\BaselineClustering{untr}$\\[0.5mm] \small Untrained network};
+      \node[font=\Huge] at (0, 2.9) {Latent space};
+      \node[font=\Huge, text=myblue] at (\XObs, 2.9) {Observations};
+      \node[font=\Huge, text=mygreen] at (\XAct, 2.9) {Actions of $\pi$};
+      \node[font=\Huge] at (\XUntr, 2.9) {Untrained network};
 
-    % Bottom left: raw observations, centered on their vertex
-    \foreach \index in {3,2,1}
-      \node[inner sep=0pt, draw=black!40] (observation-\index) at ($(left) + ({0.15*(2 - \index)}, {0.15*(\index - 2)})$)
-        {\includegraphics[height=1.3cm]{figures/environments/space_invaders_observation_\index.png}};
-    \node[anchor=east, align=right] at ($(left) + (-0.85, 0)$) {$\BaselineClustering{obs}$\\[0.5mm] \small Observations};
+      % --- The four clusterings of the same seven points ---
+      \BaselineSpace{ci}{0cm}{\mathcal{C}_i}{myred}{1,2,3}{4,5}{6,7}
+      \BaselineSpace{cobs}{\XObs cm}{\BaselineClustering{obs}}{myblue}{1,4}{2,5,6}{3,7}
+      \BaselineSpace{cact}{\XAct cm}{\BaselineClustering{act}}{mygreen}{3,4}{1,2,6}{5,7}
+      \BaselineSpace{cuntr}{\XUntr cm}{\BaselineClustering{untr}}{black}{2,3}{4,6,7}{1,5}
 
-    % Bottom right: action distribution of the initial policy, centered on its vertex
-    \begin{axis}[
-      at={(right)}, anchor=center, name=actions,
-      width=1.8cm, height=1.1cm, scale only axis,
-      axis lines=middle, axis line style=thick, ticks=none,
-      xmin=0, xmax=8, ymin=0, ymax=0.45, enlargelimits=upper,
-      every axis plot post/.append style={mark=none, domain=0:8, samples=\numberOfSamplesToPlotCurve, smooth},
-    ]
-      \addplot[thick, mygreen] {gauss(x, 4, 1)};
-    \end{axis}
-    \node[anchor=west, align=left] at ($(right) + (1.1, 0)$) {$\BaselineClustering{act}$\\[0.5mm] \small Actions of $\InitialPolicy$};
+      \foreach \x in {0, \XObs, \XAct, \XUntr}
+        \draw[source arrow] (\x, -0.8) -- (\x, -1.45);
 
-    % The latent clustering must differ from each baseline
-    \node[inequality] at ($(center)!0.52!(top)$) {$\neq$};
-    \node[inequality] at ($(center)!0.53!(left)$) {$\neq$};
-    \node[inequality] at ($(center)!0.53!(right)$) {$\neq$};
-  \end{tikzpicture}
+      % --- Similarity between C_i and each baseline: arrows at right angles,
+      % as in the "Beyond inputs and outputs" frame, from C_i to each baseline ---
+      \draw[rho link, myblue] (0.8, -6.3) -- (0.8, -7.0)
+        -- node[rho label] {$\Similarity{obs}{i} = \ARI(\textcolor{myred}{\mathcal{C}_i}, \BaselineClustering{obs})$} (\XObs, -7.0)
+        -- (\XObs, -6.3);
+      \draw[rho link, mygreen] (0, -6.3) -- (0, -8.0)
+        -- node[rho label] {$\Similarity{act}{i} = \ARI(\textcolor{myred}{\mathcal{C}_i}, \BaselineClustering{act})$} (\XAct, -8.0)
+        -- (\XAct, -6.3);
+      \draw[rho link] (-0.8, -6.3) -- (-0.8, -9.0)
+        -- node[rho label] {$\Similarity{untr}{i} = \ARI(\textcolor{myred}{\mathcal{C}_i}, \BaselineClustering{untr})$} (\XUntr, -9.0)
+        -- (\XUntr, -6.3);
 
-  \vspace{0.4cm}
-  {\small The three baselines of the Abstraction Score.\par}
-
-  \note{
-    Une Clustering Universality élevée ne suffit pas.
-    Les substituts pourraient être d'accord pour une mauvaise raison :
-    parce que leurs clusters recopient simplement quelque chose de trivial.
-
-    On compare donc la partition de chaque substitut à trois références, calculées
-    avec le même algorithme de clustering.
-    Les observations brutes : la partition ne fait-elle que regrouper des images qui se ressemblent ?
-    Les actions de la politique initiale : ne fait-elle que regrouper les observations
-    où l'agent fait la même chose ?
-    Un réseau de même architecture, jamais entraîné : la structure était-elle déjà là
-    avant tout apprentissage ?
-
-    La partition du substitut doit donc être différente de chacune de ces trois références.
-    On mesure la similarité avec chacune par l'Adjusted Rand Index.
-    L'Abstraction Score vaut 1 quand la partition ne ressemble à aucune d'elles :
-    elle capture alors une abstraction apprise par l'agent.
+      % --- The Abstraction Score, on one line below ---
+      \node[anchor=north] at (14.25, -10.0) {%
+        % Both on the same baseline: the sentence is aligned with "AS ="
+        {\Huge One minus the similarity to the closest baseline}%
+        \hspace{1cm}%
+        \scalebox{2.4}{$\displaystyle
+          \AS = 1 - \frac{1}{n} \sum_{i=1}^{n} \max \big(
+            \textcolor{myblue}{|\Similarity{obs}{i}|},
+            \textcolor{mygreen}{|\Similarity{act}{i}|},
+            |\Similarity{untr}{i}| \big)$}};
+    \end{tikzpicture}
   }
+  \Takeaway{AS checks that the clusters are not a copy of a trivial baseline}
 \end{frame}

@@ -2,7 +2,6 @@
 % maximizes the average ACU in each environment (manuscript, Figure 7.6; curves
 % extracted by scripts/experiments_data.py): the six environments in thin gray,
 % the least-squares trend over the six environments in blue, as for the depth.
-\input{figures/experiments/curves_clusters_trends.tex}
 \begin{frame}
   \centering
   \begin{tikzpicture}
@@ -29,16 +28,4 @@
 
   \vspace{0.3cm}
   {\small Best layer of each environment: environments in gray, trend in blue.\par}
-
-  \note{
-    Pour la meilleure couche de chaque jeu, voici les métriques selon le nombre de clusters.
-    La tendance de la Clustering Universality descend doucement, de 0,65 à 0,50 :
-    plus il y a de clusters, plus il est difficile de s'accorder, mais pour l'Adjusted Rand Index,
-    c'est déjà un accord important.
-    Des substituts entraînés indépendamment regroupent donc les observations de façon similaire.
-    L'Abstraction Score reste stable, entre 0,71 et 0,76, et l'Adjusted Clustering Universality reste positive,
-    entre 0,36 et 0,27 :
-    cet accord n'est pas expliqué par les observations, les actions ou l'architecture.
-    C'est le résultat principal : il soutient l'hypothèse de convergence des représentations.
-  }
 \end{frame}

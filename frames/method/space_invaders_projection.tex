@@ -1,10 +1,11 @@
 % Figure 6.3 of the manuscript (figures/clustering_agent_representations/space_invaders_projection.tex),
 % without its legend: the descriptions of the clusters are given orally.
-\NewDocumentCommand{\insertImageWithLine}{m m m m m}{
-    \node[draw=#5, line width=6pt, inner sep=0] (#1) at (#2,#3) {
-        \includegraphics[width=2.5cm]{#4}
-    };
-}
+% The projection of the latent space is at the top in the middle; the pairs of
+% screenshots of the clusters are placed around it, as large as possible, to
+% be visible from afar: clusters 1 and 5 on the left, 2 and 3 on the right,
+% 4 below the projection. Each cluster is a white bubble with its border and
+% its number in its color, with an arrow of the same color, made of vertical
+% and horizontal segments, toward its screenshots, framed in the same color.
 
 \definecolor{custom_blue}{HTML}{40568d}
 \definecolor{custom_yellow}{HTML}{fee826}
@@ -12,58 +13,82 @@
 \definecolor{custom_light_green}{HTML}{5eca61}
 \definecolor{custom_dark_green}{HTML}{22928d}
 
-\begin{frame}
+% Coordinates of the figure, before \Body scales it. The screenshots are 8 cm
+% high and 6.08 cm wide (6.43 cm x 8.35 cm with their frame), 0.6 cm apart.
+% Rows: y = 4.475 (top) and -4.475 (bottom); the screenshots of cluster 4 are
+% 1.5 cm lower (y = -5.975), so that its bubble stays on its cluster. The projection is 19.84 cm wide,
+% centered at x = 0, its top 2 cm above the top row; it is in the background,
+% so its bottom is partly hidden by the screenshots of cluster 4. The side
+% columns start at x = -11.6 and x = 11.6, leaving vertical channels for the
+% arrows between them and the projection.
+\def\ClusterImageHeight{8cm}
+
+% Pair of screenshots of a cluster, named cluster-<number>-a and -b.
+% Usage: \ClusterPair{x of the first screenshot}{y}{number}{directory}{color}.
+\newcommand{\ClusterPair}[5]{%
+  \def\ClusterDirectory{figures/clustering_agent_representations/pictures/space_invaders/5_clusters/#4}%
+  \node[draw=#5, line width=10pt, inner sep=0] (cluster-#3-a) at (#1, #2)
+    {\includegraphics[height=\ClusterImageHeight]{\ClusterDirectory/image_1.png}};
+  \node[draw=#5, line width=10pt, inner sep=0] (cluster-#3-b) at (#1 + 7.03, #2)
+    {\includegraphics[height=\ClusterImageHeight]{\ClusterDirectory/image_2.png}};
+}
+
+% Bubble of a cluster on the projection: white, with its border and its number
+% in the color of the cluster. Usage: \ClusterBubble{coordinate}{number}{color}.
+\newcommand{\ClusterBubble}[3]{%
+  \node[circle, minimum size=1.6cm, inner sep=0pt, fill=white, draw=#3, line width=4pt,
+    text=#3, font=\bfseries] (bubble-#2) at (#1) {\scalebox{2.4}{#2}};
+}
+
+\begin{frame}{Latent space of a Space Invaders agent}
   \centering
-  \resizebox{!}{0.8\textheight}{
-        \begin{tikzpicture}
-            \begin{pgfonlayer}{background}
-                \node[anchor=south west,inner sep=0] (image) at (0,0) {
-                    \includegraphics[]{figures/clustering_agent_representations/resources/projection_2d.pdf}
-                };
-            \end{pgfonlayer}
+  \Body{
+    \begin{tikzpicture}[
+        cluster arrow/.style={-{Stealth[length=8mm]}, line width=4pt, shorten >=3mm},
+      ]
+      % Screenshots: clusters 1 and 5 on the left, 2 and 3 on the right, 4 below
+      \ClusterPair{-21.845}{4.475}{1}{early_game}{custom_blue}
+      \ClusterPair{-21.845}{-4.475}{5}{mid_game}{custom_dark_green}
+      \ClusterPair{14.815}{4.475}{2}{finish_right_group}{custom_yellow}
+      \ClusterPair{14.815}{-4.475}{3}{catch_flying_saucer}{custom_purple}
+      \ClusterPair{-3.02}{-5.975}{4}{late_game}{custom_light_green}
 
-            \begin{scope}[x={(image.south east)},y={(image.north west)}]
-                \node[circle, draw, inner sep=0.2cm, fill=white] (cluster_1) at (0.4,0.75) {\textbf{1}};
-                \insertImageWithLine{image_1}{0.17}{0.85}{figures/clustering_agent_representations/pictures/space_invaders/5_clusters/early_game/image_1.png}{custom_blue}
-                \insertImageWithLine{image_1}{0.35}{0.95}{figures/clustering_agent_representations/pictures/space_invaders/5_clusters/early_game/image_2.png}{custom_blue}
+      % Projection of the latent space, at the top in the middle, behind the screenshots
+      \begin{scope}[on background layer]
+        \node[inner sep=0, anchor=north] (image) at (0, 10.8)
+          {\includegraphics[width=19.84cm]{figures/clustering_agent_representations/resources/projection_2d.pdf}};
+      \end{scope}
 
-                \node[circle, draw, inner sep=0.2cm, fill=white] (cluster_2) at (0.65,0.63) {\textbf{2}};
-                \insertImageWithLine{image_1}{0.57}{0.85}{figures/clustering_agent_representations/pictures/space_invaders/5_clusters/finish_right_group/image_1.png}{custom_yellow}
-                \insertImageWithLine{image_1}{0.75}{0.85}{figures/clustering_agent_representations/pictures/space_invaders/5_clusters/finish_right_group/image_2.png}{custom_yellow}
+      % Arrows (drawn before the bubbles, which hide their start): from each
+      % bubble, out of the projection, along a vertical channel, to the screenshots.
+      \coordinate (channel-1) at (-9.1, 0);
+      \coordinate (channel-5) at (-8.7, 0);
+      \coordinate (channel-2) at (9.1, 0);
+      \coordinate (channel-3) at (8.7, 0);
 
-                \node[circle, draw, inner sep=0.2cm, fill=white] (cluster_3) at (0.775,0.50) {\textbf{3}};
-                \insertImageWithLine{image_1}{0.9}{0.55}{figures/clustering_agent_representations/pictures/space_invaders/5_clusters/catch_flying_saucer/image_1.png}{custom_purple}
-                \insertImageWithLine{image_1}{0.85}{0.25}{figures/clustering_agent_representations/pictures/space_invaders/5_clusters/catch_flying_saucer/image_2.png}{custom_purple}
+      % One bubble per cluster; in this scope, (0, 0) is the bottom left corner
+      % of the projection and (1, 1) its top right corner
+      \begin{scope}[shift={(image.south west)},
+          x={($(image.south east) - (image.south west)$)},
+          y={($(image.north west) - (image.south west)$)}]
+        \path (0.4, 0.75) coordinate (center-1) (0.25, 0.45) coordinate (center-5)
+          (0.525, 0.25) coordinate (center-4) (0.65, 0.63) coordinate (center-2)
+          (0.775, 0.50) coordinate (center-3);
+      \end{scope}
 
-                \node[circle, draw, inner sep=0.2cm, fill=white] (cluster_4) at (0.525,0.25) {\textbf{4}};
-                \insertImageWithLine{image_1}{0.65}{0.125}{figures/clustering_agent_representations/pictures/space_invaders/5_clusters/late_game/image_1.png}{custom_light_green}
-                \insertImageWithLine{image_1}{0.40}{0.125}{figures/clustering_agent_representations/pictures/space_invaders/5_clusters/late_game/image_2.png}{custom_light_green}
+      % (the yellow and the light green are darkened, to be readable on white)
+      \draw[cluster arrow, custom_blue] (center-1) -- (center-1 -| channel-1) |- (cluster-1-b.east);
+      \draw[cluster arrow, custom_dark_green] (center-5) -- (center-5 -| channel-5) |- (cluster-5-b.east);
+      \draw[cluster arrow, custom_yellow!75!black] (center-2) -- (center-2 -| channel-2) |- (cluster-2-a.west);
+      \draw[cluster arrow, custom_purple] (center-3) -- (center-3 -| channel-3) |- (cluster-3-a.west);
+      \draw[cluster arrow, custom_light_green!85!black] (center-4) -- (center-4 |- cluster-4-a.north);
 
-                \node[circle, draw, inner sep=0.2cm, fill=white] (cluster_5) at (0.25,0.45) {\textbf{5}};
-                \insertImageWithLine{image_1}{0.075}{0.50}{figures/clustering_agent_representations/pictures/space_invaders/5_clusters/mid_game/image_1.png}{custom_dark_green}
-                \insertImageWithLine{image_1}{0.175}{0.20}{figures/clustering_agent_representations/pictures/space_invaders/5_clusters/mid_game/image_2.png}{custom_dark_green}
-            \end{scope}
-        \end{tikzpicture}
+      \ClusterBubble{center-1}{1}{custom_blue}
+      \ClusterBubble{center-5}{5}{custom_dark_green}
+      \ClusterBubble{center-2}{2}{custom_yellow!75!black}
+      \ClusterBubble{center-3}{3}{custom_purple}
+      \ClusterBubble{center-4}{4}{custom_light_green!85!black}
+    \end{tikzpicture}
   }
-
-  \vspace{0.2cm}
-  {\small Latent space of a policy network trained on Space Invaders, with five clusters.\par}
-
-  \note{
-    Voici ce que donne ce clustering sur l'espace latent d'un réseau qui joue à Space Invaders,
-    avec cinq clusters.
-    Le nuage est une projection en deux dimensions de son espace latent ;
-    les clusters, eux, sont calculés dans l'espace latent complet.
-    Pour chaque cluster, deux observations représentatives.
-
-    Chaque cluster correspond à une phase de jeu que l'on peut interpréter :
-    1, le début de partie, avec peu ou pas d'envahisseurs éliminés ;
-    2, le groupe d'envahisseurs de droite a été éliminé ;
-    3, la poursuite de la soucoupe bonus ;
-    4, la fin de partie, avec quelques envahisseurs rapides près du sol ;
-    5, le milieu de partie, les envahisseurs descendent mais sont déjà moins nombreux.
-
-    Personne n'a indiqué ces phases au réseau : il les a construites seul
-    pour décider de ses actions, et le clustering les retrouve automatiquement.
-  }
+  \Takeaway{The latent space of a Space Invaders agent is organized into clusters}
 \end{frame}

@@ -1,0 +1,69 @@
+% Adjusted Rand Index (manuscript, Subsection "Adjusted Rand Index"), before
+% the metrics that use it. Left: two clusterings of the same eight points,
+% placed identically but grouped differently, each cluster drawn as a dashed
+% region filled with one of the three colors of the presentation (myred,
+% mygreen, myblue), the rest on a white background; the clusterings in myred
+% (the color of the surrogate policies). Right: the conceptual form of the ARI,
+% colored (the agreement in ariColor, the chance in baselineColor, as in the
+% Clustering Universality frame), how to read its value, and its value for
+% this example: C_i = {1,2,3} {4,5} {6,7,8} and
+% C_j = {1,2} {3,4,5} {6,7,8} give ARI = (5 - 1.75) / (7 - 1.75) = 0.62.
+% The full formula, with the contingency table, is the bonus frame
+% frames/backup/adjusted_rand_index.tex.
+
+% Positions of the eight points, the same in both clusterings.
+\def\AriPoints{1/-1.3/1.1, 2/-0.6/1.45, 3/0.15/0.85, 4/0.95/1.45, 5/1.45/0.75, 6/-1.0/-0.9, 7/-0.2/-1.35, 8/0.6/-0.95}
+
+% One clustering: the eight numbered points in a square box, named <name>-<point>.
+% Usage: \AriClustering{name}{x}.
+\newcommand{\AriClustering}[2]{%
+  \begin{scope}[xshift=#2]
+    % (in the background, below the clusters)
+    \begin{scope}[on background layer]
+      \node[draw, thick, fill=white, minimum size=4cm] (#1) at (0, 0) {};
+    \end{scope}
+    \foreach \p/\x/\y in \AriPoints
+      \node[draw, circle, inner sep=2pt, fill=white, font=\small]
+        (#1-\p) at (\x, \y) {\p};
+  \end{scope}%
+}
+
+% A cluster: a dashed rounded region around some points, filled with one of
+% the three colors. Usage: \AriCluster{color}{points to fit}.
+\newcommand{\AriCluster}[2]{%
+  \begin{scope}[on background layer]
+    \node[draw=#1, dashed, very thick, fill=#1!12, rounded corners=0.45cm, inner sep=0.2cm, fit=#2] {};
+  \end{scope}%
+}
+
+\begin{frame}{Adjusted Rand Index}
+  \centering
+  \Body{
+    \begin{tikzpicture}
+      % Two clusterings of the same points
+      \AriClustering{ci}{0cm}
+      \AriClustering{cj}{5cm}
+      \AriCluster{myblue}{(ci-1)(ci-2)(ci-3)}
+      \AriCluster{myred}{(ci-4)(ci-5)}
+      \AriCluster{mygreen}{(ci-6)(ci-7)(ci-8)}
+      \AriCluster{myblue}{(cj-1)(cj-2)}
+      \AriCluster{myred}{(cj-3)(cj-4)(cj-5)}
+      \AriCluster{mygreen}{(cj-6)(cj-7)(cj-8)}
+      \node[font=\LARGE, anchor=base] at ($(ci.north) + (0, 0.35)$) {$\textcolor{myred}{\mathcal{C}_i}$};
+      \node[font=\LARGE, anchor=base] at ($(cj.north) + (0, 0.35)$) {$\textcolor{myred}{\mathcal{C}_j}$};
+
+      % The ARI, how to read it, and its value for this example
+      \node[anchor=north west, font=\Large] (equation) at (8.6, 2.6) {$\displaystyle
+        \ARI(\textcolor{myred}{\mathcal{C}_i}, \textcolor{myred}{\mathcal{C}_j})
+        =
+        \frac{\textcolor{ariColor}{\text{Agreement}} - \textcolor{baselineColor}{\text{Chance}}}
+             {\text{Maximum} - \textcolor{baselineColor}{\text{Chance}}}$};
+      \node[anchor=north west, align=left, font=\Large] (reading) at ($(equation.south west) + (0, -0.5)$)
+        {$\ARI \approx 1 \;\Rightarrow\;$ identical clusterings\\[4pt]
+         $\ARI \approx 0 \;\Rightarrow\;$ agreement by \textcolor{baselineColor}{chance}};
+      \node[anchor=north west, font=\Large] at ($(reading.south west) + (0, -0.5)$)
+        {In this case, $\ARI(\textcolor{myred}{\mathcal{C}_i}, \textcolor{myred}{\mathcal{C}_j}) \approx 0.62$};
+    \end{tikzpicture}
+  }
+  \Takeaway{The ARI measures how similar two clusterings are, corrected for chance}
+\end{frame}

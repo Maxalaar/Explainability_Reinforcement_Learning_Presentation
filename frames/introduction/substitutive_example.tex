@@ -1,0 +1,39 @@
+% Example of substitutive explainability: the policy network is replaced by a
+% decision tree, an interpretable model that imitates it. The tree is the one
+% of the former "Two approaches to explainability" frame, with tests on the
+% Space Invaders observation, so that its decisions can be read.
+\begin{frame}{Approximation by an interpretable model}
+  \centering
+  \Body{
+    \begin{tikzpicture}[
+        test/.style={draw, thick, rounded corners=6pt, fill=mygreen!6,
+          draw=mygreen, align=center, inner sep=5pt},
+        leaf/.style={draw, thick, rounded corners=3pt, inner sep=4pt,
+          font=\bfseries},
+        branch/.style={thick},
+        answer/.style={font=\small, fill=white, inner sep=1pt},
+        transformation/.style={-{Stealth[length=3mm]}, thick,
+          shorten <=1.5mm, shorten >=1.5mm},
+      ]
+      % The policy network, imitated by the tree
+      \ActivatedNetwork{network}{11}{4,5,5,3}
+      \node[font=\large] at (2.25, 2.0) {Policy $\pi$};
+      \draw[transformation] (4.0, 0) -- node[above, font=\large] {Imitate} (6.3, 0);
+
+      % The decision tree
+      \begin{scope}[shift={(8.9, 0)}]
+        \node[test] (root) at (0, 1.6) {Alien above\\the cannon?};
+        \node[leaf] (fire) at (-1.8, -0.2) {Fire};
+        \node[test] (side) at (1.8, -0.2) {Closest alien\\on the left?};
+        \node[leaf] (left) at (0.6, -1.9) {Left};
+        \node[leaf] (right) at (3.0, -1.9) {Right};
+        \draw[branch] (root) -- node[answer] {yes} (fire);
+        \draw[branch] (root) -- node[answer] {no} (side);
+        \draw[branch] (side) -- node[answer] {yes} (left);
+        \draw[branch] (side) -- node[answer] {no} (right);
+        \node[font=\large] at (0, 2.75) {Decision tree};
+      \end{scope}
+    \end{tikzpicture}
+  }
+  \Takeaway{A decision tree imitates the policy with readable rules}
+\end{frame}

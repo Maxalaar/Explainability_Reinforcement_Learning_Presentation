@@ -1,0 +1,57 @@
+% Alternative to the "Beyond inputs and outputs" frame: the existing methods
+% answer "which observation leads to which action?", the approach of the thesis
+% asks how the agent represents the task, through the representations built by
+% the intermediate layers of the policy. Same colors and dashed boxes as the
+% policy network frames (\PolicyNetworkFigure); the representation is in the
+% color of the policy, since it is part of it, and its neurons are colored by
+% their activation (illustrative values). No style takes a parameter (#1)
+% here: beamer does not allow it inside a frame.
+\begin{frame}{How does the agent represent the task?}
+  \centering
+  \resizebox{0.95\textwidth}{!}{
+    \begin{tikzpicture}[
+        part size/.style={minimum width=2.6cm, minimum height=3cm},
+        header/.style={font=\Large\bfseries},
+        question/.style={font=\Large, align=center},
+        neuron/.style={circle, draw, thick, minimum size=9pt, inner sep=0pt},
+        small arrow/.style={double distance=3pt, line width=1pt},
+      ]
+      % Existing methods: observation -> action
+      \node[header, text=black!50] at (2.0, 4.6) {Existing methods};
+      \node[question, text=black!50] at (2.0, 3.2) {Which observation leads\\to which action?};
+
+      \node[part box=observationColor, part size] (observation1) at (0, 0)
+        {\includegraphics[height=2.4cm]{figures/environments/space_invaders_observation_1.png}};
+      \node[part label=observationColor, font=\large] at ($(observation1.north) + (0, 0.3)$) {Observation};
+      \node[part box=actionColor, part size, text=actionColor, font=\Large\bfseries] (action1) at (4.0, 0) {Fire};
+      \node[part label=actionColor, font=\large] at ($(action1.north) + (0, 0.3)$) {Action};
+      \draw[big arrow=observationColor, small arrow] (observation1.east) -- (action1.west);
+
+      % Separation between the two approaches
+      \draw[black!25, thick] (6.4, 5.0) -- (6.4, -2.4);
+
+      % Approach of the thesis: observation -> representation -> action
+      \begin{scope}[xshift=8.8cm]
+        \node[header] at (4.0, 4.6) {Our approach};
+        \node[question] at (4.0, 3.2) {How does the agent\\represent the task?};
+
+        \node[part box=observationColor, part size] (observation2) at (0, 0)
+          {\includegraphics[height=2.4cm]{figures/environments/space_invaders_observation_1.png}};
+        \node[part label=observationColor, font=\large] at ($(observation2.north) + (0, 0.3)$) {Observation};
+
+        \node[part box=policyColor, part size] (representation) at (4.0, 0) {};
+        \foreach \activation [count=\i] in {70, 20, 85, 40, 10}
+          \node[neuron, fill=accent!\activation] at (4.0, {1.0 - (\i - 1)*0.5}) {};
+        \node[part label=policyColor, font=\large] at ($(representation.north) + (0, 0.3)$) {Representation};
+        \node[font=\normalsize, text=policyColor, below=0.15cm of representation]
+          {intermediate layers of $\pi$};
+
+        \node[part box=actionColor, part size, text=actionColor, font=\Large\bfseries] (action2) at (8.0, 0) {Fire};
+        \node[part label=actionColor, font=\large] at ($(action2.north) + (0, 0.3)$) {Action};
+
+        \draw[big arrow=observationColor, small arrow] (observation2.east) -- (representation.west);
+        \draw[big arrow=policyColor, small arrow] (representation.east) -- (action2.west);
+      \end{scope}
+    \end{tikzpicture}
+  }
+\end{frame}

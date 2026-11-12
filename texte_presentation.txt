@@ -1,0 +1,70 @@
+I) Introduction
+
+1) Vidéo (An AI playing Space Invaders)
+- On peut voir sur cette vidéo une IA qui joue à un jeu Atari.
+- Ce jeu est Space Invaders, dans lequel l'objectif est de détruire les envahisseurs extraterrestres qui descendent vers le bas de l'écran.
+- En haut de l'écran, on voit le score de l'IA : il augmente à chaque fois qu'un envahisseur est détruit.
+- L'IA qu'on voit jouer n'a utilisé aucune connaissance humaine pour apprendre à jouer à ce jeu.
+- Par le passé, quand on voulait créer une IA, on codait à la main son comportement, c'est-à-dire comment elle devait agir en fonction de la situation.
+- Dans les approches modernes, ce qui fonctionne le mieux, c'est de laisser la machine apprendre par elle-même.
+- Pour qu'elle apprenne à jouer par elle-même, on utilise ce qu'on appelle l'apprentissage par renforcement.
+
+2) Principe de l'apprentissage par renforcement (Principle of Reinforcement Learning)
+- L'apprentissage par renforcement est une branche de l'apprentissage machine dans laquelle interagissent deux éléments : l'agent et l'environnement.
+- L'environnement est la formalisation du problème : il décrit tout ce qui n'est pas directement contrôlé par l'agent.
+- Dans notre exemple, l'environnement correspond au jeu Atari Space Invaders : ses règles, ses mécaniques et son système de score.
+- L'agent est l'entité qui agit sur l'environnement dans le but d'atteindre un objectif.
+- Dans le jeu Atari, l'objectif de l'agent est de maximiser son score.
+- Un agent est divisé en trois parties : l'observation, le traitement de l'information et les actions.
+- L'observation est la manière dont l'agent perçoit son environnement : dans notre cas, ce sont les pixels de l'écran du jeu.
+- Le traitement de l'information est la fonction qui, à partir de l'observation, choisit l'action appropriée. On peut la voir comme le cerveau de l'agent.
+- On appelle cette fonction la politique, et on la représente par la lettre grecque pi.
+- Les actions sont les différents moyens dont dispose l'agent pour agir sur l'environnement : dans notre exemple, ce sont les boutons de la manette Atari.
+- Après chaque action, l'environnement renvoie une récompense : ici, les points gagnés en détruisant des envahisseurs.
+- L'algorithme d'apprentissage par renforcement utilise ces récompenses pour améliorer la politique.
+
+3) Évolution d'un apprentissage par renforcement
+- Au début de l'apprentissage, l'agent ne connaît rien au fonctionnement de l'environnement.
+- Il commence donc par agir de manière aléatoire : pour une observation donnée, il choisit une action au hasard.
+- Mais au fur et à mesure de ses interactions, il explore son environnement et comprend ses mécanismes.
+- Cela lui permet de développer une stratégie qui maximise sa récompense sur le long terme.
+- Vous pouvez voir ici l'évolution de la récompense moyenne obtenue sur une partie, en fonction du temps d'entraînement.
+- Au début, l'agent ne connaît rien, donc il fait de mauvais scores. Plus le temps passe, plus il comprend le fonctionnement du jeu et plus ses performances s'améliorent.
+- Dans un apprentissage par renforcement, les capacités d'observation et d'action de l'agent sont fixées par l'environnement.
+- Ce qu'on optimise, c'est donc la fonction pi, qu'on améliore de manière itérative.
+- Dans les approches modernes, cette politique est représentée par un réseau de neurones : on parle alors d'apprentissage par renforcement profond (Deep Reinforcement Learning).
+
+4) Activations de la politique (Activations of the policy for one observation)
+- Voici une politique représentée par un réseau de neurones.
+- On appelle cette structure un réseau de neurones parce qu'elle est constituée de plusieurs unités de calcul, les neurones, reliées entre elles par des connexions.
+- Les ronds représentent les neurones, et les traits représentent les connexions entre les neurones.
+- Le réseau prend en entrée l'observation, c'est-à-dire l'image du jeu sous forme de pixels.
+- L'information se propage ensuite à travers le réseau, jusqu'à la sortie, qui donne l'action associée à cette observation.
+- On ne passe pas directement de l'observation à l'action : l'information traverse plusieurs étapes de calcul intermédiaires, qu'on appelle les couches cachées.
+- Au début de l'apprentissage, les poids des connexions sont initialisés aléatoirement, puis ils sont ajustés au fur et à mesure de l'apprentissage pour améliorer les décisions de l'agent.
+- Sur la diapo, la couleur de chaque neurone indique son activation pour cette observation : plus le neurone est foncé, plus il est activé.
+- En sortie, le neurone le plus activé donne l'action choisie : ici, l'agent décide de tirer (Fire).
+
+5) Pourquoi cette action ? (Why this action?)
+- On reprend exactement le même réseau, avec les mêmes activations.
+- On a accès à toutes les valeurs du réseau : chaque neurone, chaque connexion, chaque activation. Tout est observable.
+- Et pourtant, en regardant ces valeurs, on est incapable de dire pourquoi l'agent a décidé de tirer.
+- Ces valeurs sont des nombres qui n'ont pas de sens pour un humain : tout est observable, mais rien n'est compréhensible.
+- C'est ce qu'on appelle un problème de boîte noire.
+
+6) Pourquoi expliquer un agent ? (Why explain an agent?)
+- Pourquoi est-ce un problème de ne pas savoir pourquoi l'agent agit ? Pour trois raisons.
+- Premièrement, pour valider l'agent avant de le déployer.
+- Un bon score ne suffit pas : un agent peut tirer parce qu'un envahisseur est au-dessus de lui… ou pour une raison absurde qui marche par hasard. Avant de le déployer, il faut savoir laquelle.
+- Deuxièmement, pour identifier l'origine d'une défaillance.
+- Si l'agent se trompe, il faut comprendre ce qui, dans son raisonnement, l'a conduit à cette erreur.
+- Troisièmement, pour certifier qu'une défaillance ne se reproduira pas.
+- Une fois l'erreur corrigée, il faut pouvoir garantir que l'agent ne la refera pas dans une situation similaire.
+- Ces garanties sont indispensables avant de confier une tâche critique à un agent.
+
+7) L'apprentissage par renforcement explicable (Explainable Reinforcement Learning (XRL))
+- Le domaine qui cherche à répondre à cette question s'appelle l'apprentissage par renforcement explicable, en anglais Explainable Reinforcement Learning, ou XRL.
+- Son objectif est de rendre les décisions d'un agent compréhensibles par un humain.
+- Une méthode d'XRL prend en entrée la politique de l'agent et produit une explication.
+- Cette explication est ensuite interprétée par un humain, qui peut alors comprendre pourquoi l'agent agit comme il le fait.
+- Il existe aujourd'hui de nombreuses méthodes d'XRL, très différentes les unes des autres.

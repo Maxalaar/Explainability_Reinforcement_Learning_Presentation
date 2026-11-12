@@ -1,20 +1,24 @@
-% Bonus frame. Figure 3.11 of the manuscript
+% Figure 3.11 of the manuscript
 % (figures/latent_space_analysis/latent_space_overview.tex): the four latent
 % space analysis methods applied to the same point cloud. Its lengths and the
-% clustering panel are defined with slide "Concept Structure"
-% (frames/introduction/latent_space_analysis.tex).
-\begin{frame}
+% clustering panel are defined in setup/latent_space_panels.tex.
+% Each panel has its name below it; the four square panels are on one row,
+% each one placed next to the previous one.
+\begin{frame}{Four ways to analyze the latent space}
   \centering
-  \resizebox{!}{0.8\textheight}{
+  \Body{
 \begin{tikzpicture}
+  % Square panels, and markers slightly larger than in the other figures
+  % (this frame only)
+  \pgfkeys{/plotpoints/size=1.9pt}\def\TriangleSize{2.5pt}
 
   % ============================================================
-  % (a) TOP-LEFT — Probing
+  % (a) Probing, — Probing
   % ============================================================
   \begin{scope}[xshift=0pt, yshift=0pt]
   \begin{axis}[
     name=axisProbing,
-    latent embed, width=\ovPanelWd, height=\ovPanelHt,
+    latent embed, width=\ovPanelHt, height=\ovPanelHt,
   ]
     \fill[colorA, opacity=0.10]
       (axis cs:-7,-4) -- (axis cs:-7,5.5) -- (axis cs:2.5,5.5) -- cycle;
@@ -29,40 +33,38 @@
     \plotProbe[color=colorC]{-2}{4}
     \plotPoints[color=colorA, mark=*]{figures/latent_space_analysis/cluster_a.data}
     \plotPoints[color=colorB, mark=square*]{figures/latent_space_analysis/cluster_b.data}
-    \plotPoints[color=colorC, size=2pt, mark=triangle*]{figures/latent_space_analysis/cluster_c.data}
+    \plotPoints[color=colorC, size=\TriangleSize, mark=triangle*]{figures/latent_space_analysis/cluster_c.data}
   \end{axis}
-  \node[anchor=north, yshift=-6pt] at (axisProbing.south)
-    {(a) Probing};
+  \node[anchor=north, yshift=-6pt, font=\large] (axisProbingLabel) at (axisProbing.south) {Probing};
   \end{scope}
 
   % ============================================================
-  % (b) TOP-RIGHT — Directions
+  % (b) — Directions
   % ============================================================
-  \begin{scope}[xshift=\ovPanelGap, yshift=0pt]
+  \begin{scope}
   \begin{axis}[
-    name=axisDirections,
-    latent embed, width=\ovPanelWd, height=\ovPanelHt,
+    name=axisDirections, at={($(axisProbing.east) + (1.2cm, 0)$)}, anchor=west,
+    latent embed, width=\ovPanelHt, height=\ovPanelHt,
   ]
     \plotPoints[color=colorA, mark=*]{figures/latent_space_analysis/cluster_a.data}
     \plotPoints[color=colorB, mark=square*]{figures/latent_space_analysis/cluster_b.data}
-    \plotPoints[color=colorC, size=2pt, mark=triangle*]{figures/latent_space_analysis/cluster_c.data}
+    \plotPoints[color=colorC, size=\TriangleSize, mark=triangle*]{figures/latent_space_analysis/cluster_c.data}
     \plotProbe[color=colorDirBA, style=dashed, width=thick]{-11}{-31.5}
     \plotDirection[color=colorDirBA]{-2.5}{-4.0}{-3.0}{1.5}
     \plotProbe[color=colorDirBC, style=dashed, width=thick]{0.5224}{-2.694}
     \plotDirection[color=colorDirBC]{-2.5}{-4.0}{4.2}{-0.5}
     \fill[colorB] (axis cs:-2.5,-4.0) circle (4pt);
   \end{axis}
-  \node[anchor=north, yshift=-6pt] at (axisDirections.south)
-    {(b) Directions};
+  \node[anchor=north, yshift=-6pt, font=\large] (axisDirectionsLabel) at (axisDirections.south) {Directions};
   \end{scope}
 
   % ============================================================
-  % (c) BOTTOM-LEFT — Superposition
+  % (c) — Superposition
   % ============================================================
-  \begin{scope}[xshift=0pt, yshift=-\ovRowGap]
+  \begin{scope}
   \begin{axis}[
-    name=axisSAE,
-    width=\ovPanelWd, height=\ovPanelHt,
+    name=axisSAE, at={($(axisDirections.east) + (1.2cm, 0)$)}, anchor=west,
+    width=\ovPanelHt, height=\ovPanelHt,
     xmin=-8.5, xmax=8.5, ymin=-6, ymax=9,
     axis lines=none, ticks=none, clip=true,
   ]
@@ -77,39 +79,20 @@
     \node[colorC, font=\small\bfseries, below right] at (axis cs:6.062,-3.7) {$C$};
     \plotPoints[color=colorA, mark=*]{figures/latent_space_analysis/sae_right_a.data}
     \plotPoints[color=colorB, mark=square*]{figures/latent_space_analysis/sae_right_b.data}
-    \plotPoints[color=colorC, size=2pt, mark=triangle*]{figures/latent_space_analysis/sae_right_c.data}
+    \plotPoints[color=colorC, size=\TriangleSize, mark=triangle*]{figures/latent_space_analysis/sae_right_c.data}
   \end{axis}
-  \node[anchor=north, yshift=-6pt] at (axisSAE.south)
-    {(c) Superposition};
+  \node[anchor=north, yshift=-6pt, font=\large] (axisSAELabel) at (axisSAE.south) {Superposition};
   \end{scope}
 
 % ============================================================
-  % (d) BOTTOM-RIGHT — Clustering
+  % (d) — Clustering
   % ============================================================
-  \begin{scope}[xshift=\ovPanelGap, yshift=-\ovRowGap]
-  \ClusteringPanel
-  \node[anchor=north, yshift=-6pt] at (axisClustering.south)
-    {(d) Clustering};
+  \begin{scope}
+  \ClusteringPanel[width=\ovPanelHt, at={($(axisSAE.east) + (1.2cm, 0)$)}, anchor=west]
+  \node[anchor=north, yshift=-6pt, font=\large] (axisClusteringLabel) at (axisClustering.south) {Clustering};
   \end{scope}
 
 \end{tikzpicture}
   }
-
-  \vspace{0.2cm}
-  {\small Four latent space analysis methods, applied to the same point cloud.\par}
-
-  \note{
-    Voici les quatre familles de méthodes d'analyse de l'espace latent,
-    appliquées au même nuage de points.
-    Le probing entraîne des classifieurs simples pour retrouver une information donnée.
-    Les directions cherchent des axes de l'espace qui correspondent à un concept.
-    La superposition suppose que plusieurs concepts sont encodés dans les mêmes dimensions,
-    comme des directions presque orthogonales.
-    Le clustering regroupe les représentations proches.
-
-    Les trois premières familles supposent que les concepts se retrouvent
-    par une décomposition linéaire de l'espace latent.
-    Le clustering est la seule qui ne fait pas cette hypothèse :
-    c'est pourquoi CAR s'appuie sur lui.
-  }
+  \Takeaway{Several methods look for structure in the latent space}
 \end{frame}

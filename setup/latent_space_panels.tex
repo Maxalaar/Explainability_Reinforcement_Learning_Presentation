@@ -1,0 +1,34 @@
+% Panel sizes and clustering panel of the latent space figures, used by
+% frames/introduction/latent_space_methods.tex (and by the former frame
+% frames/legacy/latent_space_analysis.tex). Defined here so that these frames
+% compile independently of each other.
+\newlength{\ovPanelWd}
+\newlength{\ovPanelHt}
+\newlength{\ovPanelGap}
+\newlength{\ovRowGap}
+\setlength{\ovPanelWd}{5.5cm}
+\pgfmathsetlength{\ovPanelHt} {\ovPanelWd * 5 / 6}
+\pgfmathsetlength{\ovPanelGap}{\ovPanelWd * 1}
+\pgfmathsetlength{\ovRowGap}  {\ovPanelHt * 1}
+
+% Panel (d) of the figure, clustering: on its own in this frame, and with the
+% three other methods in the frame "Four ways to analyze the latent space".
+% The size of the triangles is \TriangleSize (2pt, redefined by a frame to
+% enlarge them). The optional argument is added to the options of the axis (e.g. its position).
+\def\TriangleSize{2pt}
+\newcommand{\ClusteringPanel}[1][]{%
+  \begin{axis}[
+    name=axisClustering,
+    latent embed, width=\ovPanelWd, height=\ovPanelHt, #1
+  ]
+    \plotEllipse[color=colorA, width=very thick, fill=colorA, fillopacity=0.08]
+      {-3}{1.5}{15}{1.4}{0.8}
+    \plotEllipse[color=colorB, width=very thick, fill=colorB, fillopacity=0.08]
+      {-2.5}{-4}{10}{1.3}{0.7}
+    \plotEllipse[color=colorC, width=very thick, fill=colorC, fillopacity=0.08]
+      {4.2}{-0.5}{-20}{0.9}{1.6}
+    \plotPoints[color=colorA, mark=*]{figures/latent_space_analysis/cluster_a.data}
+    \plotPoints[color=colorB, mark=square*]{figures/latent_space_analysis/cluster_b.data}
+    \plotPoints[color=colorC, size=\TriangleSize, mark=triangle*]{figures/latent_space_analysis/cluster_c.data}
+  \end{axis}%
+}

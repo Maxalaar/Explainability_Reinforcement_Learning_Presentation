@@ -48,16 +48,4 @@
     \textbf{Range} & $[-1,1]$: \quad $1$ perfect,\; $0$ random \\
   \end{tabular}%
   }
-
-  \note{
-    L'Adjusted Rand Index compare deux partitions des mêmes observations.
-    Il compte les paires d'observations sur lesquelles les deux partitions s'accordent,
-    c'est-à-dire regroupées ensemble dans les deux, ou séparées dans les deux.
-    Au numérateur, cet accord observé moins l'accord attendu par hasard ;
-    au dénominateur, l'accord maximal possible moins ce même accord attendu.
-    Il vaut 1 si les deux partitions sont identiques, 0 si leur accord n'est pas meilleur
-    que le hasard, et il peut être négatif.
-    Contrairement à une simple proportion d'accord, il ne dépend pas
-    de la taille ni du nombre des clusters.
-  }
 \end{frame}

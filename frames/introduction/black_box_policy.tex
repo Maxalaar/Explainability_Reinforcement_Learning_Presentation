@@ -1,0 +1,13 @@
+% Follows the "Activations of the policy" frame: the same network, with the
+% same activations (same random seed), veiled by a large question mark.
+% Every value of the network is observable, yet nothing tells why the agent
+% chose Fire: this is what motivates explainability.
+\begin{frame}{Why this action?}
+  \centering
+  \Body{\PolicyNetworkFigure{%
+    % The network is veiled: its values do not explain the decision
+    \fill[white, opacity=0.75, rounded corners=0.3cm] (policy.south west) rectangle (policy.north east);
+    \node[font=\bfseries, text=policyColor] at (policy.center) {\scalebox{6}{?}};
+  }}
+  \Takeaway{Everything is observable, nothing is understandable}
+\end{frame}

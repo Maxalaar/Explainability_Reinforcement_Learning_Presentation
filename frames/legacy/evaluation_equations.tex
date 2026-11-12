@@ -14,20 +14,4 @@
     \LearningStep{Agreement beyond the baselines}
       {\ACU = \CU - \frac{1}{n} \sum_{i=1}^{n} \max \left( \left|\Similarity{obs}{i}\right|, \left|\Similarity{act}{i}\right|, \left|\Similarity{untr}{i}\right| \right)}
   \end{minipage}
-
-  \note{
-    Formellement, trois métriques.
-
-    La Clustering Universality est la moyenne de l'Adjusted Rand Index
-    sur toutes les paires de substituts : elle mesure leur accord.
-
-    L'Abstraction Score part des similarités avec les trois références.
-    Pour chaque substitut, on garde la plus forte, et on la retranche à 1 :
-    un score proche de 1 signifie que la partition ne ressemble à aucune référence.
-
-    L'Adjusted Clustering Universality combine les deux :
-    c'est la Clustering Universality, moins ce que les références expliquent.
-    Elle garde l'accord entre les substituts qui n'est pas trivial.
-    Une valeur élevée est le meilleur argument en faveur de l'hypothèse de convergence.
-  }
 \end{frame}

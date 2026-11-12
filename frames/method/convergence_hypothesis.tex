@@ -1,0 +1,77 @@
+% Between the clusters of one agent ("Latent space of a Space Invaders agent")
+% and the CAR method: the Representation Convergence Hypothesis of the
+% manuscript (chapters/clustering_agent_representations/
+% representation_convergence_hypothesis.tex), shown graphically. The same task
+% is learned by two models (different weights: different activations); each one
+% develops the same concepts A, B and C (same colors and markers as in the latent
+% space frames), placed differently in its latent space.
+% Illustrative: the concepts are not computed from trained models.
+
+% Small cluster of a concept: a few markers around a center, with its letter.
+% Usage: \ConceptCluster{x}{y}{mark}{color}{letter}.
+\newcommand{\ConceptCluster}[5]{%
+  \foreach \dx/\dy in {0/0, 0.28/0.12, -0.25/0.15, 0.1/-0.25, -0.2/-0.2, 0.3/-0.15} {
+    \fill[#4] (#1 + \dx, #2 + \dy) node {\pgfuseplotmark{#3}};
+  }
+  \node[text=#4, font=\Large\bfseries, anchor=west] at (#1 + 0.5, #2) {#5};
+}
+
+\begin{frame}{Representation Convergence Hypothesis}
+  \centering
+  \Body{
+    \begin{tikzpicture}[
+        concepts/.style={part box=mygreen, minimum width=3.8cm, minimum height=2.8cm},
+      ]
+      \pgfsetplotmarksize{2.5pt}
+
+      % The task
+      \node[inner sep=0pt] (task image) at (0, 0)
+        {\includegraphics[height=3cm]{figures/environments/space_invaders_observation_1.png}};
+      \node[part box=observationColor, inner sep=0.2cm, fit=(task image)] (task) {};
+      \node[part label=observationColor, font=\large] at ($(task.north) + (0, 0.3)$) {Task};
+
+      % Two models trained independently on it: different weights. The layer
+      % whose latent space is considered is highlighted in light red, as in
+      % "The latent space" frame.
+      \foreach \model/\y/\seed in {1/2.2/11, 2/-2.2/23} {
+        \begin{scope}[shift={(3.35, \y)}]
+          \ActivatedNetwork{model\model}{\seed}{4,5,5,3}
+        \end{scope}
+        \begin{scope}[on background layer]
+          \node[fill=policyColor!10, rounded corners=1.5mm, inner sep=1.5mm,
+            fit=(model\model-3-1)(model\model-3-5)] {};
+        \end{scope}
+        \node[part box=policyColor, inner xsep=0.3cm, inner ysep=0.35cm,
+          fit=(model\model-1-1)(model\model-2-1)(model\model-2-5)(model\model-4-1)] (model box \model) {};
+        \node[part label=policyColor, font=\large] at ($(model box \model.north) + (0, 0.3)$) {Model \model};
+        \node[concepts] (concepts \model) at (10.6, \y) {};
+        \draw[-{Stealth[length=3.5mm]}, line width=1.6pt, mygreen, shorten >=2mm, shorten <=2mm]
+          (model box \model.east) -- (concepts \model.west);
+      }
+
+      % From the task to the two models: one arrow, which splits at right angles
+      % (simple thick arrows: double lines would overlap at the split)
+      \draw[-{Stealth[length=3.5mm]}, line width=1.6pt, observationColor, rounded corners=0.3cm,
+          shorten >=2mm, shorten <=2mm]
+        (task.east) -- ++(0.7, 0) |- (model box 1.west);
+      \draw[-{Stealth[length=3.5mm]}, line width=1.6pt, observationColor, rounded corners=0.3cm,
+          shorten >=2mm, shorten <=2mm]
+        (task.east) -- ++(0.7, 0) |- (model box 2.west);
+
+      \node[part label=mygreen, font=\large] at ($(concepts 1.north) + (0, 0.3)$) {Concepts};
+
+      % Same concepts, placed differently in each latent space
+      \ConceptCluster{9.7}{2.7}{*}{colorA}{A}
+      \ConceptCluster{11.2}{2.7}{square*}{colorB}{B}
+      \ConceptCluster{10.4}{1.5}{triangle*}{colorC}{C}
+
+      \ConceptCluster{9.7}{-1.7}{square*}{colorB}{B}
+      \ConceptCluster{11.2}{-1.6}{*}{colorA}{A}
+      \ConceptCluster{10.0}{-2.9}{triangle*}{colorC}{C}
+
+      % Equality of the two sets of concepts
+      \node[font=\Huge, text=mygreen] at (10.6, 0) {$=$};
+    \end{tikzpicture}
+  }
+  \Takeaway{Models trained on the same task develop the same concepts}
+\end{frame}

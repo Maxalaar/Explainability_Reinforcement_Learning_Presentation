@@ -1,27 +1,51 @@
 % Why agents must be explained: the guarantees required before deploying them
 % in safety-critical applications (manuscript, introduction of the chapter
-% "Explainability in Reinforcement Learning"). Same look as the outline frame.
-\begin{frame}
+% "Explainability in Reinforcement Learning"). Three cards, in the style of the
+% boxes of the other schemas, each with an icon drawn in TikZ:
+% a check mark (validate), a warning sign (find the origin of a failure), a shield with a check mark (certify).
+\begin{frame}{Why explain an agent?}
   \centering
-  \renewcommand{\arraystretch}{2.2}
-  \begin{tabular}{r@{\hspace{0.6cm}}l}
-    {\small\color{black!50} 1} & {\Large Validate the agent before its deployment} \\
-    {\small\color{black!50} 2} & {\Large Identify the origin of a failure} \\
-    {\small\color{black!50} 3} & {\Large Certify that a failure will not occur again} \\
-  \end{tabular}
+  \Body{
+    \begin{tikzpicture}[
+        card/.style={draw, thick, rounded corners=10pt, minimum width=4.5cm,
+          minimum height=5cm},
+        label/.style={align=center, text width=4cm, font=\large, anchor=north,
+          execute at begin node={\hyphenpenalty=10000}},
+      ]
+      % 1. Validate the agent before its deployment
+      \node[card, draw=mygreen, fill=mygreen!6] (validate) at (0, 0) {};
+      \draw[mygreen, line width=2.5pt] (0, 1.0) circle (0.9);
+      \draw[mygreen, line width=4pt, line cap=round, line join=round]
+        (-0.45, 1.0) -- (-0.1, 0.65) -- (0.5, 1.35);
+      \node[label] at (0, -0.55) {Validate the agent\\before its deployment};
 
-  \note{
-    Pourquoi faut-il pouvoir expliquer ces agents ?
-    Aujourd'hui, la plupart des agents sont déployés dans des environnements à faible risque,
-    ou sous supervision humaine.
-    Pour les utiliser dans des applications critiques, il faut des garanties fortes :
-    valider le fonctionnement de l'agent avant de le déployer ;
-    identifier l'origine d'un dysfonctionnement quand il se produit ;
-    et certifier qu'une défaillance observée ne se reproduira pas.
+      % 2. Identify the origin of a failure
+      \begin{scope}[xshift=5cm]
+        \node[card, draw=myred, fill=myred!6] (identify) at (0, 0) {};
+        \draw[myred, line width=2.5pt, line join=round, fill=white]
+          (-0.95, 0.15) -- (0.95, 0.15) -- (0, 1.9) -- cycle;
+        \node[myred, font=\LARGE\bfseries] at (0, 0.8) {!};
+        \node[label] at (0, -0.55) {Identify the origin\\of a failure};
+      \end{scope}
 
-    Plus généralement, il faut pouvoir vérifier que sa stratégie correspond bien
-    aux intentions de ceux qui l'ont conçu : c'est le problème de l'alignement.
-    Un agent peut maximiser sa récompense par une stratégie que personne n'avait prévue,
-    et on ne peut la détecter que si on la comprend.
+      % 3. Certify that a failure will not occur again
+      \begin{scope}[xshift=10cm]
+        \node[card, draw=myblue, fill=myblue!6] (certify) at (0, 0) {};
+        \draw[myblue, line width=2.5pt, line join=round, fill=white]
+          (0, 1.95) .. controls (0.45, 1.75) and (0.75, 1.75) .. (0.85, 1.75)
+          -- (0.85, 1.05) .. controls (0.85, 0.5) and (0.4, 0.2) .. (0, 0.05)
+          .. controls (-0.4, 0.2) and (-0.85, 0.5) .. (-0.85, 1.05)
+          -- (-0.85, 1.75) .. controls (-0.75, 1.75) and (-0.45, 1.75) .. cycle;
+        \draw[myblue, line width=4pt, line cap=round, line join=round]
+          (-0.35, 1.0) -- (-0.05, 0.7) -- (0.4, 1.3);
+        \node[label] at (0, -0.55) {Certify that a failure\\will not occur again};
+      \end{scope}
+
+      % Numbers, in the top left corner of each card
+      \foreach \card/\step in {validate/1, identify/2, certify/3}
+        \node[circle, draw, thick, fill=white, font=\bfseries, inner sep=0pt,
+          minimum size=0.65cm] at (\card.north west) {\step};
+    \end{tikzpicture}
   }
+  \Takeaway{Without understanding, an agent cannot be trusted}
 \end{frame}

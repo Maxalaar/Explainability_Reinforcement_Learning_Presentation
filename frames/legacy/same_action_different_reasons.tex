@@ -1,0 +1,48 @@
+% Follows the "Why this action?" frame: on the same Space Invaders observation,
+% two agents choose Fire, for two different reasons. One has understood the
+% game (an alien is right above the cannon), the other relies on a shortcut
+% (the score has just changed). Both get the same score: only an explanation
+% tells them apart. On the observation, each colored box shows what each agent
+% looks at, with the color of its reason.
+\begin{frame}{Same action, different reasons}
+  \centering
+  \resizebox{0.85\textwidth}{!}{
+    \begin{tikzpicture}[
+        reason/.style={draw, thick, rounded corners=8pt, minimum width=6.2cm,
+          minimum height=1.4cm, align=center, font=\large},
+        transformation/.style={-{Stealth[length=3mm]}, thick,
+          shorten <=1.5mm, shorten >=1.5mm},
+      ]
+      % Observation, with what each agent looks at.
+      % Coordinates relative to the image: (0, 0) bottom left, (1, 1) top right.
+      \node[inner sep=0pt, anchor=south west] (observation) at (0, 0)
+        {\includegraphics[height=6cm]{figures/environments/space_invaders_observation_1.png}};
+      \begin{scope}[x={(observation.south east)}, y={(observation.north west)}]
+        % The column of aliens right above the cannon
+        \draw[mygreen, ultra thick, rounded corners=3pt] (0.19, 0.06) rectangle (0.30, 0.87);
+        % The score
+        \draw[myred, ultra thick, rounded corners=3pt] (0.01, 0.89) rectangle (0.42, 0.97);
+      \end{scope}
+      \node[] at ($(observation.north) + (0, 0.4cm)$) {\large Observation};
+
+      % The same action for both agents
+      \node[font=\Large\bfseries] (action) at ($(observation.east) + (2.0, 0)$) {Fire};
+      \draw[transformation] (observation.east) -- (action.west);
+
+      % Two possible reasons
+      \node[reason, draw=mygreen, fill=mygreen!6] (good) at ($(action.east) + (4.6, 1.4)$)
+        {An alien is right above the cannon};
+      \node[reason, draw=myred, fill=myred!6] (bad) at ($(action.east) + (4.6, -1.4)$)
+        {The score has just changed};
+      \draw[transformation] (action.east) -- node[above, sloped] {Why?} (good.west);
+      \draw[transformation] (action.east) -- node[below, sloped] {Why?} (bad.west);
+
+      % Verdicts
+      \node[font=\huge, mygreen, right=0.3cm of good] {$\checkmark$};
+      \node[font=\huge, myred, right=0.3cm of bad] {$\times$};
+    \end{tikzpicture}
+  }
+
+  \vspace{0.4cm}
+  {\large Same score: only an explanation tells them apart}
+\end{frame}

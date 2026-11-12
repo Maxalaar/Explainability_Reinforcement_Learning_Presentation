@@ -1,0 +1,25 @@
+% Follows the "Same action, different reasons" frame: the field that answers
+% the question "why this action?" is Explainable Reinforcement Learning (XRL).
+% Same look as the "From programmed to learned behavior" frame (boxes:
+% information, arrows: transformations): an XRL method turns the policy into
+% an explanation, which a human can understand.
+\begin{frame}{Explainable Reinforcement Learning}
+  \centering
+  \Body{
+    \begin{tikzpicture}[
+        box/.style={draw, thick, rounded corners=10pt, minimum width=3cm,
+          minimum height=2.2cm, align=center, font=\large},
+        transformation/.style={-{Stealth[length=3mm]}, thick,
+          shorten <=1.5mm, shorten >=1.5mm},
+        transformation label/.style={font=\large, above, align=center},
+      ]
+      \node[box, draw=myblue, fill=myblue!6] (policy) at (0, 0) {Policy\\[2pt]{\Large$\pi$}};
+      \node[box, draw=myblue, fill=myblue!6] (explanation) at (5.2, 0) {Explanation};
+      \pic at (10.4, 0) {human};
+
+      \draw[transformation] (policy.east) -- node[transformation label] {Method} (explanation.west);
+      \draw[transformation] (explanation.east) -- node[transformation label] {Understand} (9.6, 0);
+    \end{tikzpicture}
+  }
+  \Takeaway{XRL makes the decisions of an agent understandable to a human}
+\end{frame}

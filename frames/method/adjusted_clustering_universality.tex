@@ -1,0 +1,53 @@
+% Adjusted Clustering Universality (manuscript, Subsection "Adjusted Clustering
+% Universality"): the part of the Clustering Universality that the baselines
+% cannot explain. The baseline term of the ACU is the similarity to the closest
+% baseline, that is 1 - AS (Abstraction Score), so ACU = CU - (1 - AS).
+% Top: three thin bars with their value, the CU (in mygreen, the color of the
+% ARI), 1 - AS (in myblue) and the ACU, the gap between them (in myred), with
+% dashed guides. Below: the equation, then the same equation developed with the
+% ARI, with the same colors. Bars and equation are centered on x = 0.
+% The values are illustrative.
+
+% A bar, with its name on the left and its value on the right. Usage:
+% \MetricBar{y}{start}{end}{color}{name}, start and end in [0, 1], a length of 1
+% being 10 cm.
+\newcommand{\MetricBar}[5]{%
+  \draw[#4, very thick, fill=#4!20, rounded corners=2pt]
+    (10*#2, #1 - 0.2) rectangle (10*#3, #1 + 0.2);
+  \node[anchor=east, text=#4, font=\LARGE] at (-0.4, #1) {#5};
+  \pgfmathsetmacro{\BarValue}{#3 - #2}
+  \node[anchor=west, text=#4, font=\Large] at (10*#3 + 0.2, #1)
+    {$\pgfmathprintnumber[fixed, precision=2, fixed zerofill]{\BarValue}$};
+}
+
+\begin{frame}{Adjusted Clustering Universality}
+  \centering
+  \Body{
+    \begin{tikzpicture}
+      % Values (illustrative): CU = 0.75, 1 - AS = 0.3
+      \def\CUValue{0.75}
+      \def\BaselineValue{0.3}
+
+      % Bars, shifted so that they are centered with their names and values
+      \begin{scope}[xshift=-3.0cm]
+        \MetricBar{2.4}{0}{\CUValue}{mygreen}{$\CU$}
+        \MetricBar{1.2}{0}{\BaselineValue}{myblue}{$1 - \AS$}
+        \MetricBar{0}{\BaselineValue}{\CUValue}{myred}{$\ACU$}
+
+        % Guides: the ACU is the gap between the CU and 1 - AS
+        \draw[dashed, thick, black!35] (10*\BaselineValue, -0.4) -- (10*\BaselineValue, 1.6);
+        \draw[dashed, thick, black!35] (10*\CUValue, -0.4) -- (10*\CUValue, 2.8);
+      \end{scope}
+
+      % The ACU, then developed with the ARI, colored like the bars
+      \node[anchor=north] at (0, -1.1) {\scalebox{1.25}{$\displaystyle
+        \begin{aligned}
+          \textcolor{myred}{\ACU}
+            &= \textcolor{mygreen}{\CU} - (\textcolor{myblue}{1 - \AS}) \\[6pt]
+            &= \textcolor{mygreen}{\frac{1}{\binom{n}{2}} \sum_{i < j} \ARI(\mathcal{C}_i, \mathcal{C}_j)}
+              - \textcolor{myblue}{\frac{1}{n} \sum_{i=1}^{n} \max \big( |\Similarity{obs}{i}|, |\Similarity{act}{i}|, |\Similarity{untr}{i}| \big)}
+        \end{aligned}$}};
+    \end{tikzpicture}
+  }
+  \Takeaway{ACU keeps only the agreement that the baselines cannot explain}
+\end{frame}

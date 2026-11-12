@@ -2,14 +2,7 @@
 % clusters (manuscript, Appendix "Additional Results", section Space Invaders;
 % extracted by scripts/experiments_data.py), with the trend of the six environments
 % (previous slides) dashed; the circled value, K = 4, is the partition of the
-% next frame. The styles are shared with the Mario Bros frames.
-% Circled values of K: detailed partitions={<condition on x>}.
-\pgfplotsset{
-  detailed partitions/.style={
-    only marks, mark=o, mark size=3pt, accent, line width=0.9pt,
-    x filter/.expression={(#1) ? x : nan},
-  },
-}
+% next frame. The styles are in setup/experiments.tex.
 
 \begin{frame}
   \centering
@@ -37,18 +30,4 @@
 
   \vspace{0.3cm}
   {\small \SpaceInvadersName, layer 4, in blue; trend of the six environments dashed.\par}
-
-  \note{
-    À la quatrième couche, voici l'effet du nombre de clusters sur Space Invaders.
-
-    Avec deux clusters, l'Abstraction Score est très élevé, 0,94, mais les substituts ne s'accordent pas,
-    avec une Clustering Universality de 0,31.
-
-    Avec quatre clusters, entourés, les deux sont réunis :
-    la Clustering Universality atteint 0,92, l'Abstraction Score 0,69,
-    et l'Adjusted Clustering Universality son maximum, 0,61.
-    C'est la partition que nous allons regarder.
-    Au-delà, l'Adjusted Clustering Universality reste entre 0,2 et 0,4,
-    proche de la tendance des six jeux.
-  }
 \end{frame}

@@ -2,23 +2,29 @@
 % without its three explanatory sentences (given orally), its highlighting and
 % its glossary links; the encoder that gives the projection labels the dashed arrow.
 % The publication of the method is given in the bottom left corner.
-\begin{frame}
+% The latent space of the surrogate policy is directly below it, with a plain
+% arrow (the name of the encoder is not shown). Colors: the observation in
+% observationColor, the initial policy in green and the surrogate policy in red
+% (their colors in the manuscript), with the area under their action
+% distributions; the latent space of the surrogate policy has a black frame
+% and label, and a light red background.
+\begin{frame}{Clustering Agent Representation}
   \centering
   \source{CAR: KES 2026}
-  \resizebox{!}{0.76\textheight}{
-    \begin{tikzpicture}
-        \node (observation) [minimum height=1.5cm, minimum width=2.5cm, align=center] at (0, 0) {Observation \\ \large $o$};
+  \Body{
+    \begin{tikzpicture}[font=\large]
+        \node (observation) [draw=observationColor, thick, fill=observationColor!6, rounded corners=0.2cm, text=observationColor, minimum height=1.5cm, minimum width=2.5cm, align=center] at (0, 0) {Observation \\ \large $o$};
 
-        \node[draw, rectangle, text centered, minimum height=1cm, minimum width=2.5cm, align=center, rounded corners=0.2cm] (policy) at ($(observation) + (3cm, 1.35cm)$) {\scalebox{2}{$\InitialPolicy$}};
+        \node[draw=mygreen, thick, fill=mygreen!6, rectangle, text centered, minimum height=1cm, minimum width=2.5cm, align=center, rounded corners=0.2cm] (policy) at ($(observation) + (3cm, 1.35cm)$) {\scalebox{2}{$\InitialPolicy$}};
 
-        \node[align=center] (policy_text) at ($(policy) + (0, 1cm)$) {Initial Policy};
+        \node[align=center, text=mygreen] (policy_text) at ($(policy) + (0, 1cm)$) {Initial Policy};
 
-        \node[draw, rectangle, text centered, minimum height=1cm, minimum width=2.5cm, align=center, rounded corners=0.2cm] (surrogate_policy) at ($(observation) + (3cm, -1.35cm)$) {\scalebox{2}{$\SurrogatePolicy{}$}};
+        \node[draw=myred, thick, fill=myred!6, rectangle, text centered, minimum height=1cm, minimum width=2.5cm, align=center, rounded corners=0.2cm] (surrogate_policy) at ($(observation) + (3cm, -1.35cm)$) {\scalebox{2}{$\SurrogatePolicy{}$}};
 
-        \node[align=center] (surrogate_policy_text) at ($(surrogate_policy) + (0, 1cm)$) {Surrogate Policy};
+        \node[align=center, text=myred] (surrogate_policy_text) at ($(surrogate_policy) + (0, 1cm)$) {Surrogate Policy};
 
-        \draw[->] (observation) |- (policy);
-        \draw[->] (observation) |- (surrogate_policy);
+        \draw[->, thick, observationColor] (observation) |- (policy);
+        \draw[->, thick, observationColor] (observation) |- (surrogate_policy);
 
         \def\B{4};
         \def\S{5};
@@ -53,6 +59,7 @@
         ]
 
         % PLOTS
+        \addplot[draw=none, fill=mygreen!20] {gauss(x,\B,\Bs)} \closedcycle;
         \addplot[name path=A,thick, mygreen] {gauss(x,\B,\Bs)} node[pos=0.5, above, xshift=-0.8cm, yshift=-0.2cm] {$\InitialPolicy\textcolor{black}{(o)}$};
         \end{axis}
 
@@ -83,6 +90,7 @@
         ]
 
         % PLOTS
+        \addplot[draw=none, fill=myred!20] {gauss(x,\S,\Ss)} \closedcycle;
         \addplot[name path=B,thick,myred] {gauss(x,\S,\Ss)} node[pos=0.5, above, xshift=1.2cm, yshift=-0.3cm] {$\SurrogatePolicy{}\textcolor{black}{(o)}$};
         \end{axis}
 
@@ -126,8 +134,8 @@
         \draw[->] ($(policy_distribution.east) + (0.2cm, 0)$) -- ($(policy_distribution.east) + (0.5cm, 0)$) |- ($(distribution_match.west) + (-0.2cm, 0)$);
         \draw[->] ($(surrogate_policy_distribution.east) + (0.2cm, 0)$) -- ($(surrogate_policy_distribution.east) + (0.5cm, 0)$) |- ($(distribution_match.west) + (-0.2cm, 0)$);
 
-        \begin{scope}[xshift=8cm, yshift=-5cm, scale=0.8, transform shape]
-            \node[draw, minimum width=4cm, minimum height=4cm] (box_2) at (0, 0) {};
+        \begin{scope}[xshift=3cm, yshift=-4.5cm, scale=0.8, transform shape]
+            \node[draw, thick, fill=myred!4, minimum width=4cm, minimum height=4cm] (box_2) at (0, 0) {};
 
             \begin{scope}
                 \clip (box_2.south west) rectangle (box_2.north east);
@@ -161,45 +169,12 @@
                 \node[] (p1) at (\x cm,\y cm) {\textcolor{myblue}{$\times$}};
             }
         \end{scope}
-        \draw[->, dashed, preaction={draw=white,line width=6pt}] (surrogate_policy) |- node[pos=0.25, left] {$\SurrogateEncoder$} ($(box_2.west) + (-0.2cm, 0)$);
+        \draw[->, thick, myred] (surrogate_policy.south) -- ($(box_2.north) + (0, 0.1cm)$);
 
 
 
-        \node[align=center] at ($(box_2.south) + (0, -0.3cm)$) {Latent space $\LatentSet{}$ of $\SurrogatePolicy{}$};
+        \node[align=center] at ($(box_2.south) + (0, -0.3cm)$) {Latent space};
     \end{tikzpicture}
   }
-
-  \vspace{0.3cm}
-  {\small Illustration of the Clustering Agent Representation method.\par}
-
-  \note{
-    Les clusters de Space Invaders semblent avoir un sens. Mais comment en juger objectivement ?
-    Mon idée : des réseaux entraînés indépendamment sur la même tâche
-    devraient développer les mêmes concepts :
-    c'est ce que j'appelle l'hypothèse de convergence des représentations.
-    Des clusters que des réseaux indépendants retrouvent tous sont donc fiables.
-    Pour appliquer ce critère, il faut plusieurs réseaux entraînés indépendamment.
-    C'est ce que fait la méthode que je propose, CAR, pour Clustering Agent Representation.
-    En apprentissage supervisé, c'est simple. En apprentissage par renforcement, non :
-    deux agents entraînés séparément peuvent trouver des stratégies différentes,
-    et on ne saurait plus si les différences viennent des représentations ou des stratégies.
-
-    On part donc d'un agent déjà entraîné, la politique initiale, en vert.
-    On entraîne plusieurs réseaux, les politiques substituts, en rouge,
-    à reproduire son comportement par imitation : pour chaque observation,
-    la distribution d'actions du substitut doit être la plus proche possible
-    de celle de la politique initiale.
-
-    Tous les substituts ont la même architecture, encodeur puis décodeur,
-    mais ils sont entraînés indépendamment, à partir d'initialisations aléatoires différentes.
-    Une fois un substitut entraîné, on extrait ses clusters :
-    on projette les observations dans son espace latent grâce à son encodeur,
-    et on regroupe automatiquement les points en clusters.
-    Les observations sont les mêmes pour tous les substituts :
-    on peut donc comparer leurs partitions, c'est la base de l'évaluation.
-
-    Attention : malgré le nom, ce n'est pas de l'explicabilité substitutive.
-    Les substituts restent des réseaux de neurones : ils ne simplifient rien,
-    ils fournissent plusieurs réalisations indépendantes de la même politique.
-  }
+  \Takeaway{A surrogate policy imitates the agent, and its latent space is clustered}
 \end{frame}

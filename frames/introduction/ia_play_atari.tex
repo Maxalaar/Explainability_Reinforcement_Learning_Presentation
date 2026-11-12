@@ -1,0 +1,15 @@
+% The video of the agent, placed like the body of the other frames: centered in
+% the body zone (setup/theme.tex), with the height of the zone. It is not put
+% in \Body, since scaling an embedded movie may break its display.
+\begin{frame}{An AI playing Space Invaders}
+  \pgfmathsetlengthmacro{\AtariVideoHeight}{\BodyHeight}%
+  \pgfmathsetlengthmacro{\AtariVideoWidth}{\AtariVideoHeight * 4.57 / 6}%
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[inner sep=0pt] at ($(current page.center) + (0, \BodyShift)$) {%
+      \movie[width=\AtariVideoWidth, height=\AtariVideoHeight, autostart, loop]{%
+        \includegraphics[width=\AtariVideoWidth, height=\AtariVideoHeight]{videos/space_invaders_thumbnail.png}%
+      }{../videos/space_invaders.mp4}%
+    };
+  \end{tikzpicture}%
+  \Takeaway{This agent learned to play by itself, without human knowledge}
+\end{frame}

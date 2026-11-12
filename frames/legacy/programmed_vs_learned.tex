@@ -1,0 +1,38 @@
+% Programmed versus learned behavior. The boxes are information, the arrows
+% are transformations of this information. Before, a human codes the behavior;
+% now, a human codes the problem, and the behavior is learned from it.
+% The top row is centered on the bottom one (from x = -0.6 to 10.2).
+\begin{frame}{From programmed to learned behavior}
+  \centering
+  \resizebox{0.7\textwidth}{!}{
+    \begin{tikzpicture}[
+        box/.style={draw, thick, rounded corners=10pt, minimum width=3cm,
+          minimum height=2.2cm, align=center, font=\large},
+        transformation/.style={-{Stealth[length=3mm]}, thick,
+          shorten <=1.5mm, shorten >=1.5mm},
+        transformation label/.style={font=\large, above},
+      ]
+      % Top: the human codes the behavior. Each part is named, centered, above it.
+      \node[font=\large\bfseries, myred] at (4.8, 1.65) {Classical programming};
+      \begin{scope}[xshift=2.35cm]
+        \pic at (0, 0) {human};
+        \draw[transformation] (0.9, 0) -- node[transformation label] {Code} (2.5, 0);
+        \node[box, draw=myred, fill=myred!6] (coded) at (4.0, 0) {Coded\\Behavior};
+      \end{scope}
+
+      % Dashed separation between the two paradigms.
+      \draw[dashed, black!50] (-0.6, -1.65) -- (10.2, -1.65);
+
+      \node[font=\large\bfseries, mygreen] at (4.8, -2.3) {Machine learning};
+
+      % Bottom: the human codes the problem, the behavior is learned from it.
+      \begin{scope}[yshift=-4.0cm]
+        \pic at (0, 0) {human};
+        \draw[transformation] (0.9, 0) -- node[transformation label] {Code} (2.5, 0);
+        \node[box, draw=mygreen, fill=mygreen!6] (problem) at (4.0, 0) {Problem\\Statement};
+        \draw[transformation] (5.5, 0) -- node[transformation label] {Learn} (7.2, 0);
+        \node[box, draw=mygreen, fill=mygreen!6] (learned) at (8.7, 0) {Learned\\Behavior};
+      \end{scope}
+    \end{tikzpicture}
+  }
+\end{frame}

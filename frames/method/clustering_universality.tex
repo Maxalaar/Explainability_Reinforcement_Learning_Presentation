@@ -1,5 +1,11 @@
-% Figure 6.4 of the manuscript (figures/clustering_agent_representations/clustering_universality_illustration.tex),
-% complete this time, with the brace and the value of the Clustering Universality.
+% Figure 6.4 of the manuscript (figures/clustering_agent_representations/clustering_universality_illustration.tex):
+% three surrogate policies project the same seven observations into their
+% latent spaces. Instead of the brace and "CU = 1", each pair of latent spaces is
+% linked by its ARI (in ariColor), and the equation of the Clustering
+% Universality is below, on one line after a sentence that explains it, colored like
+% the figure: the partitions in myred (the color of the surrogate policies),
+% the ARI in ariColor (mygreen). The latent spaces have a white background and
+% their clusters a very light blue one.
 % --- Macro pour une surrogate policy + son ensemble ---
 \newcommand{\surrogatepolicy}[7]{%
     % #1 : xshift
@@ -12,7 +18,7 @@
     \node[policybox] (policy#2) at (#1,0)
         {\scalebox{2}{$\SurrogatePolicy{#2}$}};
 
-    \begin{scope}[xshift=#1, yshift=-4cm, scale=0.8, transform shape]
+    \begin{scope}[xshift=#1, yshift=-3.9cm, scale=1.2, transform shape]
         \node[pointset] (box#2) at (0,0) {};
         \begin{scope}
             \clip (box#2.south west) rectangle (box#2.north east);
@@ -20,9 +26,11 @@
             \foreach \cx/\cy [count=\i] in {#5} {
                 \pgfmathsetmacro{\currentcy}{{#6}[\i-1]}
                 \pgfmathsetmacro{\diameter}{{#7}[\i-1]}
-                \node[draw, dashed, circle, minimum size=\diameter] at (\cx cm, \currentcy cm) {};
+                \node[draw, dashed, fill=myblue!10, circle, minimum size=\diameter] at (\cx cm, \currentcy cm) {};
             }
         \end{scope}
+        % Frame of the latent space, drawn again over the clusters
+        \draw[thick] (box#2.south west) rectangle (box#2.north east);
 
         % Points avec E_i dans un cercle bleu
         \foreach \x/\y [count=\i] in {#3} {
@@ -30,29 +38,33 @@
             \node[draw=myblue, circle, inner sep=2pt, fill=white] at (\x cm, \currenty cm) {\scalebox{0.8}{\textcolor{myblue}{\small $\i$}}};
         }
     \end{scope}
-    \draw[->, dashed, preaction={draw=white,line width=6pt}] (policy#2) -- ($(box#2.north)+(0,0)$);
+    \draw[->, thick] (policy#2) -- ($(box#2.north)+(0,0)$);
+    % Label of the clustering, inside the latent space, in its top left corner
+    \node[anchor=north west, inner sep=0pt] at ($(box#2.north west) + (0.2, -0.2)$) {\scalebox{2}{\Large$\textcolor{myred}{\mathcal{C}_{#2}}$}};
 }
 
-\begin{frame}
+\begin{frame}{Clustering Universality}
   \centering
-  \resizebox{0.8\textwidth}{!}{
+  \Body{
     \begin{tikzpicture}[
         policybox/.style={
-            draw, rectangle, text centered,
+            draw=myred, thick, fill=myred!6, rectangle, text centered,
             minimum height=1cm, minimum width=2.5cm,
             align=center, rounded corners=0.2cm
         },
         pointset/.style={
-            draw, minimum width=4cm, minimum height=4cm
+            fill=white, minimum width=4cm, minimum height=4cm, outer sep=0pt
         },
         circlepattern/.style={
             draw, dashed, circle, minimum width=1.5cm, minimum height=1.5cm
-        }
+        },
+        ari link/.style={ariColor, very thick},
+        ari label/.style={fill=white, text=ariColor, font=\LARGE, inner sep=2pt},
     ]
 
     % --- Utilisation de la macro pour les trois policies ---
     \surrogatepolicy
-    {-6cm}
+    {-7cm}
     {1}
     {-1.5, -1.25, -1, 1.35, 1.0, -0.25, 0.25}
     {-0.75, -1.5, -1, 0.5, 0.0, 1.6, 1.6}
@@ -70,7 +82,7 @@
     {1.3cm, 1.2cm, 1.6cm}
 
     \surrogatepolicy
-    {6cm}
+    {7cm}
     {3}
     {0.0, -0.5, 0.25, -1, -1.5, 1.6, 1.2}
     {0.0, 0.5, 0.5, -1.5, -1, 1.2, 1.6}
@@ -78,43 +90,22 @@
     {-1.25, 0.3, 1.5}
     {1.3cm, 1.5cm, 1.3cm}
 
-    % --- Acolade et équation en dessous ---
-    \draw[
-        line width=1pt,  % Épaisseur du trait
-        decorate,
-        decoration={
-            brace,
-            amplitude=20pt,  % Hauteur de l'acolade
-            mirror,          % Acolade sous la ligne
-            raise=10pt       % Décalage vertical
-        }
-    ]
-        (-8.5, -5.5) -- (8.5, -5.5);
+    % --- One ARI per pair of latent spaces ---
+    \draw[ari link] (box1.south) to[out=-35, in=-145, looseness=0.8] node[ari label] {ARI} (box2.south);
+    \draw[ari link] (box2.south) to[out=-35, in=-145, looseness=0.8] node[ari label] {ARI} (box3.south);
+    \draw[ari link] (box1.south) to[out=-55, in=-125, looseness=0.75] node[ari label] {ARI} (box3.south);
 
-    \node[below=0.75cm] at (0, -6) {
-        \scalebox{1.5}{$\displaystyle
-        \CU = 1
-        $}
-    };
+    % --- The Clustering Universality: the mean of these ARI, on one line below,
+    % centered under the figure ---
+    \node[anchor=north] at (0, -9.8) {%
+      % Both on the same baseline: the sentence is aligned with "CU ="
+      {\Huge Mean of the \textcolor{ariColor}{ARI} over the pairs of \textcolor{myred}{surrogate policies}}%
+      \hspace{1cm}%
+      \scalebox{2.3}{$\displaystyle
+        \CU = \frac{1}{\binom{n}{2}} \sum_{i < j}
+        \textcolor{ariColor}{\ARI}(\textcolor{myred}{\mathcal{C}_i}, \textcolor{myred}{\mathcal{C}_j})$}};
 
     \end{tikzpicture}
   }
-
-  \vspace{0.3cm}
-  {\small Illustration of Clustering Universality in the ideal case.\par}
-
-  \note{
-    Il reste à mesurer si ces réseaux convergent vers les mêmes concepts.
-    Sur la figure, trois substituts placent les mêmes sept observations
-    à des endroits différents de leur espace latent,
-    mais ils les regroupent de la même façon.
-    C'est exactement ce que mesure la Clustering Universality.
-    Est-ce que les substituts, entraînés indépendamment,
-    regroupent les observations de la même façon ?
-    Pour comparer deux partitions, on utilise l'Adjusted Rand Index :
-    il vaut 1 si les deux partitions sont identiques,
-    et 0 si leur accord n'est pas meilleur que le hasard.
-    La Clustering Universality est la moyenne de cet indice sur toutes les paires de substituts.
-    Ici, les trois partitions sont identiques : elle vaut 1.
-  }
+  \Takeaway{CU measures whether independent surrogate policies find the same clusters}
 \end{frame}

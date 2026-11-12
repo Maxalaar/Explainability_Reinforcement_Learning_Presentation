@@ -1,18 +1,6 @@
 % CU, AS and ACU as a function of the layer depth (manuscript, Figure 7.5;
 % curves and trends extracted by scripts/experiments_data.py): the six
 % environments in thin gray, the linear trend of the manuscript in black.
-\input{figures/experiments/curves_depth_trends.tex}
-\pgfplotsset{
-  experiment curves/.style={
-    width=4.6cm, height=4.2cm,
-    axis lines=left, grid=major, grid style={black!10},
-    tick label style={font=\scriptsize}, label style={font=\small},
-    title style={font=\small, yshift=-1mm},
-    unbounded coords=jump,
-  },
-  environment curve/.style={black!30, line width=0.6pt, mark=none},
-  summary curve/.style={accent, line width=2pt, mark=none},
-}
 
 \begin{frame}
   \centering
@@ -40,16 +28,4 @@
 
   \vspace{0.3cm}
   {\small Metrics as a function of the layer depth: each environment in gray, trend in blue.\par}
-
-  \note{
-    Comment ces métriques évoluent-elles avec la profondeur de la couche analysée ?
-    En gris, chacun des six jeux ; en bleu, la tendance.
-    La Clustering Universality diminue avec la profondeur :
-    les premières couches sont les plus stables d'un substitut à l'autre.
-    Mais l'Abstraction Score augmente : les premières couches restent proches des observations brutes,
-    et les représentations deviennent plus abstraites en profondeur.
-    Aucune couche n'est la meilleure sur les deux critères à la fois.
-    C'est exactement ce que l'Adjusted Clustering Universality permet d'arbitrer :
-    elle désigne les couches qui réalisent le meilleur compromis entre stabilité et abstraction.
-  }
 \end{frame}

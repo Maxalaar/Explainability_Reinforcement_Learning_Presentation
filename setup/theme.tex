@@ -1,4 +1,4 @@
-% Bare theme: white background, no frame title, no navigation, only the frame
+% Bare theme: white background, no navigation, only the frame
 % number in the bottom right corner.
 
 \setbeamercolor{background canvas}{bg=white}
@@ -6,7 +6,14 @@
 \setbeamercolor{structure}{fg=black}
 \setbeamercolor{alerted text}{fg=accent}
 \setbeamertemplate{navigation symbols}{}
-\setbeamertemplate{frametitle}{}
+% Frame title: centered at the top, large, no decoration.
+\setbeamerfont{frametitle}{size=\Large}
+\setbeamercolor{frametitle}{fg=accent}
+\setbeamertemplate{frametitle}{%
+  \vspace{-0.1cm}%
+  \begin{center}\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle\end{center}%
+  \vspace{-1cm}% 
+}
 \setbeamertemplate{headline}{}
 \setbeamertemplate{itemize items}{\textbullet}
 
@@ -42,22 +49,62 @@
   \end{tikzpicture}%
 }
 
-% Frame that announces a part of the presentation: its number in small gray
-% letters, and its title. Usage: \PartFrame[speaker note]{number}{title}.
-\newcommand{\PartFrame}[3][]{%
+% Frame that announces a research question: its label in small gray letters,
+% and the question, large, in a box. Usage: \QuestionFrame{label}{question}.
+\newcommand{\QuestionFrame}[2]{%
   \begin{frame}
     \centering
-    {\small\color{black!50} Part #2\par}
-    \vspace{0.3cm}
-    {\LARGE #3\par}
-    \note{#1}
+    {\small\color{black!50} #1\par}
+    \vspace{0.4cm}
+    \begin{tcolorbox}[colback=myblue!5, colframe=myblue, boxrule=1pt, arc=6pt,
+        width=0.85\textwidth, halign=center, left=10pt, right=10pt, top=10pt, bottom=10pt]
+      \Large #2
+    \end{tcolorbox}
   \end{frame}
 }
 
-% Frame that announces the conclusion: same look as a part frame, without number.
-\newcommand{\ConclusionFrame}{%
-  \begin{frame}
-    \centering
-    {\LARGE Conclusion\par}
-  \end{frame}
+% Standard layout of a frame: the title at the top (frametitle template above),
+% the body in a zone of fixed size and position, and a one-line takeaway at a
+% fixed position at the bottom. The body and the takeaway are placed on the
+% page, independently of the content, so that every frame has the same layout.
+%
+% Body zone: \BodyWidth x \BodyHeight, centered horizontally, its center
+% \BodyShift above the center of the page.
+\newlength{\BodyWidth}
+\newlength{\BodyHeight}
+\newlength{\BodyShift}
+\setlength{\BodyWidth}{140mm}
+\setlength{\BodyHeight}{56mm}
+\setlength{\BodyShift}{2mm}
+\newsavebox{\BodyBox}
+
+% Body of a frame: its content is scaled, keeping its proportions, to fill the
+% body zone (as large as possible without leaving it). The optional argument
+% is the fraction of the zone to fill (1 by default).
+% Usage: \Body{content} or \Body[0.8]{content}.
+\newcommand{\Body}[2][1]{%
+  \sbox{\BodyBox}{#2}%
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[inner sep=0pt] at ($(current page.center) + (0, \BodyShift)$)
+      {\adjustbox{width=#1\BodyWidth, height=#1\BodyHeight, keepaspectratio}{\usebox{\BodyBox}}};
+  \end{tikzpicture}%
+}
+
+% Takeaway of a frame: one sentence, on one line, always at the same place
+% below the body. A sentence too long for one line is
+% shown in red, with a warning in the log, so that it can be shortened.
+% Usage: \Takeaway{sentence}.
+\newlength{\TakeawayWidth}
+\newlength{\TakeawayMaximum}
+\setlength{\TakeawayMaximum}{140mm}
+\newcommand{\Takeaway}[1]{%
+  \settowidth{\TakeawayWidth}{\large #1}%
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[font=\large, inner sep=0pt, anchor=base,
+      text=\ifdim\TakeawayWidth>\TakeawayMaximum red\else black\fi]
+      at ($(current page.south) + (0, 9.5mm)$) {#1};
+  \end{tikzpicture}%
+  \ifdim\TakeawayWidth>\TakeawayMaximum
+    \PackageWarning{theme}{Takeaway too long for one line: #1}%
+  \fi
 }
