@@ -3,9 +3,9 @@
 % representation built by one hidden layer (highlighted in light red, as in the
 % "Beyond inputs and outputs" frame) becomes a point of the latent space. The
 % point cloud is panel (b) of Figure 3.1 of the manuscript
-% (figures/latent_space_analysis/latent_space.tex): its points are colored by
-% concept, as under the concept hypothesis (this frame merges the former
-% "concept" frame).
+% (figures/latent_space_analysis/latent_space.tex), all in gray: the concepts
+% that structure it are introduced by the next frame
+% (frames/introduction/latent_concepts.tex).
 % Same look as the policy network frames: dashed boxes with rounded corners,
 % labels above them, big double arrows, and three colors: the observations in
 % observationColor (blue), the policy and its representations in policyColor
@@ -44,9 +44,9 @@
       latent embed, width=4.6cm, height=3.6cm,
       at={(9.7cm, 0cm)}, anchor=center, name=space,
     ]
-      \plotPoints[color=colorA, mark=*]{figures/latent_space_analysis/cluster_a.data}
-      \plotPoints[color=colorB, mark=square*]{figures/latent_space_analysis/cluster_b.data}
-      \plotPoints[color=colorC, size=2pt, mark=triangle*]{figures/latent_space_analysis/cluster_c.data}
+      \plotPoints[color=black!45]{figures/latent_space_analysis/cluster_a.data}
+      \plotPoints[color=black!45]{figures/latent_space_analysis/cluster_b.data}
+      \plotPoints[color=black!45]{figures/latent_space_analysis/cluster_c.data}
     \end{axis}
     \node[part box=mygreen, inner xsep=0.2cm, inner ysep=0pt,
       fit=(space.west |- top)(space.east |- bottom)] (latent) {};

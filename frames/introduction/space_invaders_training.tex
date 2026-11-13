@@ -1,0 +1,25 @@
+% Training curve of the Space Invaders agent shown in the video of the second
+% frame: game score during PPO training, one point per training iteration, read
+% from the TensorBoard of the run by scripts/space_invaders_training.py. The
+% raw score is light, its smoothed value (as in TensorBoard) in the main color.
+\begin{frame}{Learning to play Space Invaders}
+  \centering
+  \Body{
+    \begin{tikzpicture}
+      \begin{axis}[
+          width=14cm, height=5.8cm,
+          axis lines=left, grid=major, grid style={black!10},
+          xmin=0, xmax=76, ymin=0, ymax=500,
+          xlabel={Environment steps (millions)},
+          ylabel={Game score},
+          tick label style={font=\small}, label style={font=\normalsize},
+        ]
+        \addplot[accent!25, line width=0.4pt, mark=none]
+          table[x=steps, y=score] {figures/introduction/space_invaders_training.data};
+        \addplot[accent, line width=2pt, mark=none]
+          table[x=steps, y=smoothed] {figures/introduction/space_invaders_training.data};
+      \end{axis}
+    \end{tikzpicture}
+  }
+  \Takeaway{By trial and error, the agent's score keeps improving}
+\end{frame}

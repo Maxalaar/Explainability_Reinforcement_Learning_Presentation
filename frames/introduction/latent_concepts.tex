@@ -1,0 +1,58 @@
+% Follows the "Latent space" frame: the same point cloud, now colored by
+% concept. Three abstract concepts A, B and C (the high-level information the
+% agent needs to play well) are assumed; each one influences where the
+% representations fall in the latent space, so that it shows up as a group of
+% points of its color. Colors and marks of the concepts are those of the
+% "Four ways to analyze the latent space" frame (colorA, colorB, colorC).
+% The concepts are placed as their groups of points (A top, B bottom, C right),
+% so that the arrows do not cross.
+% (Styles defined outside the frame: a # in a frame body breaks beamer.)
+\tikzset{
+  concept/.style={circle, draw=#1, very thick, fill=#1!12, text=#1,
+    font=\Large\bfseries, minimum size=1.1cm},
+  influence/.style={-{Stealth[length=7pt, width=6pt]}, very thick, dashed,
+    draw=#1, shorten <=1mm, shorten >=2mm},
+}
+\begin{frame}{Concepts structure the latent space}
+  \centering
+  \Body{%
+  \begin{tikzpicture}
+    % Top and bottom of the two boxes, so that they have the same height
+    \coordinate (top) at (0, 2.6);
+    \coordinate (bottom) at (0, -2.6);
+
+    % Concepts
+    \node[concept=colorA] (A) at (0, 1.75) {A};
+    \node[concept=colorB] (B) at (0, -0.85) {B};
+    \node[concept=colorC] (C) at (1.3, 0.45) {C};
+    \node[font=\small, text=black!60, align=center, anchor=north] (meaning)
+      at (0.65, -1.65) {High-level information\\useful for the task};
+    \node[part box=black!60, inner xsep=0.3cm, inner ysep=0pt,
+      fit=(meaning.west |- top)(meaning.east |- bottom)] (concepts) {};
+    \node[part label=black!60, font=\large] at ($(concepts.north) + (0, 0.3)$) {Concepts};
+
+    % Latent space: the representations, colored by concept
+    \begin{axis}[
+      latent embed, width=6.4cm, height=5.2cm,
+      at={(7.2cm, 0cm)}, anchor=center, name=space,
+    ]
+      \plotPoints[color=colorA, mark=*]{figures/latent_space_analysis/cluster_a.data}
+      \plotPoints[color=colorB, mark=square*]{figures/latent_space_analysis/cluster_b.data}
+      \plotPoints[color=colorC, size=2pt, mark=triangle*]{figures/latent_space_analysis/cluster_c.data}
+      % Left edge of each group of points, where the influence arrows end
+      \coordinate (groupA) at (axis cs:-5.2, 1.5);
+      \coordinate (groupB) at (axis cs:-4.7, -4);
+      \coordinate (groupC) at (axis cs:2.7, -1.2);
+    \end{axis}
+    \node[part box=mygreen, inner xsep=0.2cm, inner ysep=0pt,
+      fit=(space.west |- top)(space.east |- bottom)] (latent) {};
+    \node[part label=mygreen, font=\large] at ($(latent.north) + (0, 0.3)$) {Latent space};
+
+    % Influence of each concept on the latent space
+    \draw[influence=colorA] (A.east) -- (groupA);
+    \draw[influence=colorB] (B.east) -- (groupB);
+    \draw[influence=colorC] (C.east) -- (groupC);
+  \end{tikzpicture}%
+  }
+  \Takeaway{Abstract concepts materialize as structure in the latent space}
+\end{frame}
