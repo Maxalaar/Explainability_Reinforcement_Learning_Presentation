@@ -7,7 +7,7 @@
 % observationColor, the initial policy in green and the surrogate policy in red
 % (their colors in the manuscript), with the area under their action
 % distributions; the latent space of the surrogate policy has a black frame
-% and label, and a light red background.
+% and label, and a white background.
 \begin{frame}{Clustering Agent Representation}
   \centering
   \source{CAR: KES 2026}
@@ -135,7 +135,7 @@
         \draw[->] ($(surrogate_policy_distribution.east) + (0.2cm, 0)$) -- ($(surrogate_policy_distribution.east) + (0.5cm, 0)$) |- ($(distribution_match.west) + (-0.2cm, 0)$);
 
         \begin{scope}[xshift=3cm, yshift=-4.5cm, scale=0.8, transform shape]
-            \node[draw, thick, fill=myred!4, minimum width=4cm, minimum height=4cm] (box_2) at (0, 0) {};
+            \node[draw, thick, fill=white, minimum width=4cm, minimum height=4cm] (box_2) at (0, 0) {};
 
             \begin{scope}
                 \clip (box_2.south west) rectangle (box_2.north east);

@@ -29,13 +29,17 @@
   \beamer@framebottomskipautobreak=0pt plus .5\paperheight\relax%
 }
 
+% Name of the current part, shown in the footline before the frame number;
+% empty before the first part (set by \PartFrame below).
+\def\CurrentPart{}
+
 % The frame number, out of the number of main frames, takes no height, so that
 % the content of a frame is vertically centered on the whole page. The bonus
 % frames, after \appendix, keep counting but show no total.
 \setbeamertemplate{footline}{%
   \hbox to \paperwidth{%
     \hfill
-    \smash{\raisebox{2.5mm}{\usebeamerfont{frame number}\usebeamercolor[fg]{frame number}\insertframenumber\ifbeamer@inappendix\else\,/\,\insertmainframenumber\fi}}%
+    \smash{\raisebox{2.5mm}{\usebeamerfont{frame number}\usebeamercolor[fg]{frame number}\ifx\CurrentPart\empty\else\CurrentPart\hspace{4mm}\fi\insertframenumber\ifbeamer@inappendix\else\,/\,\insertmainframenumber\fi}}%
     \hspace*{3mm}%
   }%
 }
@@ -61,6 +65,49 @@
       \Large #2
     \end{tcolorbox}
   \end{frame}
+}
+
+% Outline of the presentation: one line per part, a number in a circle and
+% the name of the part. \OutlineFrame{n} (frame that opens part n) shows part n
+% in the main color and the other parts in gray, as a preview.
+% \OutlineFrame{0} shows every part in black (not used at the moment). These
+% frames are numbered like the others.
+\newcommand{\OutlineParts}{%
+  1/Deep Reinforcement Learning,
+  2/Explainable Reinforcement Learning,
+  3/Clustering Agent Representation,
+  4/Experiments,
+  5/Conclusion%
+}
+\newcommand{\OutlineFrame}[1]{%
+  \begin{frame}{Outline}
+    \Body[0.9]{%
+      \begin{tikzpicture}
+        \foreach \partnumber/\partname in \OutlineParts {
+          \ifnum#1=0 \colorlet{outline}{black}\def\outlinefont{}%
+          \else\ifnum\partnumber=#1 \colorlet{outline}{accent}\def\outlinefont{\bfseries}%
+          \else \colorlet{outline}{black!30}\def\outlinefont{}%
+          \fi\fi
+          \node[circle, draw=outline, very thick, text=outline, minimum size=0.9cm,
+            font=\Large\outlinefont] (number) at (0, -1.1*\partnumber) {\partnumber};
+          \node[anchor=west, text=outline, font=\Large\outlinefont]
+            at ($(number.east) + (0.4, 0)$) {\partname};
+        }
+        % Invisible longest name, in bold: the outline has the same size on
+        % every frame, whichever part is highlighted
+        \node[anchor=west, font=\Large\bfseries, opacity=0]
+          at ($(number.east) + (0.4, 0)$) {Explainable Reinforcement Learning};
+      \end{tikzpicture}%
+    }
+  \end{frame}
+}
+
+% Frame that opens part #1 (its number): the outline with this part
+% highlighted. It also sets the name of the part shown in the footline of the
+% following frames. Usage: \PartFrame{number}{short name for the footline}.
+\newcommand{\PartFrame}[2]{%
+  \gdef\CurrentPart{Part #1 · #2}%
+  \OutlineFrame{#1}%
 }
 
 % Standard layout of a frame: the title at the top (frametitle template above),

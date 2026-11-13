@@ -1,0 +1,238 @@
+% Aide-mémoire de la présentation, à imprimer (A4, trois à quatre diapos par page) et à
+% garder sous les yeux pendant l'oral. Pour chaque diapo : sa miniature (page
+% de build/main.pdf), la phrase d'intro en haut et la phrase de conclusion en
+% bas, dans une capsule de couleur, et entre les deux les mots-clés, en gros.
+% Compilation : `latexmk aide_memoire.tex` (après `latexmk main.tex`, pour les
+% miniatures) ; le PDF est build/aide_memoire.pdf.
+% Le premier argument de \Slide est le numéro de la diapo, qui est aussi sa
+% page dans build/main.pdf (toutes les diapos sont numérotées). À mettre à jour
+% si des diapos sont ajoutées ou retirées.
+\documentclass[11pt]{article}
+\usepackage[a4paper, margin=11mm, top=10mm, bottom=12mm]{geometry}
+\usepackage[french]{babel}
+\usepackage{fontspec}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{amssymb}
+
+\colorlet{myblue}{blue!80!black}
+\colorlet{accent}{myblue}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+% Phrase d'intro ou de conclusion : en gras, en couleur, dans une capsule.
+\newcommand{\Capsule}[1]{%
+  \begin{tcolorbox}[colback=accent!8, colframe=accent!8, arc=1.5mm, boxrule=0pt,
+      left=2mm, right=2mm, top=1.5mm, bottom=1.5mm]
+    {\color{accent}\large\bfseries $\blacktriangleright$\ #1}
+  \end{tcolorbox}%
+}
+
+% Une diapo : l'intro en haut, la miniature et les mots-clés, la conclusion en
+% bas. Usage :
+% \Slide{numéro}{titre}{partie}{intro}{mots-clés (\item ...)}{conclusion}
+% Le numéro est aussi la page de la diapo dans build/main.pdf.
+\newcommand{\Slide}[6]{%
+  \begin{tcolorbox}[enhanced, breakable=false,
+      colback=white, colframe=accent!60, boxrule=0.8pt, arc=2mm,
+      left=3mm, right=3mm, top=2mm, bottom=2mm,
+      colbacktitle=accent, coltitle=white, fonttitle=\Large\bfseries,
+      title={\makebox[1.2cm][l]{#1}#2\hfill{\normalsize\mdseries #3}}]
+    \Capsule{#4}
+    \par\vspace{2mm}
+    \begin{minipage}[t]{68mm}
+      \vspace{0pt}
+      {\setlength{\fboxsep}{0pt}\fcolorbox{black!25}{white}{\includegraphics[width=67mm, page=#1]{build/main.pdf}}}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[t]{\dimexpr\linewidth-72mm\relax}
+      \vspace{0pt}
+      \raggedright
+      \begin{itemize}[leftmargin=5mm, itemsep=1mm, topsep=0pt, label={\color{accent}\textbullet}]
+        \Large
+#5
+      \end{itemize}
+    \end{minipage}
+    \par\vspace{2mm}
+    \Capsule{#6}
+  \end{tcolorbox}%
+  \par\vspace{2mm}%
+}
+
+\begin{document}
+\Slide{2}{An AI playing Space Invaders}{Introduction}
+  {Voici une IA qui joue à Space Invaders, un jeu Atari.}
+  {    \item détruire les envahisseurs · score en haut de l'écran
+    \item aucune connaissance humaine
+    \item avant : comportement codé à la main
+    \item aujourd'hui : la machine apprend seule}
+  {Pour apprendre seule, cette IA utilise l'apprentissage par renforcement.}
+\Slide{3}{Part 1 · Outline}{Partie 1 · Deep RL}
+  {Première partie : l'apprentissage par renforcement profond.}
+  {    \item comment un agent apprend à jouer
+    \item comment il prend ses décisions
+    \item les parties suivantes en aperçu, en gris}
+  {Commençons par le principe de l'apprentissage par renforcement.}
+\Slide{4}{Principle of Reinforcement Learning}{Partie 1 · Deep RL}
+  {L'apprentissage par renforcement fait interagir deux éléments : un agent et un environnement.}
+  {    \item environnement = le jeu : règles, mécaniques, score
+    \item agent : observation (pixels) $\to$ politique $\pi$ $\to$ action (boutons)
+    \item récompense = points gagnés
+    \item l'algorithme de RL améliore $\pi$ à partir des récompenses}
+  {L'agent apprend sa politique par essai-erreur, guidé par la récompense.}
+\Slide{5}{Learning to play Space Invaders}{Partie 1 · Deep RL}
+  {Voici l'évolution du score de l'agent pendant son entraînement.}
+  {    \item au début : actions au hasard, score $\approx$ 65
+    \item exploration $\to$ découverte des mécanismes du jeu
+    \item 75 millions de pas · score $\approx$ 360 à la fin
+    \item courbe claire = score brut · courbe foncée = lissée
+    \item observations et actions fixées : on optimise $\pi$}
+  {Par essai-erreur, le score de l'agent ne cesse de progresser.}
+\Slide{6}{Activations of the policy for one observation}{Partie 1 · Deep RL}
+  {Dans les approches modernes, la politique est un réseau de neurones.}
+  {    \item neurones (ronds) · connexions (traits)
+    \item entrée : l'image du jeu · sortie : l'action
+    \item couches cachées = étapes de calcul intermédiaires
+    \item poids aléatoires au départ, ajustés pendant l'apprentissage
+    \item couleur = activation · ici, l'agent tire (Fire)}
+  {La politique est un réseau de neurones qui transforme une observation en action.}
+\Slide{7}{Why this action?}{Partie 1 · Deep RL}
+  {Reprenons exactement le même réseau, avec les mêmes activations.}
+  {    \item toutes les valeurs sont accessibles : neurones, poids, activations
+    \item pourtant : impossible de dire pourquoi l'agent tire
+    \item des nombres sans sens pour un humain
+    \item problème de la boîte noire}
+  {Tout est observable, mais rien n'est compréhensible.}
+\Slide{8}{Part 2 · Outline}{Partie 2 · XRL}
+  {Deuxième partie : l'apprentissage par renforcement explicable.}
+  {    \item pourquoi expliquer un agent
+    \item les approches existantes
+    \item jusqu'à l'espace latent de notre agent}
+  {Commençons par une question : pourquoi expliquer un agent ?}
+\Slide{9}{Why explain an agent?}{Partie 2 · XRL}
+  {Ne pas savoir pourquoi l'agent agit pose problème, pour trois raisons.}
+  {    \item 1 · valider l'agent avant son déploiement : bon score $\neq$ bonne raison
+    \item 2 · identifier l'origine d'une défaillance
+    \item 3 · certifier qu'une défaillance ne se reproduira pas
+    \item indispensable pour les tâches critiques}
+  {Sans compréhension, on ne peut pas faire confiance à un agent.}
+\Slide{10}{Explainable Reinforcement Learning}{Partie 2 · XRL}
+  {Le domaine qui répond à ce problème s'appelle le XRL.}
+  {    \item entrée : la politique $\pi$
+    \item sortie : une explication
+    \item interprétée par un humain
+    \item beaucoup de méthodes, très différentes}
+  {Le XRL rend les décisions d'un agent compréhensibles par un humain.}
+\Slide{11}{Two approaches to explainability}{Partie 2 · XRL}
+  {Les méthodes de XRL se rangent en deux grandes familles.}
+  {    \item substitutive : remplacer le réseau par un modèle lisible
+    \item intrinsèque : examiner le réseau tel qu'il est (la loupe)
+    \item taxonomie publiée à JIAF 2024 et KES 2026}
+  {Soit on remplace le réseau, soit on l'examine de l'intérieur.}
+\Slide{12}{Approximation by an interpretable model}{Partie 2 · XRL}
+  {Exemple d'approche substitutive : l'arbre de décision.}
+  {    \item l'arbre imite la politique
+    \item règles lisibles : « alien au-dessus du canon ? » $\to$ Fire
+    \item compréhensible par construction
+    \item mais c'est l'arbre qu'on explique, pas le réseau}
+  {Un arbre de décision imite la politique avec des règles lisibles.}
+\Slide{13}{Heatmap by perturbation of the observation}{Partie 2 · XRL}
+  {Exemple d'approche intrinsèque : la heatmap par perturbation.}
+  {    \item on masque une région de l'image
+    \item on mesure le changement de la sortie
+    \item grand changement = région importante
+    \item on répète sur toute l'image $\to$ heatmap}
+  {Une heatmap montre quelles régions de l'observation guident la décision.}
+\Slide{14}{Beyond inputs and outputs}{Partie 2 · XRL}
+  {Ces deux exemples ne regardent que les entrées et les sorties du réseau.}
+  {    \item explicabilité non mécaniste : lien observation $\leftrightarrow$ action
+    \item explicabilité mécaniste : aussi les couches cachées
+    \item représentations internes = ce que le réseau a construit}
+  {L'explicabilité mécaniste étudie aussi les représentations internes.}
+\Slide{15}{Latent space}{Partie 2 · XRL}
+  {Que devient une observation à l'intérieur du réseau ?}
+  {    \item une couche cachée $\to$ une représentation
+    \item une observation = un point
+    \item beaucoup d'observations $\to$ un nuage de points
+    \item ce nuage n'est pas uniforme : il a une structure}
+  {Les représentations de nombreuses observations forment l'espace latent.}
+\Slide{16}{Concepts structure the latent space}{Partie 2 · XRL}
+  {D'où vient cette structure ? On fait l'hypothèse de concepts.}
+  {    \item concepts A, B, C : information de haut niveau
+    \item utile pour accomplir la tâche
+    \item abstraits : on ne les voit pas directement
+    \item chaque concept influence où tombent les points
+    \item un concept = un groupe de points de sa couleur}
+  {Les concepts abstraits se matérialisent par une structure dans l'espace latent.}
+\Slide{17}{Four ways to analyze the latent space}{Partie 2 · XRL}
+  {Plusieurs méthodes existent pour retrouver ces concepts.}
+  {    \item probing : un classifieur par concept
+    \item directions : un concept = une direction
+    \item superposition : plus de concepts que de dimensions
+    \item clustering : un concept = un groupe de points}
+  {Plusieurs méthodes cherchent une structure dans l'espace latent.}
+\Slide{18}{Latent space of a Space Invaders agent}{Partie 2 · XRL}
+  {Appliquons le clustering à l'espace latent de notre agent.}
+  {    \item projection 2D de l'espace latent
+    \item 5 clusters
+    \item début de partie · milieu de partie · fin de partie
+    \item attraper la soucoupe volante · finir le groupe de droite
+    \item des clusters qui ont un sens pour un humain}
+  {Des clusters apparaissent, mais sont-ils de vrais concepts ?}
+\Slide{19}{Part 3 · Outline}{Partie 3 · CAR}
+  {Troisième partie : notre méthode, Clustering Agent Representation.}
+  {    \item une hypothèse
+    \item une méthode pour la tester
+    \item des métriques}
+  {Partons de l'hypothèse de convergence des représentations.}
+\Slide{20}{Representation Convergence Hypothesis}{Partie 3 · CAR}
+  {Pour savoir si ces clusters sont de vrais concepts, on part d'une hypothèse.}
+  {    \item une même tâche, deux modèles entraînés indépendamment
+    \item poids différents, activations différentes
+    \item mêmes concepts A, B, C
+    \item placés différemment dans chaque espace latent
+    \item si un concept est réel, il doit réapparaître}
+  {Des modèles entraînés sur la même tâche développent les mêmes concepts.}
+\Slide{21}{Clustering Agent Representation}{Partie 3 · CAR}
+  {Pour tester cette hypothèse, on a conçu la méthode CAR.}
+  {    \item politique initiale (vert) = l'agent à expliquer
+    \item politique substitut (rouge) l'imite
+    \item on compare les distributions d'actions
+    \item on regroupe l'espace latent du substitut en clusters
+    \item publiée à KES 2026}
+  {Une politique substitut imite l'agent, et son espace latent est regroupé en clusters.}
+\Slide{22}{Adjusted Rand Index}{Partie 3 · CAR}
+  {Pour comparer des clusters, il faut une mesure de similarité.}
+  {    \item deux clusterings des mêmes points
+    \item accord observé, corrigé du hasard
+    \item ARI $\approx$ 1 : clusterings identiques
+    \item ARI $\approx$ 0 : accord dû au hasard
+    \item ici : ARI $\approx$ 0,62}
+  {L'ARI mesure la similarité de deux clusterings, corrigée du hasard.}
+\Slide{23}{Clustering Universality}{Partie 3 · CAR}
+  {Première métrique : les substituts trouvent-ils les mêmes clusters ?}
+  {    \item plusieurs politiques substituts indépendantes
+    \item mêmes observations projetées dans chaque espace latent
+    \item un ARI par paire
+    \item CU = moyenne des ARI}
+  {Le CU mesure si des substituts indépendants trouvent les mêmes clusters.}
+\Slide{24}{Abstraction Score}{Partie 3 · CAR}
+  {Des clusters partagés ne suffisent pas : ils peuvent être triviaux.}
+  {    \item comparaison avec trois références
+    \item observations brutes
+    \item actions de la politique initiale
+    \item réseau non entraîné de même architecture
+    \item AS élevé = loin de toutes les références}
+  {L'AS vérifie que les clusters ne sont pas la copie d'une référence triviale.}
+\Slide{25}{Adjusted Clustering Universality}{Partie 3 · CAR}
+  {On combine les deux métriques en une seule.}
+  {    \item CU = accord entre substituts
+    \item 1 $-$ AS = part expliquée par la référence la plus proche
+    \item ACU = CU $-$ (1 $-$ AS)
+    \item ce qui reste = l'accord dû à de vrais concepts}
+  {L'ACU ne garde que l'accord que les références ne peuvent pas expliquer.}
+
+\end{document}

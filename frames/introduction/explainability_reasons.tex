@@ -14,7 +14,7 @@
       ]
       % 1. Validate the agent before its deployment
       \node[card, draw=mygreen, fill=mygreen!6] (validate) at (0, 0) {};
-      \draw[mygreen, line width=2.5pt] (0, 1.0) circle (0.9);
+      \draw[mygreen, line width=2.5pt, fill=white] (0, 1.0) circle (0.9);
       \draw[mygreen, line width=4pt, line cap=round, line join=round]
         (-0.45, 1.0) -- (-0.1, 0.65) -- (0.5, 1.35);
       \node[label] at (0, -0.55) {Validate the agent\\before its deployment};
@@ -24,7 +24,7 @@
         \node[card, draw=myred, fill=myred!6] (identify) at (0, 0) {};
         \draw[myred, line width=2.5pt, line join=round, fill=white]
           (-0.95, 0.15) -- (0.95, 0.15) -- (0, 1.9) -- cycle;
-        \node[myred, font=\LARGE\bfseries] at (0, 0.8) {!};
+        \node[myred, font=\bfseries] at (0, 0.78) {\scalebox{2.6}{!}};
         \node[label] at (0, -0.55) {Identify the origin\\of a failure};
       \end{scope}
 

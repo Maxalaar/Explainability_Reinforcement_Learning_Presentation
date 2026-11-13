@@ -1,0 +1,36 @@
+% Conclusion of the metrics: how to read the CU and the AS together. A
+% grid, the AS on the horizontal axis and the CU on the vertical one (in the
+% colors of the Adjusted Clustering Universality frame: CU in mygreen, AS in
+% myblue). A low CU: no shared structure (one zone along the bottom); a high
+% CU with a low AS: clusters shared but trivial; a high CU with a high AS:
+% universal and abstract concepts, the only zone where the ACU is high (in
+% myred, the color of the ACU), the others in gray.
+\begin{frame}{Reading the metrics}
+  \centering
+  \Body{%
+  \begin{tikzpicture}[
+      zone/.style={draw=black!40, thick, fill=black!4, rounded corners=0.2cm,
+        align=center, font=\large, text=black!60},
+    ]
+    % Zones (each column is 6 cm wide)
+    \node[zone, minimum width=12cm, minimum height=2.2cm] at (6, 1.2)
+      {No shared structure};
+    \node[zone, minimum width=6cm, minimum height=3.4cm] at (3, 4.3)
+      {Shared but trivial\\[2pt] {\normalsize copy of a baseline}};
+    \node[zone, draw=myred, very thick, fill=myred!8, text=myred,
+        minimum width=6cm, minimum height=3.4cm] at (9, 4.3)
+      {\textbf{Universal and}\\\textbf{abstract concepts}\\[6pt] high $\ACU$};
+
+    % Axes
+    \draw[-{Stealth[length=3mm]}, thick] (-0.2, -0.2) -- (12.6, -0.2);
+    \draw[-{Stealth[length=3mm]}, thick] (-0.2, -0.2) -- (-0.2, 6.6);
+    \node[font=\large, text=myblue, anchor=north] at (6, -0.75) {Abstraction Score ($\AS$)};
+    \node[font=\large, text=mygreen, rotate=90, anchor=south] at (-1.15, 3) {Clustering Universality ($\CU$)};
+    \foreach \x/\label in {3/low, 9/high}
+      \node[font=\small, text=black!60, anchor=north] at (\x, -0.2) {\label};
+    \foreach \y/\label in {1.2/low, 4.3/high}
+      \node[font=\small, text=black!60, anchor=east] at (-0.2, \y) {\label};
+  \end{tikzpicture}%
+  }
+  \Takeaway{Only universal and abstract clusters reach a high ACU}
+\end{frame}

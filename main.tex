@@ -15,12 +15,20 @@
 
 \input{frames/title.tex}
 
-% Introduction: from an agent playing Atari to its latent space.
+% Introduction: an agent playing Atari, before the parts. The outline is shown
+% by the frame that opens each part.
 \input{frames/introduction/ia_play_atari.tex}
+
+% Part 1: deep reinforcement learning, up to the policy as a black box.
+\PartFrame{1}{Deep RL}
 \input{frames/introduction/reinforcement_learning.tex}
 \input{frames/introduction/space_invaders_training.tex}
 \input{frames/introduction/deep_policy.tex}
 \input{frames/introduction/black_box_policy.tex}
+
+% Part 2: explainable reinforcement learning, up to the latent space of a
+% Space Invaders agent (state-of-the-art tools applied to our problem).
+\PartFrame{2}{XRL}
 \input{frames/introduction/explainability_reasons.tex}
 \input{frames/introduction/xrl.tex}
 \input{frames/introduction/explainability_approaches.tex}
@@ -30,17 +38,21 @@
 \input{frames/introduction/latent_projection.tex}
 \input{frames/introduction/latent_concepts.tex}
 \input{frames/introduction/latent_space_methods.tex}
-
-% Method: the Clustering Agent Representation method and its metrics.
 \input{frames/method/space_invaders_projection.tex}
+
+% Part 3: the Clustering Agent Representation method, from the hypothesis it
+% tests to its metrics.
+\PartFrame{3}{CAR}
 \input{frames/method/convergence_hypothesis.tex}
+\input{frames/method/convergence_prediction.tex}
 \input{frames/method/car_overview.tex}
 \input{frames/method/adjusted_rand_index.tex}
 \input{frames/method/clustering_universality.tex}
 \input{frames/method/abstraction_score.tex}
 \input{frames/method/adjusted_clustering_universality.tex}
+\input{frames/method/metrics_reading.tex}
 
-% Experiments (to do).
+% Part 4: experiments (to do), opened by \PartFrame{4}{Experiments}.
 % \input{frames/experiments/environments.tex}
 % \input{frames/experiments/surrogate_architecture.tex}
 % \input{frames/experiments/curves_depth.tex}
@@ -50,7 +62,7 @@
 % \input{frames/experiments/space_invaders_coarse.tex}
 % \input{frames/experiments/space_invaders_fine.tex}
 
-% Conclusion (to do).
+% Part 5: conclusion (to do), opened by \PartFrame{5}{Conclusion}.
 % \input{frames/conclusion/hypotheses_chain.tex}
 % \input{frames/conclusion/takeaways.tex}
 % \input{frames/conclusion/final_remarks.tex}

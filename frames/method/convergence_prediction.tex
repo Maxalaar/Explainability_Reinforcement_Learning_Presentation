@@ -1,0 +1,84 @@
+% Between the Representation Convergence Hypothesis and the CAR method: the
+% reasoning that turns the hypothesis into a testable prediction, as three
+% numbered cards (same style as the "Why explain an agent?" frame), linked by
+% arrows: (1) the same task gives the same concepts, (2) a concept appears as a
+% cluster of the latent space, (3) so independent trainings must give the same
+% clusters. The concepts have the colors and markers of the latent space frames.
+% Small cluster of a concept: six markers around a center, in a dashed circle.
+% Defined outside the frame, where # cannot be used.
+% Usage: \MiniCluster{x}{y}{color}{mark}.
+\newcommand{\MiniCluster}[4]{%
+  \draw[#3, dashed, thick, fill=#3!8] (#1, #2) circle (0.42);
+  \foreach \dx/\dy in {-0.18/0.12, 0.05/0.2, 0.2/0.02, -0.05/-0.05, -0.2/-0.15, 0.1/-0.2}
+    \node[#3, inner sep=0pt, font=\tiny] at (#1 + \dx, #2 + \dy)
+      {\tikz\pgfuseplotmark{#4};};
+}
+
+\begin{frame}{From the hypothesis to a prediction}
+  \centering
+  \Body{
+    \begin{tikzpicture}[
+        card/.style={draw, thick, rounded corners=10pt, minimum width=4.5cm,
+          minimum height=5cm},
+        label/.style={align=center, text width=4.2cm, font=\large, anchor=north,
+          execute at begin node={\hyphenpenalty=10000}},
+        reasoning/.style={-{Stealth[length=4mm]}, line width=2pt, black!50,
+          shorten <=2mm, shorten >=2mm},
+        letter/.style={font=\LARGE\bfseries},
+      ]
+      \pgfsetplotmarksize{1.6pt}
+
+      % 1. The same task gives the same concepts
+      \node[card, draw=mygreen, fill=mygreen!6] (concepts) at (0, 0) {};
+      \foreach \y/\model in {1.75/1, 0.55/2} {
+        \node[font=\small, text=policyColor, anchor=west] at (-1.95, \y) {Model \model};
+        \node[letter, text=colorA] at (0.1, \y) {A};
+        \node[letter, text=colorB] at (0.75, \y) {B};
+        \node[letter, text=colorC] at (1.4, \y) {C};
+      }
+      \node[font=\Large, text=mygreen] at (0.75, 1.15) {$=$};
+      \node[label] at (0, -0.55) {Same task\\$\Rightarrow$ same concepts};
+
+      % 2. A concept appears as a cluster
+      \begin{scope}[xshift=6cm]
+        \node[card, draw=myblue, fill=myblue!6] (clusters) at (0, 0) {};
+        \node[letter, text=colorA] (A) at (-0.9, 1.15) {A};
+        \MiniCluster{0.8}{1.15}{colorA}{*}
+        \draw[-{Stealth[length=2.5mm]}, thick, colorA, shorten >=0.5cm, shorten <=1mm]
+          (A.east) -- (0.8, 1.15);
+        \node[label] at (0, -0.55) {A concept appears\\as a cluster};
+      \end{scope}
+
+      % 3. So independent trainings must give the same clusters
+      \begin{scope}[xshift=12cm]
+        \node[card, draw=myred, fill=myred!6] (prediction) at (0, 0) {};
+        % Two latent spaces, reduced, with the same three clusters, placed
+        % differently (as in the Representation Convergence Hypothesis frame)
+        \begin{scope}[shift={(-1.0, 1.15)}, scale=0.62]
+          \draw[thick, fill=white] (-1.25, -0.95) rectangle (1.25, 0.95);
+          \MiniCluster{-0.6}{0.4}{colorA}{*}
+          \MiniCluster{0.6}{0.3}{colorB}{square*}
+          \MiniCluster{-0.15}{-0.45}{colorC}{triangle*}
+        \end{scope}
+        \begin{scope}[shift={(1.0, 1.15)}, scale=0.62]
+          \draw[thick, fill=white] (-1.25, -0.95) rectangle (1.25, 0.95);
+          \MiniCluster{0.6}{-0.4}{colorA}{*}
+          \MiniCluster{-0.6}{0.35}{colorB}{square*}
+          \MiniCluster{0.4}{0.45}{colorC}{triangle*}
+        \end{scope}
+        \node[font=\Large, text=myred] at (0, 1.15) {$=$};
+        \node[label] at (0, -0.55) {Independent trainings\\$\Rightarrow$ same clusters};
+      \end{scope}
+
+      % Reasoning: 1 and 2 give 3
+      \draw[reasoning] (concepts.east) -- (clusters.west);
+      \draw[reasoning] (clusters.east) -- (prediction.west);
+
+      % Numbers, in the top left corner of each card
+      \foreach \card/\number in {concepts/1, clusters/2, prediction/3}
+        \node[circle, draw, thick, fill=white, font=\bfseries, inner sep=0pt,
+          minimum size=0.65cm] at (\card.north west) {\number};
+    \end{tikzpicture}
+  }
+  \Takeaway{CAR tests this prediction: do the same clusters emerge?}
+\end{frame}

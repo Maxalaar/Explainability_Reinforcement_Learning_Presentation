@@ -1,24 +1,29 @@
+% Title frame, centered: the title on two lines in the main color, a short
+% rule, the author and the supervisors (in gray); at the bottom, a thin gray
+% rule and the logos. Everything is placed on the page (a beamer 16:9 page is
+% 160 mm x 90 mm).
 \newcommand{\TitleLogo}[2]{\includegraphics[height=#1]{figures/logos/#2}}
 
 {
 \setbeamertemplate{footline}{}
 \begin{frame}
-  \centering
-  \vspace*{1.2cm}
+  \begin{tikzpicture}[remember picture, overlay]
+    % Title, author and supervisors
+    \node[anchor=north, align=center, inner sep=0pt, text=accent, font=\huge]
+      (title) at ($(current page.north) + (0, -16mm)$)
+      {Mechanistic Explainability\\[2mm]in Reinforcement Learning};
+    \fill[accent] ($(title.south) + (-12.5mm, -5mm)$) rectangle ++(25mm, 0.6mm);
+    \node[anchor=north, inner sep=0pt, font=\Large]
+      (author) at ($(title.south) + (0, -10mm)$) {\insertauthor};
+    \node[anchor=north, align=center, inner sep=0pt, font=\small, text=black!60]
+      at ($(author.south) + (0, -4mm)$)
+      {Supervisor: Laurent Vercouter \qquad Co-supervisor: Nicolas Delestre};
 
-  {\LARGE\color{myblue} \inserttitle\par}
-  \vspace{0.6cm}
-
-  {\large \insertauthor\par}
-  \vspace{0.3cm}
-
-
-  {\footnotesize
-    Supervisor: Laurent Vercouter \qquad Co-Supervisor: Nicolas Delestre\par}
-
-  \vfill
-  \TitleLogo{0.6cm}{logo_INSA_Rouen_Normandie.png}\hspace{1.5cm}%
-  \TitleLogo{0.85cm}{logo_LITIS.png}
-  \vspace*{0.5cm}
+    % Logos, below a thin rule
+    \draw[black!15, line width=0.4pt]
+      ($(current page.south west) + (12mm, 17mm)$) -- ($(current page.south east) + (-12mm, 17mm)$);
+    \node[inner sep=0pt] at ($(current page.south) + (0, 9mm)$)
+      {\TitleLogo{0.6cm}{logo_INSA_Rouen_Normandie.png}\hspace{1.5cm}\TitleLogo{0.85cm}{logo_LITIS.png}};
+  \end{tikzpicture}
 \end{frame}
 }
