@@ -222,3 +222,29 @@
 % partitions of the surrogate policies are in myred (their color).
 \colorlet{ariColor}{mygreen}
 \colorlet{baselineColor}{black!45}
+
+% Cards of the frames that list a few points side by side ("Why explain a
+% policy?", "From the hypothesis to a prediction", "What the clusters must
+% satisfy"): a large rounded box in a color, with its text below its icon,
+% and a numbered badge in its top left corner.
+% Usage: \node[card=color] (name) at (x, y) {};
+%        \node[card label] at (x, y) {text};  (or card label=width)
+%        \node[step badge] at (name.north west) {number};
+\tikzset{
+  card/.style={draw=#1, thick, fill=#1!6, rounded corners=10pt,
+    minimum width=4.5cm, minimum height=5cm},
+  card label/.style={align=center, text width=#1, font=\large, anchor=north,
+    execute at begin node={\hyphenpenalty=10000}},
+  card label/.default=4.2cm,
+  step badge/.style={circle, draw, thick, fill=white, font=\bfseries,
+    inner sep=0pt, minimum size=0.65cm},
+}
+
+% Small cluster of a concept: six markers around a center, in a dashed circle.
+% Usage: \MiniCluster{x}{y}{color}{mark}.
+\newcommand{\MiniCluster}[4]{%
+  \draw[#3, dashed, thick, fill=#3!8] (#1, #2) circle (0.42);
+  \foreach \dx/\dy in {-0.18/0.12, 0.05/0.2, 0.2/0.02, -0.05/-0.05, -0.2/-0.15, 0.1/-0.2}
+    \node[#3, inner sep=0pt, font=\tiny] at (#1 + \dx, #2 + \dy)
+      {\tikz{\pgfuseplotmark{#4}}};
+}

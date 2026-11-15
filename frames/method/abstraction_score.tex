@@ -9,18 +9,26 @@
 % linked to C_i by an arrow at right angles, labeled with its similarity rho
 % (an ARI), in its color; below, on one line,
 % the equation of the Abstraction Score, with the same colors.
+% Shown in four steps: the latent space, then the observations, the actions
+% and the untrained network with the equation; the takeaway on the last step.
 
 % A clustering of the seven points, in a square latent space with its label in
 % the top left corner. The clusters are given as three lists of points, placed
 % around three fixed centers. Usage:
 % \BaselineSpace{name}{x}{label}{label color}{cluster 1}{cluster 2}{cluster 3},
 % each cluster being a list of point numbers, e.g. {1,2,3}.
+% Step from which the background of a clustering is drawn (set in each step).
+\def\BaselineStep{1-}
 \newcommand{\BaselineSpace}[7]{%
   \begin{scope}[xshift=#2]
-    % (white background, behind the clusters)
+    % (white background, behind the clusters; drawn only from the step
+    % \BaselineStep on, as the background layer ignores the opacity of the
+    % overlay keys, but always placed, so that the figure keeps its size)
+    \node[minimum size=4.8cm, outer sep=0pt] (#1) at (0, -3.9) {};
+    \only<\BaselineStep>{%
     \begin{scope}[on background layer]
-      \node[fill=white, minimum size=4.8cm, outer sep=0pt] (#1) at (0, -3.9) {};
-    \end{scope}
+      \node[fill=white, minimum size=4.8cm, outer sep=0pt] at (0, -3.9) {};
+    \end{scope}}
     % Three clusters, away from the label in the top left corner
     \foreach \members/\cx/\cy [count=\k] in {{#5}/1.05/-2.85, {#6}/-1.05/-4.1, {#7}/0.95/-5.05} {
       \foreach \p [count=\m] in \members {
@@ -29,9 +37,10 @@
         \node[draw=myblue, circle, inner sep=1.5pt, fill=white, font=\large, text=myblue]
           (#1-\p) at (\px, \py) {\p};
       }
+      \only<\BaselineStep>{%
       \begin{scope}[on background layer]
         \node[draw, dashed, circle, fill=myblue!10, minimum size=1.9cm] at (\cx, \cy) {};
-      \end{scope}
+      \end{scope}}
     }
     \draw[thick] (#1.south west) rectangle (#1.north east);
     \node[anchor=north west, inner sep=0pt] at ($(#1.north west) + (0.2, -0.2)$)
@@ -52,62 +61,76 @@
       \def\XAct{19}
       \def\XUntr{28.5}
 
-      % --- Sources of the clusterings, above them ---
-      % Latent space of a surrogate policy
+      % Shown in four steps: the latent space, then each baseline, the last
+      % one with the equation of the Abstraction Score (invisible before, so
+      % that the figure keeps its size)
+
+      % --- Step 1: latent space of a surrogate policy, and its clustering ---
       \node[draw=myred, thick, fill=myred!6, rounded corners=0.25cm, minimum height=1.5cm,
         minimum width=3.4cm] at (0, 0.6) {\scalebox{2.8}{$\SurrogatePolicy{i}$}};
-      % Raw observations
-      \foreach \index in {3,2,1}
-        \node[inner sep=0pt, draw=black!40] at ({\XObs + 0.25*(2 - \index)}, {0.6 + 0.25*(\index - 2)})
-          {\includegraphics[height=2.2cm]{figures/environments/space_invaders_observation_\index.png}};
-      % Actions of the initial policy
-      \begin{scope}[shift={(\XAct, -0.55)}, scale=1.4]
-        \draw[thick, ->] (-1.3, 0) -- (1.4, 0);
-        \draw[thick, ->] (-1.3, 0) -- (-1.3, 1.4);
-        \draw[mygreen, very thick, domain=-1.2:1.3, samples=50, smooth]
-          plot (\x, {1.1*exp(-(\x - 0.05)^2/0.18)});
-      \end{scope}
-      % Untrained network of the same architecture, centered on its column (its
-      % layers are at 1 to 4 times the layer gap from its origin)
-      \pic[network layer gap=0.9cm, network neuron gap=0.55cm] at (\XUntr - 2.25, 0.6) {network={3,4,4,3}};
-
       \node[font=\Huge] at (0, 2.9) {Latent space};
-      \node[font=\Huge, text=myblue] at (\XObs, 2.9) {Observations};
-      \node[font=\Huge, text=mygreen] at (\XAct, 2.9) {Actions of $\pi$};
-      \node[font=\Huge] at (\XUntr, 2.9) {Untrained network};
-
-      % --- The four clusterings of the same seven points ---
       \BaselineSpace{ci}{0cm}{\mathcal{C}_i}{myred}{1,2,3}{4,5}{6,7}
-      \BaselineSpace{cobs}{\XObs cm}{\BaselineClustering{obs}}{myblue}{1,4}{2,5,6}{3,7}
-      \BaselineSpace{cact}{\XAct cm}{\BaselineClustering{act}}{mygreen}{3,4}{1,2,6}{5,7}
-      \BaselineSpace{cuntr}{\XUntr cm}{\BaselineClustering{untr}}{black}{2,3}{4,6,7}{1,5}
+      \draw[source arrow] (0, -0.8) -- (0, -1.45);
 
-      \foreach \x in {0, \XObs, \XAct, \XUntr}
-        \draw[source arrow] (\x, -0.8) -- (\x, -1.45);
+      % --- Step 2: raw observations ---
+      \begin{scope}[visible on=<2->]
+        \def\BaselineStep{2-}
+        \foreach \index in {3,2,1}
+          \node[inner sep=0pt, draw=black!40] at ({\XObs + 0.25*(2 - \index)}, {0.6 + 0.25*(\index - 2)})
+            {\includegraphics[height=2.2cm]{figures/environments/space_invaders_observation_\index.png}};
+        \node[font=\Huge, text=myblue] at (\XObs, 2.9) {Observations};
+        \BaselineSpace{cobs}{\XObs cm}{\BaselineClustering{obs}}{myblue}{1,4}{2,5,6}{3,7}
+        \draw[source arrow] (\XObs, -0.8) -- (\XObs, -1.45);
+        % Similarity between C_i and the baseline: arrows at right angles, as
+        % in the "Using intermediate representations for explanation" frame
+        \draw[rho link, myblue] (0.8, -6.3) -- (0.8, -7.0)
+          -- node[rho label] {$\Similarity{obs}{i} = \ARI(\textcolor{myred}{\mathcal{C}_i}, \BaselineClustering{obs})$} (\XObs, -7.0)
+          -- (\XObs, -6.3);
+      \end{scope}
 
-      % --- Similarity between C_i and each baseline: arrows at right angles,
-      % as in the "Using intermediate representations for explanation" frame, from C_i to each baseline ---
-      \draw[rho link, myblue] (0.8, -6.3) -- (0.8, -7.0)
-        -- node[rho label] {$\Similarity{obs}{i} = \ARI(\textcolor{myred}{\mathcal{C}_i}, \BaselineClustering{obs})$} (\XObs, -7.0)
-        -- (\XObs, -6.3);
-      \draw[rho link, mygreen] (0, -6.3) -- (0, -8.0)
-        -- node[rho label] {$\Similarity{act}{i} = \ARI(\textcolor{myred}{\mathcal{C}_i}, \BaselineClustering{act})$} (\XAct, -8.0)
-        -- (\XAct, -6.3);
-      \draw[rho link] (-0.8, -6.3) -- (-0.8, -9.0)
-        -- node[rho label] {$\Similarity{untr}{i} = \ARI(\textcolor{myred}{\mathcal{C}_i}, \BaselineClustering{untr})$} (\XUntr, -9.0)
-        -- (\XUntr, -6.3);
+      % --- Step 3: actions of the initial policy ---
+      \begin{scope}[visible on=<3->]
+        \def\BaselineStep{3-}
+        \begin{scope}[shift={(\XAct, -0.55)}, scale=1.4]
+          \draw[thick, ->] (-1.3, 0) -- (1.4, 0);
+          \draw[thick, ->] (-1.3, 0) -- (-1.3, 1.4);
+          \draw[mygreen, very thick, domain=-1.2:1.3, samples=50, smooth]
+            plot (\x, {1.1*exp(-(\x - 0.05)^2/0.18)});
+        \end{scope}
+        \node[font=\Huge, text=mygreen] at (\XAct, 2.9) {Actions};
+        \BaselineSpace{cact}{\XAct cm}{\BaselineClustering{act}}{mygreen}{3,4}{1,2,6}{5,7}
+        \draw[source arrow] (\XAct, -0.8) -- (\XAct, -1.45);
+        \draw[rho link, mygreen] (0, -6.3) -- (0, -8.0)
+          -- node[rho label] {$\Similarity{act}{i} = \ARI(\textcolor{myred}{\mathcal{C}_i}, \BaselineClustering{act})$} (\XAct, -8.0)
+          -- (\XAct, -6.3);
+      \end{scope}
 
-      % --- The Abstraction Score, on one line below ---
-      \node[anchor=north] at (14.25, -10.0) {%
-        % Both on the same baseline: the sentence is aligned with "AS ="
-        {\Huge One minus the similarity to the closest baseline}%
-        \hspace{1cm}%
-        \scalebox{2.4}{$\displaystyle
-          \AS = 1 - \frac{1}{n} \sum_{i=1}^{n} \max \big(
-            \textcolor{myblue}{|\Similarity{obs}{i}|},
-            \textcolor{mygreen}{|\Similarity{act}{i}|},
-            |\Similarity{untr}{i}| \big)$}};
+      % --- Step 4: untrained network of the same architecture, and the
+      % Abstraction Score ---
+      \begin{scope}[visible on=<4->]
+        \def\BaselineStep{4-}
+        % (centered on its column: its layers are at 1 to 4 times the layer
+        % gap from its origin)
+        % (with \only: its connections are on the background layer)
+        \only<4->{\pic[network layer gap=0.9cm, network neuron gap=0.55cm] at (\XUntr - 2.25, 0.6) {network={3,4,4,3}};}
+        \node[font=\Huge] at (\XUntr, 2.9) {Untrained network};
+        \BaselineSpace{cuntr}{\XUntr cm}{\BaselineClustering{untr}}{black}{2,3}{4,6,7}{1,5}
+        \draw[source arrow] (\XUntr, -0.8) -- (\XUntr, -1.45);
+        \draw[rho link] (-0.8, -6.3) -- (-0.8, -9.0)
+          -- node[rho label] {$\Similarity{untr}{i} = \ARI(\textcolor{myred}{\mathcal{C}_i}, \BaselineClustering{untr})$} (\XUntr, -9.0)
+          -- (\XUntr, -6.3);
+        % The Abstraction Score, on one line below
+        \node[anchor=north] at (14.25, -10.0) {%
+          % Both on the same baseline: the sentence is aligned with "AS ="
+          {\Huge One minus the similarity to the closest baseline}%
+          \hspace{1cm}%
+          \scalebox{2.4}{$\displaystyle
+            \AS = 1 - \frac{1}{n} \sum_{i=1}^{n} \max \big(
+              \textcolor{myblue}{|\Similarity{obs}{i}|},
+              \textcolor{mygreen}{|\Similarity{act}{i}|},
+              |\Similarity{untr}{i}| \big)$}};
+      \end{scope}
     \end{tikzpicture}
   }
-  \Takeaway{AS checks that the clusters are not a copy of a trivial baseline}
+  \only<4>{\Takeaway{AS checks that the clusters are not a copy of a trivial baseline}}
 \end{frame}

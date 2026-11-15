@@ -20,26 +20,24 @@
           minimum height=3cm, align=center, font=\large},
         transformation/.style={-{Stealth[length=3mm]}, thick,
           shorten <=1.5mm, shorten >=1.5mm},
-        transformation label/.style={font=\large, above, align=center},
-        badge/.style={circle, draw, thick, fill=white, font=\bfseries,
-          inner sep=0pt, minimum size=0.65cm},
+        transformation label/.style={font=\large, above, align=center}
       ]
       % 1. The object: the policy
       \node[box, draw=policyColor, fill=policyColor!6] (policy) at (0, 0)
         {\textbf{Policy} {\Large$\pi$}\\[4pt]{\Detail object of the}\\{\Detail explanation}};
-      \node[badge] at (policy.north west) {1};
+      \node[step badge] at (policy.north west) {1};
 
       % 2. The explanation, produced by an explainability method
       \node[box, draw=myblue, fill=myblue!6] (explanation) at (7, 0)
         {\textbf{Explanation}\\[4pt]{\Detail interpretable}\\{\Detail information}};
-      \node[badge] at (explanation.north west) {2};
+      \node[step badge] at (explanation.north west) {2};
       \draw[transformation] (policy.east) -- node[transformation label]
         {Explainability\\method} (explanation.west);
 
       % 3. The mental model, updated by the observer
       \node[box, draw=mygreen, fill=mygreen!6] (model) at (14, 0)
         {\textbf{Mental model}\\[4pt]{\Detail of the observer}};
-      \node[badge] at (model.north west) {3};
+      \node[step badge] at (model.north west) {3};
       \draw[transformation] (explanation.east) -- node[transformation label]
         {Interpretation} (model.west);
       \draw[decorate, decoration={brace, amplitude=8pt}, thick]

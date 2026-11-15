@@ -1,28 +1,38 @@
 % Adjusted Rand Index (manuscript, Subsection "Adjusted Rand Index"), before
-% the metrics that use it. Left: two clusterings of the same eight points,
-% placed identically but grouped differently, each cluster drawn as a dashed
-% region filled with one of the three colors of the presentation (myred,
-% mygreen, myblue), the rest on a white background; the clusterings in myred
-% (the color of the surrogate policies). Right: the conceptual form of the ARI,
-% colored (the agreement in ariColor, the chance in baselineColor, as in the
-% Clustering Universality frame), how to read its value, and its value for
-% this example: C_i = {1,2,3} {4,5} {6,7,8} and
-% C_j = {1,2} {3,4,5} {6,7,8} give ARI = (5 - 1.75) / (7 - 1.75) = 0.62.
+% the metrics that use it, as CAR uses it: the same clustering algorithm on
+% two different point clouds (the latent spaces of two surrogate policies),
+% the same eight observations being placed differently in each. Each cluster
+% is drawn as a dashed region filled with one of the three colors of the
+% presentation (myred, mygreen, myblue); the clusterings in myred (the color
+% of the surrogate policies). Right: the conceptual form of the ARI, colored
+% (the agreement in ariColor, the chance in baselineColor, as in the
+% Clustering Universality frame), and its computation for this example, by
+% counting the 28 pairs of points: C_i = {1,2,3} {4,5} {6,7,8} and
+% C_j = {1,2} {3,4,5} {6,7,8}; the pairs are together in both (5), apart in
+% both (19), or together in only one (2 + 2); agreement: 5 + 19 = 24 pairs;
+% maximum: all 28 pairs; chance: 17.5 pairs expected for random clusterings
+% with the same cluster sizes (2 x 1.75 + 14, with 1.75 = 7 x 7 / 28);
+% ARI = (24 - 17.5) / (28 - 17.5) = 0.62, the same value as the pair-counting
+% form of the manuscript, (5 - 1.75) / (7 - 1.75). Second row: how to read a
+% value, on a scale from 0 to 1 (0: same agreement as chance, 0.5:
+% substantial agreement, 1: identical clusterings), with the value of this
+% example; the 0.5 threshold is cited in the manuscript (Amezquita et al. 2020).
 % The full formula, with the contingency table, is the bonus frame
 % frames/backup/adjusted_rand_index.tex.
 
-% Positions of the eight points, the same in both clusterings.
-\def\AriPoints{1/-1.3/1.1, 2/-0.6/1.45, 3/0.15/0.85, 4/0.95/1.45, 5/1.45/0.75, 6/-1.0/-0.9, 7/-0.2/-1.35, 8/0.6/-0.95}
+% Positions of the eight points in the latent space of each surrogate policy.
+\def\AriPointsI{1/-1.3/1.1, 2/-0.6/1.45, 3/0.15/0.85, 4/0.95/1.45, 5/1.45/0.75, 6/-1.0/-0.9, 7/-0.2/-1.35, 8/0.6/-0.95}
+\def\AriPointsJ{1/0.75/-1.0, 2/1.45/-1.35, 3/-1.3/-1.25, 4/-1.4/-0.3, 5/-0.6/-0.75, 6/0.15/1.3, 7/1.0/1.45, 8/0.6/0.7}
 
 % One clustering: the eight numbered points in a square box, named <name>-<point>.
-% Usage: \AriClustering{name}{x}.
-\newcommand{\AriClustering}[2]{%
+% Usage: \AriClustering{name}{x}{positions of the points}.
+\newcommand{\AriClustering}[3]{%
   \begin{scope}[xshift=#2]
     % (in the background, below the clusters)
     \begin{scope}[on background layer]
       \node[draw, thick, fill=white, minimum size=4cm] (#1) at (0, 0) {};
     \end{scope}
-    \foreach \p/\x/\y in \AriPoints
+    \foreach \p/\x/\y in #3
       \node[draw, circle, inner sep=2pt, fill=white, font=\small]
         (#1-\p) at (\x, \y) {\p};
   \end{scope}%
@@ -38,11 +48,12 @@
 
 \begin{frame}{Adjusted Rand Index}
   \centering
+  \source{ARI of 0.5, substantial agreement: Amezquita et al., Nature Methods 2020}
   \Body{
     \begin{tikzpicture}
-      % Two clusterings of the same points
-      \AriClustering{ci}{0cm}
-      \AriClustering{cj}{5cm}
+      % First row: the same clustering algorithm on two latent spaces
+      \AriClustering{ci}{0cm}{\AriPointsI}
+      \AriClustering{cj}{5cm}{\AriPointsJ}
       \AriCluster{myblue}{(ci-1)(ci-2)(ci-3)}
       \AriCluster{myred}{(ci-4)(ci-5)}
       \AriCluster{mygreen}{(ci-6)(ci-7)(ci-8)}
@@ -51,18 +62,46 @@
       \AriCluster{mygreen}{(cj-6)(cj-7)(cj-8)}
       \node[font=\LARGE, anchor=base] at ($(ci.north) + (0, 0.35)$) {$\textcolor{myred}{\mathcal{C}_i}$};
       \node[font=\LARGE, anchor=base] at ($(cj.north) + (0, 0.35)$) {$\textcolor{myred}{\mathcal{C}_j}$};
+      \node[anchor=north] at ($(ci.south) + (0, -0.2)$) {Latent space of $\SurrogatePolicy{i}$};
+      \node[anchor=north] at ($(cj.south) + (0, -0.2)$) {Latent space of $\SurrogatePolicy{j}$};
 
-      % The ARI, how to read it, and its value for this example
-      \node[anchor=north west, font=\Large] (equation) at (8.6, 2.6) {$\displaystyle
+      % The ARI, and its computation for this example, by counting pairs of
+      % points; the column is centered on the two clusterings
+      \node[anchor=north west, font=\Large] (equation) at (8.6, 2.75) {$\displaystyle
         \ARI(\textcolor{myred}{\mathcal{C}_i}, \textcolor{myred}{\mathcal{C}_j})
         =
         \frac{\textcolor{ariColor}{\text{Agreement}} - \textcolor{baselineColor}{\text{Chance}}}
              {\text{Maximum} - \textcolor{baselineColor}{\text{Chance}}}$};
-      \node[anchor=north west, align=left, font=\Large] (reading) at ($(equation.south west) + (0, -0.5)$)
-        {$\ARI \approx 1 \;\Rightarrow\;$ identical clusterings\\[4pt]
-         $\ARI \approx 0 \;\Rightarrow\;$ agreement by \textcolor{baselineColor}{chance}};
-      \node[anchor=north west, font=\Large] at ($(reading.south west) + (0, -0.5)$)
-        {In this case, $\ARI(\textcolor{myred}{\mathcal{C}_i}, \textcolor{myred}{\mathcal{C}_j}) \approx 0.62$};
+      \node[anchor=north west, font=\large] (terms) at ($(equation.south west) + (0, -0.35)$) {%
+        \renewcommand{\arraystretch}{1.3}%
+        \begin{tabular}{@{}l l r@{}}
+          \textcolor{ariColor}{Agreement} & pairs on which both agree & \textcolor{ariColor}{24}\\
+          Maximum & all pairs (8 points) & 28\\
+          \textcolor{baselineColor}{Chance} & expected at random & \textcolor{baselineColor}{17.5}
+        \end{tabular}};
+      \node[anchor=north west, font=\Large] (value) at ($(terms.south west) + (0, -0.35)$) {$
+        \ARI = \dfrac{\textcolor{ariColor}{24} - \textcolor{baselineColor}{17.5}}{28 - \textcolor{baselineColor}{17.5}} \approx 0.62$};
+
+      % Second row: how to read a value, on a scale from 0 to 1, with the
+      % value of this example
+      \def\ScaleY{-4.9}
+      \coordinate (zero) at (0.5, \ScaleY);
+      \coordinate (one) at (14.5, \ScaleY);
+      \draw[line width=1.5pt, black!70] (zero) -- (one);
+      \node[font=\Large, anchor=east] at ($(zero) + (-0.4, 0)$) {$\ARI$};
+      \foreach \tickpos/\ticklabel/\tickmeaning/\tickcolor in {
+          0/0/Same agreement as chance/baselineColor,
+          0.5/0.5/Substantial agreement/black,
+          1/1/Identical clusterings/black} {
+        \coordinate (tick) at ($(zero)!\tickpos!(one)$);
+        \draw[line width=1.5pt, black!70] ($(tick) + (0, -0.2)$) -- ($(tick) + (0, 0.2)$);
+        \node[font=\large, anchor=south, text=\tickcolor] at ($(tick) + (0, 0.25)$) {$\ticklabel$};
+        \node[font=\large, anchor=north, text=\tickcolor] at ($(tick) + (0, -0.3)$) {\tickmeaning};
+      }
+      % The value of this example
+      \coordinate (example) at ($(zero)!0.62!(one)$);
+      \fill[ariColor] ($(example) + (0, 0.12)$) -- ++(-0.22, 0.38) -- ++(0.44, 0) -- cycle;
+      \node[font=\large, text=ariColor, anchor=south] at ($(example) + (0, 0.5)$) {this example};
     \end{tikzpicture}
   }
   \Takeaway{The ARI measures how similar two clusterings are, corrected for chance}

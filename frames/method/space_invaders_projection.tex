@@ -9,7 +9,7 @@
 % Shown in three steps: (1) the point cloud in black (projection_2d_black.pdf,
 % made by scripts/blacken_pdf.py), (2) the colors and the numbered bubbles of
 % the clusters, (3) the screenshots of each cluster, for its qualitative
-% analysis. The takeaway changes with each step.
+% analysis. The takeaway is shown on the last step only.
 
 \definecolor{custom_blue}{HTML}{40568d}
 \definecolor{custom_yellow}{HTML}{fee826}
@@ -104,7 +104,5 @@
       \end{scope}
     \end{tikzpicture}
   }
-  \only<1>{\Takeaway{Each point is the representation of one observation}}
-  \only<2>{\Takeaway{A clustering algorithm splits the latent space into clusters}}
   \only<3>{\Takeaway{A qualitative analysis recognizes a game situation in each cluster}}
 \end{frame}

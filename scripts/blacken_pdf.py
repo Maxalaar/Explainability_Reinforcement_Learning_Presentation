@@ -5,8 +5,7 @@ frame. Usage: python3 scripts/blacken_pdf.py input.pdf output.pdf"""
 import re, zlib, sys
 src, dst = sys.argv[1], sys.argv[2]
 d = open(src, 'rb').read()
-m = re.search(rb'1 0 obj(.*?)stream\n', d, re.S)
-# locate the first content stream (object with /Filter /FlateDecode and most data)
+# The content stream is the largest stream of the file
 best = None
 for m in re.finditer(rb'(\d+) 0 obj\n<<(.*?)>>\s*stream\n', d, re.S):
     start = m.end(); end = d.index(b'endstream', start)

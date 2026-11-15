@@ -8,6 +8,15 @@
 % (their colors in the manuscript), with the area under their action
 % distributions; the latent space of the surrogate policy has a black frame
 % and label, and a white background.
+% Several surrogate policies are trained: the surrogate policy and its latent
+% space are drawn as stacks of boxes (as the observations of the "From
+% observations to the latent space" frame), the front one noted pi'_i.
+% On the right of the latent spaces, the clusterings of two surrogate policies
+% pi'_i and pi'_j, with the same clusters placed differently, linked by a
+% dashed double arrow with a question mark: do they match?
+% The two stages of CAR (imitation, then clustering and comparison) are
+% separated by a dashed line and numbered 1 and 2 in their top left corner,
+% and shown in two steps: stage 1, then stage 2 (with the takeaway).
 \begin{frame}{Clustering Agent Representation}
   \centering
   \source{CAR: KES 2026}
@@ -19,9 +28,12 @@
 
         \node[align=center, text=mygreen] (policy_text) at ($(policy) + (0, 1cm)$) {Initial Policy};
 
-        \node[draw=myred, thick, fill=myred!6, rectangle, text centered, minimum height=1cm, minimum width=2.5cm, align=center, rounded corners=0.2cm] (surrogate_policy) at ($(observation) + (3cm, -1.35cm)$) {\scalebox{2}{$\SurrogatePolicy{}$}};
+        % Several surrogate policies: a stack of boxes, the front one in front
+        \foreach \shift in {0.3, 0.15}
+          \node[draw=myred, thick, fill=myred!6, rectangle, text centered, minimum height=1cm, minimum width=2.5cm, align=center, rounded corners=0.2cm] at ($(observation) + (3cm, -1.35cm) + (\shift, -\shift)$) {};
+        \node[draw=myred, thick, fill=myred!6, rectangle, text centered, minimum height=1cm, minimum width=2.5cm, align=center, rounded corners=0.2cm] (surrogate_policy) at ($(observation) + (3cm, -1.35cm)$) {\scalebox{2}{$\SurrogatePolicy{i}$}};
 
-        \node[align=center, text=myred] (surrogate_policy_text) at ($(surrogate_policy) + (0, 1cm)$) {Surrogate Policy};
+        \node[align=center, text=myred] (surrogate_policy_text) at ($(surrogate_policy) + (0, 1cm)$) {Surrogate Policies};
 
         \draw[->, thick, observationColor] (observation) |- (policy);
         \draw[->, thick, observationColor] (observation) |- (surrogate_policy);
@@ -91,7 +103,7 @@
 
         % PLOTS
         \addplot[draw=none, fill=myred!20] {gauss(x,\S,\Ss)} \closedcycle;
-        \addplot[name path=B,thick,myred] {gauss(x,\S,\Ss)} node[pos=0.5, above, xshift=1.2cm, yshift=-0.3cm] {$\SurrogatePolicy{}\textcolor{black}{(o)}$};
+        \addplot[name path=B,thick,myred] {gauss(x,\S,\Ss)} node[pos=0.5, above, xshift=1.2cm, yshift=-0.3cm] {$\SurrogatePolicy{i}\textcolor{black}{(o)}$};
         \end{axis}
 
         \draw[->] (policy) -- ($(policy_distribution.west) + (-0.2cm, 0)$);
@@ -125,7 +137,7 @@
 
         % PLOTS
         \addplot[name path=A,thick,mygreen] {gauss(x,\B,\Bs)} node[pos=0.5, above, xshift=-0.8cm, yshift=-0.2cm] {$\InitialPolicy\textcolor{black}{(o)}$};
-        \addplot[name path=B,thick,myred] {gauss(x,\S,\Ss)} node[pos=0.5, above, xshift=1.2cm, yshift=-0.3cm] {$\SurrogatePolicy{}\textcolor{black}{(o)}$};
+        \addplot[name path=B,thick,myred] {gauss(x,\S,\Ss)} node[pos=0.5, above, xshift=1.2cm, yshift=-0.3cm] {$\SurrogatePolicy{i}\textcolor{black}{(o)}$};
 
         \addplot[opacity=0.2] fill between[of=A and B, soft clip={domain=0:15}];
         \end{axis}
@@ -134,7 +146,14 @@
         \draw[->] ($(policy_distribution.east) + (0.2cm, 0)$) -- ($(policy_distribution.east) + (0.5cm, 0)$) |- ($(distribution_match.west) + (-0.2cm, 0)$);
         \draw[->] ($(surrogate_policy_distribution.east) + (0.2cm, 0)$) -- ($(surrogate_policy_distribution.east) + (0.5cm, 0)$) |- ($(distribution_match.west) + (-0.2cm, 0)$);
 
-        \begin{scope}[xshift=3cm, yshift=-4.5cm, scale=0.8, transform shape]
+        % Stage 2 (clustering of the latent spaces and comparison of the
+        % clusterings), shown on the second step (invisible before, so that
+        % the figure keeps its size)
+        \begin{scope}[visible on=<2->]
+        \begin{scope}[xshift=3cm, yshift=-5.3cm, scale=0.8, transform shape]
+            % One latent space per surrogate policy: a stack of boxes
+            \foreach \shift in {0.5, 0.25}
+              \node[draw, thick, fill=white, minimum width=4cm, minimum height=4cm] at (\shift, -\shift) {};
             \node[draw, thick, fill=white, minimum width=4cm, minimum height=4cm] (box_2) at (0, 0) {};
 
             \begin{scope}
@@ -169,12 +188,44 @@
                 \node[] (p1) at (\x cm,\y cm) {\textcolor{myblue}{$\times$}};
             }
         \end{scope}
-        \draw[->, thick, myred] (surrogate_policy.south) -- ($(box_2.north) + (0, 0.1cm)$);
+        \draw[->, thick] (surrogate_policy.south) -- ($(box_2.north) + (0, 0.1cm)$);
 
 
 
-        \node[align=center] at ($(box_2.south) + (0, -0.3cm)$) {Latent space};
+        \node[align=center] at ($(box_2.south) + (0.2cm, -0.75cm)$) {Latent spaces};
+
+        % Comparison of the clusterings of two surrogate policies: the same
+        % three clusters (\MiniCluster, setup/schemas.tex, as on the "From the
+        % hypothesis to a prediction" frame), placed differently; is there a link?
+        \pgfsetplotmarksize{1.6pt}
+        \coordinate (latent i) at ($(box_2.center) + (5.6cm, 0)$);
+        \coordinate (latent j) at ($(latent i) + (5.2cm, 0)$);
+        \foreach \latent in {latent i, latent j}
+          \node[draw, thick, fill=white, minimum size=3cm] (\latent) at (\latent) {};
+        \begin{scope}[shift={(latent i)}]
+          \MiniCluster{-0.65}{0.6}{colorA}{*}
+          \MiniCluster{0.65}{0.45}{colorB}{square*}
+          \MiniCluster{-0.1}{-0.65}{colorC}{triangle*}
+        \end{scope}
+        \begin{scope}[shift={(latent j)}]
+          \MiniCluster{0.6}{-0.6}{colorA}{*}
+          \MiniCluster{-0.65}{0.45}{colorB}{square*}
+          \MiniCluster{0.55}{0.65}{colorC}{triangle*}
+        \end{scope}
+        \node[anchor=north] at ($(latent i.south) + (0, -0.15)$) {$\SurrogatePolicy{i}$};
+        \node[anchor=north] at ($(latent j.south) + (0, -0.15)$) {$\SurrogatePolicy{j}$};
+        \draw[->, thick] ($(box_2.east) + (0.6cm, 0)$) -- ($(latent i.west) + (-0.15, 0)$);
+        \draw[{Stealth[length=3mm]}-{Stealth[length=3mm]}, very thick, dashed, shorten <=2mm, shorten >=2mm]
+          (latent i.east) -- node[above=2pt, font=\LARGE\bfseries] {?} (latent j.west);
+
+        % Separation from stage 1, and number of stage 2 in its top left corner
+        \draw[dashed, thick, black!50] (-2.2, -2.95) -- (16.8, -2.95);
+        \node[step badge] at (-1.85, -3.5) {2};
+        \end{scope}
+
+        % Number of stage 1 (imitation of the initial policy), in its top left corner
+        \node[step badge] at (-1.85, 2.6) {1};
     \end{tikzpicture}
   }
-  \Takeaway{A surrogate policy imitates the agent, and its latent space is clustered}
+  \only<2>{\Takeaway{Surrogate policies imitate the agent, and their clusterings are compared}}
 \end{frame}

@@ -1,35 +1,49 @@
 % Conclusion of the metrics: how to read the CU and the AS together. A
 % grid, the AS on the horizontal axis and the CU on the vertical one (in the
 % colors of the Adjusted Clustering Universality frame: CU in mygreen, AS in
-% myblue). A low CU: no shared structure (one zone along the bottom); a high
-% CU with a low AS: clusters shared but trivial; a high CU with a high AS:
-% universal and abstract concepts, the only zone where the ACU is high (in
-% myred, the color of the ACU), the others in gray.
+% myblue). Three numbered cases: (1) a low CU, no shared structure (one zone
+% along the bottom); (2) a high CU with a low AS, clusters shared but trivial;
+% (3) a high CU with a high AS, universal and abstract concepts, the only zone
+% where the ACU is high (in myred, the color of the ACU), the cases 1 and 2,
+% which are not sought, in gray. The two rows have the same height and the
+% zones are separated by the same small gap.
+
+% Zone of a case, in its color (defined outside the frame: a # in a frame body
+% breaks beamer). Usage: \node[case zone=color] {...};
+\tikzset{
+  case zone/.style={draw=#1, thick, fill=#1!8, rounded corners=0.2cm,
+    align=center, font=\large, text=#1},
+  % Zone of a case that is not sought, in gray
+  gray zone/.style={draw=black!40, thick, fill=black!4, rounded corners=0.2cm,
+    align=center, font=\large, text=black!60},
+}
+
 \begin{frame}{Reading the metrics}
   \centering
   \Body{%
-  \begin{tikzpicture}[
-      zone/.style={draw=black!40, thick, fill=black!4, rounded corners=0.2cm,
-        align=center, font=\large, text=black!60},
-    ]
-    % Zones (each column is 6 cm wide)
-    \node[zone, minimum width=12cm, minimum height=2.2cm] at (6, 1.2)
+  \begin{tikzpicture}
+    % Zones: two rows of the same height, two columns of the same width,
+    % separated by a small gap
+    \node[gray zone, minimum width=11.98cm, minimum height=2.8cm] (case 1) at (6, 1.5)
       {No shared structure};
-    \node[zone, minimum width=6cm, minimum height=3.4cm] at (3, 4.3)
+    \node[gray zone, minimum width=5.78cm, minimum height=2.8cm] (case 2) at (2.9, 4.72)
       {Shared but trivial\\[2pt] {\normalsize copy of a baseline}};
-    \node[zone, draw=myred, very thick, fill=myred!8, text=myred,
-        minimum width=6cm, minimum height=3.4cm] at (9, 4.3)
+    \node[case zone=myred, very thick, minimum width=5.78cm, minimum height=2.8cm] (case 3) at (9.1, 4.72)
       {\textbf{Universal and}\\\textbf{abstract concepts}\\[6pt] high $\ACU$};
 
+    % Number of each case, in its top left corner
+    \foreach \case in {1, 2, 3}
+      \node[step badge] at (case \case.north west) {\case};
+
     % Axes
-    \draw[-{Stealth[length=3mm]}, thick] (-0.2, -0.2) -- (12.6, -0.2);
-    \draw[-{Stealth[length=3mm]}, thick] (-0.2, -0.2) -- (-0.2, 6.6);
+    \draw[-{Stealth[length=3mm]}, thick] (-0.6, -0.2) -- (12.6, -0.2);
+    \draw[-{Stealth[length=3mm]}, thick] (-0.6, -0.2) -- (-0.6, 7.0);
     \node[font=\large, text=myblue, anchor=north] at (6, -0.75) {Abstraction Score ($\AS$)};
-    \node[font=\large, text=mygreen, rotate=90, anchor=south] at (-1.15, 3) {Clustering Universality ($\CU$)};
+    \node[font=\large, text=mygreen, rotate=90, anchor=south] at (-1.55, 3) {Clustering Universality ($\CU$)};
     \foreach \x/\label in {3/low, 9/high}
       \node[font=\small, text=black!60, anchor=north] at (\x, -0.2) {\label};
-    \foreach \y/\label in {1.2/low, 4.3/high}
-      \node[font=\small, text=black!60, anchor=east] at (-0.2, \y) {\label};
+    \foreach \y/\label in {1.5/low, 4.72/high}
+      \node[font=\small, text=black!60, anchor=east] at (-0.6, \y) {\label};
   \end{tikzpicture}%
   }
   \Takeaway{Only universal and abstract clusters reach a high ACU}
