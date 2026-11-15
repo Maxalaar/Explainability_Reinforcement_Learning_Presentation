@@ -1,13 +1,19 @@
-% Clusters A-C identified by CAR in Mario Bros (layer 3, K = 3), with the
-% descriptions and metrics of the manuscript (Figure 7.9 and Table 7.6).
-\begin{frame}
+% Bonus frame. Clusters A-C identified by CAR in Mario Bros at layer 3 with
+% K = 3, the value circled in red on the bonus frame "Layer and number of
+% clusters for Mario Bros", with the descriptions and metrics of the
+% manuscript (Figure 7.9 and Table 7.6): the partition is organized around the
+% location of the action, and isolates the POW block. Same layout as the
+% Space Invaders clusters.
+\begin{frame}{Three clusters in Mario Bros}
   \centering
-  \QualitativeCluster{2.3cm}{figures/experiments/pictures/mario_bros/qualitative/cluster_0}{A}{Mario fights enemies\\on the left side of the screen.}%
-  \hspace{0.3cm}%
-  \QualitativeCluster{2.3cm}{figures/experiments/pictures/mario_bros/qualitative/cluster_1}{B}{The POW block\\is present.}%
-  \hspace{0.3cm}%
-  \QualitativeCluster{2.3cm}{figures/experiments/pictures/mario_bros/qualitative/cluster_2}{C}{Mario fights enemies\\on the right side of the screen.}
-
-  \vspace{0.5cm}
-  {\small \MarioBrosName, layer 3, $K=3$: $\CU = 0.84$, $\AS = 0.66$, $\ACU = 0.50$.\par}
+  \source{CAR: KES 2026}
+  \Body{\tikz\node[inner sep=0pt, text width=14cm, align=center]{%
+    \QualitativeCluster{2.6cm}{figures/experiments/pictures/mario_bros/qualitative/cluster_0}{A}{Mario fights enemies\\on the left side}%
+    \hspace{0.2cm}%
+    \QualitativeCluster{2.6cm}{figures/experiments/pictures/mario_bros/qualitative/cluster_1}{B}{The POW block\\is present}%
+    \hspace{0.2cm}%
+    \QualitativeCluster{2.6cm}{figures/experiments/pictures/mario_bros/qualitative/cluster_2}{C}{Mario fights enemies\\on the right side}\par
+    \vspace{0.2cm}
+    \mbox{\small\textcolor{myred}{\textbf{Layer 3, $K=3$}}: $\CU = 0.84$, $\AS = 0.66$, $\ACU = 0.50$}};}
+  \Takeaway{With three clusters, the location of the action and the POW block appear}
 \end{frame}

@@ -1,9 +1,11 @@
 % Bonus frame. Figure 7.4b of the manuscript: training action loss of the
-% surrogate policies (figures/experiments/surrogate_policy_training.tex).
-\begin{frame}
+% surrogate policies (figures/experiments/surrogate_policy_training.tex). In
+% every environment, the three surrogate policies converge to the same value,
+% and they reach a Behavior Reconstruction of 0.96 on average (manuscript,
+% Subsection "Surrogate Policy Training").
+\begin{frame}{Training of the surrogate policies}
   \centering
-  \input{figures/experiments/surrogate_policy_training.tex}
-
-  \vspace{0.2cm}
-  {\small Training action loss of the three surrogate policies of each environment.\par}
+  \source{CAR: KES 2026}
+  \Body{\input{figures/experiments/surrogate_policy_training.tex}}
+  \Takeaway{The three surrogate policies of each game converge to the same loss}
 \end{frame}

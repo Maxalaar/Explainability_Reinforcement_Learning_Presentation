@@ -1,19 +1,24 @@
-% Clusters D-H identified by CAR in Mario Bros (layer 3, K = 5), with the
-% descriptions and metrics of the manuscript (Figure 7.10 and Table 7.6; the
-% description of F follows the table, which matches the screenshots).
-\begin{frame}
+% Bonus frame. Clusters D-H identified by CAR in Mario Bros at layer 3 with
+% K = 5, the value circled in green on the bonus frame "Layer and number of
+% clusters for Mario Bros", with the descriptions and metrics of the
+% manuscript (Figure 7.10 and Table 7.6; the description of F follows the
+% table, which matches the screenshots): a more detailed description of the
+% situations, the POW block remaining isolated (E). Same layout as the Space
+% Invaders clusters.
+\begin{frame}{Five clusters in Mario Bros}
   \centering
-  \QualitativeCluster{1.8cm}{figures/experiments/pictures/mario_bros/qualitative_alt/cluster_0}{D}{Mario is on the\\top-left platform.}%
-  \hspace{0.3cm}%
-  \QualitativeCluster{1.8cm}{figures/experiments/pictures/mario_bros/qualitative_alt/cluster_1}{E}{The POW block\\is present.}%
-  \hspace{0.3cm}%
-  \QualitativeCluster{1.8cm}{figures/experiments/pictures/mario_bros/qualitative_alt/cluster_2}{F}{Mario attacks the\\enemies at the top right.}
-
-  \vspace{0.3cm}
-  \QualitativeCluster{1.8cm}{figures/experiments/pictures/mario_bros/qualitative_alt/cluster_3}{G}{Mario moves\\through the level.}%
-  \hspace{0.3cm}%
-  \QualitativeCluster{1.8cm}{figures/experiments/pictures/mario_bros/qualitative_alt/cluster_4}{H}{Mario hits enemies from\\below on the left side.}
-
-  \vspace{0.4cm}
-  {\small \MarioBrosName, layer 3, $K=5$: $\CU = 0.75$, $\AS = 0.65$, $\ACU = 0.40$.\par}
+  \source{CAR: KES 2026}
+  \Body{\tikz\node[inner sep=0pt, text width=14cm, align=center]{%
+    \QualitativeCluster{2.6cm}{figures/experiments/pictures/mario_bros/qualitative_alt/cluster_0}{D}{Mario is on the\\top-left platform}%
+    \hspace{0.2cm}%
+    \QualitativeCluster{2.6cm}{figures/experiments/pictures/mario_bros/qualitative_alt/cluster_1}{E}{The POW block\\is present}%
+    \hspace{0.2cm}%
+    \QualitativeCluster{2.6cm}{figures/experiments/pictures/mario_bros/qualitative_alt/cluster_2}{F}{Mario attacks the\\enemies at the top right}\par
+    \vspace{0.15cm}
+    \QualitativeCluster{2.6cm}{figures/experiments/pictures/mario_bros/qualitative_alt/cluster_3}{G}{Mario moves\\through the level}%
+    \hspace{0.2cm}%
+    \QualitativeCluster{2.6cm}{figures/experiments/pictures/mario_bros/qualitative_alt/cluster_4}{H}{Mario hits enemies from\\below on the left side}\par
+    \vspace{0.2cm}
+    \mbox{\small\textcolor{mygreen}{\textbf{Layer 3, $K=5$}}: $\CU = 0.75$, $\AS = 0.65$, $\ACU = 0.40$}};}
+  \Takeaway{With five clusters, the situations are finer and the POW block remains}
 \end{frame}

@@ -1,9 +1,11 @@
 % Bonus frame. Figure 7.4a of the manuscript: training of the initial policies
-% with PPO (figures/experiments/initial_policy_training.tex).
-\begin{frame}
+% with PPO (figures/experiments/initial_policy_training.tex). In every
+% environment the return increases, then reaches a plateau; the scores are of
+% the same order as the references of Machado et al. (manuscript, Subsection
+% "Initial Policy Training").
+\begin{frame}{Training of the initial policies}
   \centering
-  \input{figures/experiments/initial_policy_training.tex}
-
-  \vspace{0.2cm}
-  {\small Training of the initial policies with PPO.\par}
+  \source{PPO: Schulman et al., 2017; reference scores: Machado et al., JAIR 2018}
+  \Body{\input{figures/experiments/initial_policy_training.tex}}
+  \Takeaway{Every initial policy reaches a plateau and plays competently}
 \end{frame}

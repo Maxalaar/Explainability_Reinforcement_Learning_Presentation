@@ -1,13 +1,18 @@
 % Trained agent playing Mario Bros, the environment of the following bonus
-% frames. The video (160 x 210 pixels, the Atari resolution; taken from the
-% KES 2026 presentation) is played by pdfpc (its path is relative to the PDF,
-% in build/); other viewers show its first frame.
-\begin{frame}
-  \centering
-  \movie[width=4.57cm, height=6cm, autostart, loop]{%
-    \includegraphics[width=4.57cm, height=6cm]{videos/mario_bros_thumbnail.png}%
-  }{../videos/mario_bros.mp4}
-
-  \vspace{0.3cm}
-  {\small Reinforcement learning agent playing Mario Bros.\par}
+% frames, placed like the Space Invaders video ("An AI playing Space
+% Invaders"): centered in the body zone, with its height. The video (160 x 210
+% pixels, the Atari resolution; taken from the KES 2026 presentation) is
+% played by pdfpc (its path is relative to the PDF, in build/); other viewers
+% show its first frame.
+\begin{frame}{An AI playing Mario Bros}
+  \pgfmathsetlengthmacro{\AtariVideoHeight}{\BodyHeight}%
+  \pgfmathsetlengthmacro{\AtariVideoWidth}{\AtariVideoHeight * 4.57 / 6}%
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[inner sep=0pt] at ($(current page.center) + (0, \BodyShift)$) {%
+      \movie[width=\AtariVideoWidth, height=\AtariVideoHeight, autostart, loop]{%
+        \includegraphics[width=\AtariVideoWidth, height=\AtariVideoHeight]{videos/mario_bros_thumbnail.png}%
+      }{../videos/mario_bros.mp4}%
+    };
+  \end{tikzpicture}%
+  \Takeaway{This agent also learned to play Mario Bros by itself}
 \end{frame}

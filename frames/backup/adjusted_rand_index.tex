@@ -1,10 +1,13 @@
 % Bonus frame, taken from the Inside the Machine Brain presentation
 % (frames/adjusted_rand_index.tex): the formula of the Adjusted Rand Index,
-% used by the Clustering Universality, with its notation.
-\begin{frame}
+% used by the Clustering Universality, with its notation, in a node so that
+% \Body scales it.
+\begin{frame}{Formula of the Adjusted Rand Index}
   \centering
+  \source{ARI: Hubert \& Arabie, Journal of Classification 1985}
+  \Body{\tikz\node[inner sep=0pt, text width=24cm, align=center]{%
   \[
-  \scalebox{0.75}{$\displaystyle
+  \scalebox{1}{$\displaystyle
       \ARI(\mathcal{C}_i, \mathcal{C}_j)
       =
       \frac{
@@ -33,7 +36,7 @@
 
   \vspace{0.3cm}
   \renewcommand{\arraystretch}{1.5}
-  \resizebox{0.95\textwidth}{!}{%
+  {%
   \begin{tabular}[t]{r@{\quad}l}
     $\mathcal{C}_i,\mathcal{C}_j$ & Two clusterings of $n$ elements \\
     $n_{kl}$ & \# elements in cluster $k$ of $\mathcal{C}_i$ \textbf{and} $l$ of $\mathcal{C}_j$ \\
@@ -48,4 +51,6 @@
     \textbf{Range} & $[-1,1]$: \quad $1$ perfect,\; $0$ random \\
   \end{tabular}%
   }
+  };}
+  \Takeaway{The ARI is the agreement between pairs, corrected for chance}
 \end{frame}
