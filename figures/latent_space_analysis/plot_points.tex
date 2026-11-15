@@ -7,6 +7,7 @@
 %    color   : fill & stroke color of the markers  (default: black)
 %    size    : marker radius                        (default: 1.5pt)
 %    opacity : fill opacity [0..1]                  (default: 0.85)
+%    draw opacity : stroke opacity [0..1]           (default: 1)
 %    mark    : pgfplots marker shape                (default: *)
 %              Common values: * (circle), square*, triangle*, diamond*
 %
@@ -20,6 +21,7 @@
   color/.initial   = black,
   size/.initial    = 1.5pt,
   opacity/.initial = 0.85,
+  draw opacity/.initial = 1,
   mark/.initial    = *,
 }
 
@@ -28,12 +30,13 @@
   \pgfkeysgetvalue{/plotpoints/color}  {\ppColor}%
   \pgfkeysgetvalue{/plotpoints/size}   {\ppSize}%
   \pgfkeysgetvalue{/plotpoints/opacity}{\ppOpacity}%
+  \pgfkeysgetvalue{/plotpoints/draw opacity}{\ppDrawOpacity}%
   \pgfkeysgetvalue{/plotpoints/mark}   {\ppMark}%
   \edef\ppAddPlot{%
     \noexpand\addplot[%
       only marks, forget plot, mark=\ppMark,%
       mark size=\ppSize,%
-      mark options={fill=\ppColor, draw=\ppColor, fill opacity=\ppOpacity}%
+      mark options={fill=\ppColor, draw=\ppColor, fill opacity=\ppOpacity, draw opacity=\ppDrawOpacity}%
     ] file {#2};%
   }%
   \ppAddPlot

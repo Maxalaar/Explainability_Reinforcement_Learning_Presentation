@@ -1,25 +1,51 @@
-% Follows the "Same action, different reasons" frame: the field that answers
-% the question "why this action?" is Explainable Reinforcement Learning (XRL).
-% Same look as the "From programmed to learned behavior" frame (boxes:
-% information, arrows: transformations): an XRL method turns the policy into
-% an explanation, which a human can understand.
+% Follows the "Why explain a policy?" frame: the field that explains agents is
+% Explainable Reinforcement Learning (XRL), and what it produces is an
+% explanation, in the sense of the manuscript (Section "Explanation in
+% Artificial Intelligence", figure explanation_process_illustration): the
+% object (the policy) is turned by an explainability method into an
+% explanation (interpretable information), which the observer interprets to
+% update their mental model of the object. The brace, from the interpretation
+% arrow to the mental model, marks the subjective analysis by the observer. The source
+% is the taxonomy of the thesis, which introduces this framework.
+
+% Second line of a box, smaller and in gray. Usage: {\Detail text}.
+\newcommand{\Detail}{\normalsize\color{black!60}}
+
 \begin{frame}{Explainable Reinforcement Learning}
   \centering
+  \source{Taxonomy of explainable RL: JIAF 2024, KES 2026}
   \Body{
     \begin{tikzpicture}[
-        box/.style={draw, thick, rounded corners=10pt, minimum width=3cm,
-          minimum height=2.2cm, align=center, font=\large},
+        box/.style={draw, thick, rounded corners=10pt, minimum width=3.8cm,
+          minimum height=3cm, align=center, font=\large},
         transformation/.style={-{Stealth[length=3mm]}, thick,
           shorten <=1.5mm, shorten >=1.5mm},
         transformation label/.style={font=\large, above, align=center},
+        badge/.style={circle, draw, thick, fill=white, font=\bfseries,
+          inner sep=0pt, minimum size=0.65cm},
       ]
-      \node[box, draw=myblue, fill=myblue!6] (policy) at (0, 0) {Policy\\[2pt]{\Large$\pi$}};
-      \node[box, draw=myblue, fill=myblue!6] (explanation) at (5.2, 0) {Explanation};
-      \pic at (10.4, 0) {human};
+      % 1. The object: the policy
+      \node[box, draw=policyColor, fill=policyColor!6] (policy) at (0, 0)
+        {\textbf{Policy} {\Large$\pi$}\\[4pt]{\Detail object of the}\\{\Detail explanation}};
+      \node[badge] at (policy.north west) {1};
 
-      \draw[transformation] (policy.east) -- node[transformation label] {Method} (explanation.west);
-      \draw[transformation] (explanation.east) -- node[transformation label] {Understand} (9.6, 0);
+      % 2. The explanation, produced by an explainability method
+      \node[box, draw=myblue, fill=myblue!6] (explanation) at (7, 0)
+        {\textbf{Explanation}\\[4pt]{\Detail interpretable}\\{\Detail information}};
+      \node[badge] at (explanation.north west) {2};
+      \draw[transformation] (policy.east) -- node[transformation label]
+        {Explainability\\method} (explanation.west);
+
+      % 3. The mental model, updated by the observer
+      \node[box, draw=mygreen, fill=mygreen!6] (model) at (14, 0)
+        {\textbf{Mental model}\\[4pt]{\Detail of the observer}};
+      \node[badge] at (model.north west) {3};
+      \draw[transformation] (explanation.east) -- node[transformation label]
+        {Interpretation} (model.west);
+      \draw[decorate, decoration={brace, amplitude=8pt}, thick]
+        ($(explanation.north east) + (0, 0.45)$) -- ($(model.north east) + (0, 0.45)$)
+        node[midway, above=10pt, font=\large, align=center] {Subjective analysis\\by the observer};
     \end{tikzpicture}
   }
-  \Takeaway{XRL makes the decisions of an agent understandable to a human}
+  \Takeaway{An explanation is interpretable information that updates a mental model}
 \end{frame}

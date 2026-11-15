@@ -1,0 +1,67 @@
+% Follows the Space Invaders clusters and closes part 2: the problem that CAR
+% answers. Left: the projection of the latent space of the previous frame,
+% with its five numbered bubbles. Right: the description of each cluster
+% (manuscript, end of Section "Latent Clustering of Surrogate Policies"), in
+% the color of its bubble. Between them, "=" with a question mark: the
+% correspondence is read by eye, it is not verified (manuscript: "the visual
+% inspection of a single surrogate policy does not provide an objective
+% criterion for trusting such an analysis"). The colors of the clusters come
+% from frames/method/space_invaders_projection.tex. The source is the only
+% previous work clustering the latent space of an agent, judged visually.
+% A brace under the whole figure points to CAR, the method that checks it,
+% named in full, in bold, in a white box with a black border.
+
+% Small bubble of a cluster, in its color (defined outside the frame: a # in a
+% frame body breaks beamer). Usage: \node[small bubble=color] {number};
+\tikzset{
+  small bubble/.style={circle, minimum size=0.75cm, inner sep=0pt,
+    fill=white, draw=#1, line width=2pt, text=#1, font=\bfseries},
+}
+
+\begin{frame}{Can we objectively check these concepts?}
+  \centering
+  \source{Clusters judged visually: Zahavy et al., ICML 2016}
+  \Body{
+    \begin{tikzpicture}[
+        description/.style={anchor=west, font=\large},
+      ]
+      % Projection of the latent space, with the bubbles of its clusters
+      \node[inner sep=0, anchor=center] (image) at (0, 0)
+        {\includegraphics[width=9cm]{figures/clustering_agent_representations/resources/projection_2d.pdf}};
+      \begin{scope}[shift={(image.south west)},
+          x={($(image.south east) - (image.south west)$)},
+          y={($(image.north west) - (image.south west)$)}]
+        \node[small bubble=custom_blue] at (0.4, 0.75) {1};
+        \node[small bubble=custom_yellow!75!black] at (0.65, 0.63) {2};
+        \node[small bubble=custom_purple] at (0.775, 0.50) {3};
+        \node[small bubble=custom_light_green!85!black] at (0.525, 0.25) {4};
+        \node[small bubble=custom_dark_green] at (0.25, 0.45) {5};
+      \end{scope}
+
+      % Visual correspondence, not verified
+      \node[font=\Huge] at (6.3, 0) {$\overset{?}{=}$};
+
+      % Description of each cluster
+      \foreach \y/\number/\clustercolor/\clustertext in {
+          2.2/1/custom_blue/Start of the game,
+          1.1/5/custom_dark_green/Middle of the game,
+          0/4/custom_light_green!85!black/End of the game,
+          -1.1/2/custom_yellow!75!black/Right group of invaders eliminated,
+          -2.2/3/custom_purple/Pursuit of the bonus saucer} {
+        \node[small bubble=\clustercolor] (item) at (8.2, \y) {\number};
+        \node[description] (text-\number) at ($(item.east) + (0.2, 0)$) {\clustertext};
+      }
+
+      % Brace under the whole correspondence, toward the method that checks it
+      \coordinate (brace left) at ($(image.south west) + (0, -0.6)$);
+      \coordinate (brace right) at (brace left -| text-2.east);
+      \draw[decorate, decoration={brace, mirror, amplitude=14pt}, line width=2pt]
+        (brace left) -- (brace right)
+        node[midway, below=16pt] (brace tip) {};
+      \node[draw, very thick, fill=white, rounded corners=0.25cm,
+          font=\huge\bfseries, inner xsep=0.6cm, inner ysep=0.35cm, anchor=north]
+        (car) at ($(brace tip.north) + (0, -0.5)$) {Clustering Agent Representation};
+    \end{tikzpicture}
+  }
+  \Takeaway{To check these concepts objectively, we use the CAR method}
+\end{frame}

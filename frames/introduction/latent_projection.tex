@@ -1,16 +1,17 @@
 % From many observations to a point cloud: each observation goes through the
 % policy network (\ActivatedNetwork, illustrative activations), and the
 % representation built by one hidden layer (highlighted in light red, as in the
-% "Beyond inputs and outputs" frame) becomes a point of the latent space. The
+% "Using intermediate representations for explanation" frame) becomes a point of the latent space. The
 % point cloud is panel (b) of Figure 3.1 of the manuscript
-% (figures/latent_space_analysis/latent_space.tex), all in gray: the concepts
+% (figures/latent_space_analysis/latent_space.tex), in transparent black (darker
+% where points overlap): the concepts
 % that structure it are introduced by the next frame
 % (frames/introduction/latent_concepts.tex).
 % Same look as the policy network frames: dashed boxes with rounded corners,
 % labels above them, big double arrows, and three colors: the observations in
 % observationColor (blue), the policy and its representations in policyColor
 % (red), the latent space in mygreen, the third color, in place of the action.
-\begin{frame}{Latent space}
+\begin{frame}{From observations to the latent space}
   \centering
   \Body{%
   \begin{tikzpicture}
@@ -44,9 +45,9 @@
       latent embed, width=4.6cm, height=3.6cm,
       at={(9.7cm, 0cm)}, anchor=center, name=space,
     ]
-      \plotPoints[color=black!45]{figures/latent_space_analysis/cluster_a.data}
-      \plotPoints[color=black!45]{figures/latent_space_analysis/cluster_b.data}
-      \plotPoints[color=black!45]{figures/latent_space_analysis/cluster_c.data}
+      \plotPoints[color=black, opacity=0.4, draw opacity=0.4]{figures/latent_space_analysis/cluster_a.data}
+      \plotPoints[color=black, opacity=0.4, draw opacity=0.4]{figures/latent_space_analysis/cluster_b.data}
+      \plotPoints[color=black, opacity=0.4, draw opacity=0.4]{figures/latent_space_analysis/cluster_c.data}
     \end{axis}
     \node[part box=mygreen, inner xsep=0.2cm, inner ysep=0pt,
       fit=(space.west |- top)(space.east |- bottom)] (latent) {};

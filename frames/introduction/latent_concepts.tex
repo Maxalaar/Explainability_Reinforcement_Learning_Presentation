@@ -1,58 +1,58 @@
-% Follows the "Latent space" frame: the same point cloud, now colored by
-% concept. Three abstract concepts A, B and C (the high-level information the
-% agent needs to play well) are assumed; each one influences where the
-% representations fall in the latent space, so that it shows up as a group of
-% points of its color. Colors and marks of the concepts are those of the
-% "Four ways to analyze the latent space" frame (colorA, colorB, colorC).
-% The concepts are placed as their groups of points (A top, B bottom, C right),
-% so that the arrows do not cross.
+% Follows the "From observations to the latent space" frame: the same point
+% cloud, now colored by group, without a box, its name in black below it,
+% with a short gray description, like the concepts. Each group of points of the latent space (left)
+% corresponds to an abstract concept (right), high-level information the agent
+% needs to play well. The concepts are a plain column of labels, without a box,
+% so that no distance between concepts is suggested. The arrows are
+% double-headed and dashed: the frame does not say whether the groups give the
+% concepts (emergence through training) or the concepts shape the groups.
+% Colors and marks of the concepts are those of the "Four ways to analyze the
+% latent space" frame (colorA, colorB, colorC). The concepts are in the
+% vertical order of their groups (A top, C middle, B bottom), so that the
+% arrows do not cross.
 % (Styles defined outside the frame: a # in a frame body breaks beamer.)
 \tikzset{
   concept/.style={circle, draw=#1, very thick, fill=#1!12, text=#1,
     font=\Large\bfseries, minimum size=1.1cm},
-  influence/.style={-{Stealth[length=7pt, width=6pt]}, very thick, dashed,
-    draw=#1, shorten <=1mm, shorten >=2mm},
+  correspondence/.style={{Stealth[length=7pt, width=6pt]}-{Stealth[length=7pt, width=6pt]},
+    very thick, dashed, draw=#1, shorten <=1mm, shorten >=1mm},
 }
-\begin{frame}{Concepts structure the latent space}
+\begin{frame}{Latent structure and concepts}
   \centering
   \Body{%
   \begin{tikzpicture}
-    % Top and bottom of the two boxes, so that they have the same height
-    \coordinate (top) at (0, 2.6);
-    \coordinate (bottom) at (0, -2.6);
-
-    % Concepts
-    \node[concept=colorA] (A) at (0, 1.75) {A};
-    \node[concept=colorB] (B) at (0, -0.85) {B};
-    \node[concept=colorC] (C) at (1.3, 0.45) {C};
-    \node[font=\small, text=black!60, align=center, anchor=north] (meaning)
-      at (0.65, -1.65) {High-level information\\useful for the task};
-    \node[part box=black!60, inner xsep=0.3cm, inner ysep=0pt,
-      fit=(meaning.west |- top)(meaning.east |- bottom)] (concepts) {};
-    \node[part label=black!60, font=\large] at ($(concepts.north) + (0, 0.3)$) {Concepts};
-
-    % Latent space: the representations, colored by concept
+    % Latent space: the representations, colored by group
     \begin{axis}[
       latent embed, width=6.4cm, height=5.2cm,
-      at={(7.2cm, 0cm)}, anchor=center, name=space,
+      at={(0cm, 0cm)}, anchor=center, name=space,
     ]
       \plotPoints[color=colorA, mark=*]{figures/latent_space_analysis/cluster_a.data}
       \plotPoints[color=colorB, mark=square*]{figures/latent_space_analysis/cluster_b.data}
       \plotPoints[color=colorC, size=2pt, mark=triangle*]{figures/latent_space_analysis/cluster_c.data}
-      % Left edge of each group of points, where the influence arrows end
-      \coordinate (groupA) at (axis cs:-5.2, 1.5);
-      \coordinate (groupB) at (axis cs:-4.7, -4);
-      \coordinate (groupC) at (axis cs:2.7, -1.2);
+      % Edge of each group of points, where the arrows start
+      \coordinate (groupA) at (axis cs:-1.0, 3.6);
+      \coordinate (groupB) at (axis cs:0.9, -4.2);
+      \coordinate (groupC) at (axis cs:7.0, -0.8);
     \end{axis}
-    \node[part box=mygreen, inner xsep=0.2cm, inner ysep=0pt,
-      fit=(space.west |- top)(space.east |- bottom)] (latent) {};
-    \node[part label=mygreen, font=\large] at ($(latent.north) + (0, 0.3)$) {Latent space};
+    \node[font=\large, anchor=north] (latent label) at ($(space.south) + (0, -0.35)$)
+      {Latent space};
+    \node[font=\small, text=black!60, align=center, anchor=north]
+      at ($(latent label.south) + (0, -0.1)$) {Representations learned\\by the policy};
 
-    % Influence of each concept on the latent space
-    \draw[influence=colorA] (A.east) -- (groupA);
-    \draw[influence=colorB] (B.east) -- (groupB);
-    \draw[influence=colorC] (C.east) -- (groupC);
+    % Concepts: a plain column of labels
+    \node[concept=colorA] (A) at (6.2, 1.8) {A};
+    \node[concept=colorC] (C) at (6.2, 0.2) {C};
+    \node[concept=colorB] (B) at (6.2, -1.4) {B};
+    \node[font=\large, anchor=base] (concepts label) at (latent label.base -| A)
+      {Concepts};
+    \node[font=\small, text=black!60, align=center, anchor=north]
+      at ($(concepts label.south) + (0, -0.1)$) {High-level information\\useful for the task};
+
+    % Correspondence between each group and its concept
+    \draw[correspondence=colorA] (groupA) to[out=60, in=180] (A.west);
+    \draw[correspondence=colorC] (groupC) -- (C.west);
+    \draw[correspondence=colorB] (groupB) to[out=-30, in=180] (B.west);
   \end{tikzpicture}%
   }
-  \Takeaway{Abstract concepts materialize as structure in the latent space}
+  \Takeaway{Groups of points in the latent space correspond to abstract concepts}
 \end{frame}

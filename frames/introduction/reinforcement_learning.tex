@@ -15,11 +15,11 @@
         \draw[->, very thick, observationColor, bend left=20] (environment) to node[below, font=\small, align=center] (observation) {Observation} (policy);
 
         % Agent
-        \node[draw, rectangle, fit=(policy)(action)(observation), inner sep=0.1cm, dashed, rounded corners=0.3cm] (agent_box) {};
+        \node[draw, rectangle, fit=(policy)(action)(observation), inner sep=0.1cm, rounded corners=0.3cm] (agent_box) {};
         \node[] (agent_label) at ($(agent_box.north) + (0, 0.3cm)$) {Agent};
 
         % RL Algorithm
-        \node[draw, rectangle, fit=(agent_box)(agent_label), inner sep=0.1cm, rounded corners=0.3cm] (rl_algorithm_box) {};
+        \node[draw, rectangle, fit=(agent_box)(agent_label), inner sep=0.1cm, dashed, rounded corners=0.3cm] (rl_algorithm_box) {};
         \node[] (rl_algorithm_label) at ($(rl_algorithm_box.north) + (0, 0.3cm)$) {RL Algorithm};
 
         % Reward

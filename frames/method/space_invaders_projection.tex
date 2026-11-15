@@ -6,6 +6,10 @@
 % 4 below the projection. Each cluster is a white bubble with its border and
 % its number in its color, with an arrow of the same color, made of vertical
 % and horizontal segments, toward its screenshots, framed in the same color.
+% Shown in three steps: (1) the point cloud in black (projection_2d_black.pdf,
+% made by scripts/blacken_pdf.py), (2) the colors and the numbered bubbles of
+% the clusters, (3) the screenshots of each cluster, for its qualitative
+% analysis. The takeaway changes with each step.
 
 \definecolor{custom_blue}{HTML}{40568d}
 \definecolor{custom_yellow}{HTML}{fee826}
@@ -40,23 +44,28 @@
     text=#3, font=\bfseries] (bubble-#2) at (#1) {\scalebox{2.4}{#2}};
 }
 
-\begin{frame}{Latent space of a Space Invaders agent}
+\begin{frame}{Clustering the latent space of a Space Invaders agent}
   \centering
   \Body{
     \begin{tikzpicture}[
         cluster arrow/.style={-{Stealth[length=8mm]}, line width=4pt, shorten >=3mm},
       ]
       % Screenshots: clusters 1 and 5 on the left, 2 and 3 on the right, 4 below
+      % (step 3; invisible before, so that the figure keeps its size)
+      \begin{scope}[visible on=<3->]
       \ClusterPair{-21.845}{4.475}{1}{early_game}{custom_blue}
       \ClusterPair{-21.845}{-4.475}{5}{mid_game}{custom_dark_green}
       \ClusterPair{14.815}{4.475}{2}{finish_right_group}{custom_yellow}
       \ClusterPair{14.815}{-4.475}{3}{catch_flying_saucer}{custom_purple}
       \ClusterPair{-3.02}{-5.975}{4}{late_game}{custom_light_green}
+      \end{scope}
 
       % Projection of the latent space, at the top in the middle, behind the screenshots
       \begin{scope}[on background layer]
         \node[inner sep=0, anchor=north] (image) at (0, 10.8)
-          {\includegraphics[width=19.84cm]{figures/clustering_agent_representations/resources/projection_2d.pdf}};
+          {\alt<1>%
+            {\includegraphics[width=19.84cm]{figures/clustering_agent_representations/resources/projection_2d_black.pdf}}%
+            {\includegraphics[width=19.84cm]{figures/clustering_agent_representations/resources/projection_2d.pdf}}};
       \end{scope}
 
       % Arrows (drawn before the bubbles, which hide their start): from each
@@ -77,18 +86,25 @@
       \end{scope}
 
       % (the yellow and the light green are darkened, to be readable on white)
+      \begin{scope}[visible on=<3->]
       \draw[cluster arrow, custom_blue] (center-1) -- (center-1 -| channel-1) |- (cluster-1-b.east);
       \draw[cluster arrow, custom_dark_green] (center-5) -- (center-5 -| channel-5) |- (cluster-5-b.east);
       \draw[cluster arrow, custom_yellow!75!black] (center-2) -- (center-2 -| channel-2) |- (cluster-2-a.west);
       \draw[cluster arrow, custom_purple] (center-3) -- (center-3 -| channel-3) |- (cluster-3-a.west);
       \draw[cluster arrow, custom_light_green!85!black] (center-4) -- (center-4 |- cluster-4-a.north);
+      \end{scope}
 
+      % Bubbles (step 2)
+      \begin{scope}[visible on=<2->]
       \ClusterBubble{center-1}{1}{custom_blue}
       \ClusterBubble{center-5}{5}{custom_dark_green}
       \ClusterBubble{center-2}{2}{custom_yellow!75!black}
       \ClusterBubble{center-3}{3}{custom_purple}
       \ClusterBubble{center-4}{4}{custom_light_green!85!black}
+      \end{scope}
     \end{tikzpicture}
   }
-  \Takeaway{Clusters appear, but are they real concepts?}
+  \only<1>{\Takeaway{Each point is the representation of one observation}}
+  \only<2>{\Takeaway{A clustering algorithm splits the latent space into clusters}}
+  \only<3>{\Takeaway{A qualitative analysis recognizes a game situation in each cluster}}
 \end{frame}

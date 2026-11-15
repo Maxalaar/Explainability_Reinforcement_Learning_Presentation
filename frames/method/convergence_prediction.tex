@@ -1,6 +1,6 @@
 % Between the Representation Convergence Hypothesis and the CAR method: the
 % reasoning that turns the hypothesis into a testable prediction, as three
-% numbered cards (same style as the "Why explain an agent?" frame), linked by
+% numbered cards (same style as the "Why explain a policy?" frame), linked by
 % arrows: (1) the same task gives the same concepts, (2) a concept appears as a
 % cluster of the latent space, (3) so independent trainings must give the same
 % clusters. The concepts have the colors and markers of the latent space frames.
@@ -11,7 +11,7 @@
   \draw[#3, dashed, thick, fill=#3!8] (#1, #2) circle (0.42);
   \foreach \dx/\dy in {-0.18/0.12, 0.05/0.2, 0.2/0.02, -0.05/-0.05, -0.2/-0.15, 0.1/-0.2}
     \node[#3, inner sep=0pt, font=\tiny] at (#1 + \dx, #2 + \dy)
-      {\tikz\pgfuseplotmark{#4};};
+      {\tikz{\pgfuseplotmark{#4}}};
 }
 
 \begin{frame}{From the hypothesis to a prediction}
@@ -80,5 +80,5 @@
           minimum size=0.65cm] at (\card.north west) {\number};
     \end{tikzpicture}
   }
-  \Takeaway{CAR tests this prediction: do the same clusters emerge?}
+  \Takeaway{CAR tests this prediction on independently trained policies}
 \end{frame}

@@ -6,7 +6,7 @@
 % research_context.tex); the red arrow starts directly from the policy. Both use the same arrows, in the color of their
 % source, toward a block of the same style.
 % Same figure as the "Activations of the policy" frame (\PolicyNetworkFigure).
-\begin{frame}{Beyond inputs and outputs}
+\begin{frame}{Using intermediate representations for explanation}
   \centering
   \Body{\PolicyNetworkFigure{%
     \tikzset{
@@ -31,7 +31,7 @@
 
     % Bottom: mechanistic explainability also uses the policy (its representations)
     \node[approach] (mechanistic) at ($(policy.south) + (0, -2.3)$)
-      {\textbf{Mechanistic explainability}};
+      {Mechanistic explainability};
     \draw[source arrow, observationColor]
       (observation box.south) |- (mechanistic.west);
     \draw[source arrow, policyColor]
