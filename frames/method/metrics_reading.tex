@@ -1,11 +1,11 @@
 % Conclusion of the metrics: how to read the CU and the AS together. A
 % grid, the AS on the horizontal axis and the CU on the vertical one (in the
 % colors of the Adjusted Clustering Universality frame: CU in mygreen, AS in
-% myblue). Three numbered cases: (1) a low CU, no shared structure (one zone
-% along the bottom); (2) a high CU with a low AS, clusters shared but trivial;
-% (3) a high CU with a high AS, universal and abstract concepts, the only zone
-% where the ACU is high (in myred, the color of the ACU), the cases 1 and 2,
-% which are not sought, in gray. The two rows have the same height and the
+% myblue). Three numbered cases: (1) a low CU, no shared clusters (one zone
+% along the bottom); (2) a high CU with a low AS, similar clusters explained by
+% a baseline; (3) a high CU with a high AS, similar and abstract clusters, the
+% only zone where the ACU is high (in myred, the color of the ACU, "High ACU"
+% above it), the cases 1 and 2, which are not sought, in gray. The two rows have the same height and the
 % zones are separated by the same small gap.
 
 % Zone of a case, in its color (defined outside the frame: a # in a frame body
@@ -25,11 +25,13 @@
     % Zones: two rows of the same height, two columns of the same width,
     % separated by a small gap
     \node[gray zone, minimum width=11.98cm, minimum height=2.8cm] (case 1) at (6, 1.5)
-      {No shared structure};
+      {No shared clusters};
     \node[gray zone, minimum width=5.78cm, minimum height=2.8cm] (case 2) at (2.9, 4.72)
-      {Shared but trivial\\[2pt] {\normalsize copy of a baseline}};
+      {Similar clusters\\[2pt] {\normalsize explained by a baseline}};
     \node[case zone=myred, very thick, minimum width=5.78cm, minimum height=2.8cm] (case 3) at (9.1, 4.72)
-      {\textbf{Universal and}\\\textbf{abstract concepts}\\[6pt] high $\ACU$};
+      {\textbf{Similar and}\\\textbf{abstract clusters}};
+    \node[font=\large\bfseries\boldmath, text=myred, anchor=south] at ($(case 3.north) + (0, 0.15)$)
+      {High $\ACU$};
 
     % Number of each case, in its top left corner
     \foreach \case in {1, 2, 3}
