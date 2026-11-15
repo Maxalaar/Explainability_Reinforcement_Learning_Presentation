@@ -1,0 +1,20 @@
+% CU, AS and ACU of the six environments (manuscript, Figures 7.5 and 7.6;
+% data written by scripts/experiments_data.py), as a function of the layer
+% depth (first row), then of the number of clusters at the layer that
+% maximizes the average ACU of each environment (second row):
+% the mean over the environments in blue with its standard deviation (at
+% layers 7 and 8, over the four environments that have them).
+% The macros and styles are in setup/experiments.tex.
+\begin{frame}{Influence of the layer and of the number of clusters}
+  \centering
+  \Body{\ExperimentRows
+    {xmin=1, xmax=8, xtick={1,...,8}}
+    {\SixEnvironmentsPlot{depth}{cu}{title={$\CU$}}
+     \SixEnvironmentsPlot{depth}{as}{title={$\AS$}, xlabel={Layer depth}}
+     \SixEnvironmentsPlot{depth}{acu}{title={$\ACU$}}}
+    {xmin=2, xmax=20, xtick={2, 5, 10, 15, 20}}
+    {\SixEnvironmentsPlot{clusters}{cu}{}
+     \SixEnvironmentsPlot{clusters}{as}{xlabel={Number of clusters}}
+     \SixEnvironmentsPlot{clusters}{acu}{}}}
+  \Takeaway{Intermediate layers and a few clusters give the highest ACU}
+\end{frame}

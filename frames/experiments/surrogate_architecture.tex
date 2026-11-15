@@ -1,10 +1,9 @@
 % Architecture of the surrogate policies (manuscript, Figure 7.3 and
 % Subsection "Surrogate Policy Architecture"), with the numbering of the
-% analyzed layers used in the following slides.
-\begin{frame}
+% analyzed layers used in the following slides. Its legend gives the two heads:
+% (A) for Pong and Space Invaders, (B) for the other four games.
+\begin{frame}{Architecture of the surrogate policies}
   \centering
-  \resizebox{\textwidth}{!}{\input{figures/experiments/neural_architecture.tex}}
-
-  \vspace{0.2cm}
-  {\small Architecture of the surrogate policies.\par}
+  \Body{\input{figures/experiments/neural_architecture.tex}}
+  \Takeaway{Each numbered layer gives a latent space analyzed by CAR}
 \end{frame}

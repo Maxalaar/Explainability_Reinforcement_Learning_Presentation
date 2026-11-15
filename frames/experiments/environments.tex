@@ -1,24 +1,28 @@
 % The six Atari environments of the experiments (manuscript, Figure 7.1,
-% figures/experiments/environments.tex).
+% figures/experiments/environments.tex), opening part 4: two rows of three
+% games, each with its name. The source is the Atari benchmark.
 \newcommand{\EnvironmentImage}[2]{%
-  \begin{minipage}[t]{3.2cm}
+  \begin{minipage}[b]{3.2cm}
     \centering
     \includegraphics[height=2.6cm]{figures/experiments/environments/#1.png}\par
     \vspace{1mm}{\small #2}
   \end{minipage}%
 }
 
-\begin{frame}
+\begin{frame}{Six Atari environments}
   \centering
-  \EnvironmentImage{breakout}{\BreakoutName}\hspace{0.6cm}%
-  \EnvironmentImage{mario_bros}{\MarioBrosName}\hspace{0.6cm}%
-  \EnvironmentImage{ms_pacman}{\MsPacManName}
-
-  \vspace{0.4cm}
-  \EnvironmentImage{pong}{\PongName}\hspace{0.6cm}%
-  \EnvironmentImage{space_invaders}{\SpaceInvadersName}\hspace{0.6cm}%
-  \EnvironmentImage{surround}{\SurroundName}
-
-  \vspace{0.4cm}
-  {\small The six Atari environments of the experiments.\par}
+  \source{Arcade Learning Environment: Bellemare et al., JAIR 2013}
+  \Body{%
+    % (in a node: its whole height counts when the body is scaled)
+    \tikz\node[inner sep=0pt]{%
+    \begin{tabular}{@{}c@{}}
+      \EnvironmentImage{breakout}{\BreakoutName}\hspace{0.6cm}%
+      \EnvironmentImage{mario_bros}{\MarioBrosName}\hspace{0.6cm}%
+      \EnvironmentImage{ms_pacman}{\MsPacManName}\\[0.4cm]
+      \EnvironmentImage{pong}{\PongName}\hspace{0.6cm}%
+      \EnvironmentImage{space_invaders}{\SpaceInvadersName}\hspace{0.6cm}%
+      \EnvironmentImage{surround}{\SurroundName}
+    \end{tabular}};%
+  }
+  \Takeaway{CAR is applied to six Atari games with different tasks}
 \end{frame}

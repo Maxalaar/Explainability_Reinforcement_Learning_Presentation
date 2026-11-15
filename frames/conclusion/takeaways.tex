@@ -1,12 +1,50 @@
-% What to remember from the thesis (manuscript, Section "Summary of
-% Contributions", subsection "The CAR Method and Its Evaluation"). Same look as
-% the outline frame.
-\begin{frame}
+% What to remember (manuscript, Section "Summary of Contributions", subsection
+% "The CAR Method and Its Evaluation"), in three cards, in the style of the
+% frames "Why explain a policy?" and "What the clusters must satisfy":
+% (1) the problem, a black box policy; (2) the method, CAR, which compares the
+% clusterings of independent surrogate policies; (3) the result, on six Atari
+% games. The colors follow the parts: red for the policy, blue for CAR (the
+% color of the Abstraction Score), green for the result.
+\begin{frame}{What CAR shows}
   \centering
-  \renewcommand{\arraystretch}{2.2}
-  \begin{tabular}{r@{\hspace{0.6cm}}l}
-    {\small\color{black!50} Problem} & {\large Deep RL agents act well, but their strategy stays hidden} \\
-    {\small\color{black!50} Method} & {\large CAR compares the latent clusters of independent surrogates} \\
-    {\small\color{black!50} Result} & {\large Six Atari games: shared, abstract and interpretable clusters} \\
-  \end{tabular}
+  \source{CAR: KES 2026}
+  \Body{
+    \begin{tikzpicture}[
+        heading/.style={align=center, text width=4.2cm, font=\large\bfseries,
+          anchor=north},
+      ]
+      % 1. Problem: the policy is a black box
+      \node[card=myred] (problem) at (0, 0) {};
+      \draw[myred, line width=2pt, fill=black!85, rounded corners=3pt]
+        (-0.75, -0.05) rectangle (0.75, 1.35);
+      \node[white, font=\bfseries] at (0, 0.65) {\scalebox{2.2}{?}};
+      \node[card label] at (0, -0.45) {Deep policies act well,\\but their reasons\\stay hidden};
+      \node[heading, text=myred] at (0, 2.3) {Problem};
+
+      % 2. Method: CAR compares the clusters of independent surrogate policies
+      \begin{scope}[xshift=5cm]
+        \node[card=myblue] (method) at (0, 0) {};
+        \MiniCluster{-1.0}{0.65}{myblue}{*}
+        \MiniCluster{1.0}{0.65}{myblue}{*}
+        \draw[myblue, line width=1.5pt, {Stealth[length=2.5mm]}-{Stealth[length=2.5mm]}, dashed]
+          (-0.35, 0.65) -- (0.35, 0.65);
+        \node[card label] at (0, -0.45) {CAR compares the\\clusters of independent\\surrogate policies};
+        \node[heading, text=myblue] at (0, 2.3) {Method};
+      \end{scope}
+
+      % 3. Result: shared, abstract and interpretable clusters
+      \begin{scope}[xshift=10cm]
+        \node[card=mygreen] (result) at (0, 0) {};
+        \draw[mygreen, line width=2.5pt, fill=white] (0, 0.65) circle (0.75);
+        \draw[mygreen, line width=4pt, line cap=round, line join=round]
+          (-0.37, 0.65) -- (-0.08, 0.36) -- (0.4, 0.94);
+        \node[card label] at (0, -0.45) {On six Atari games,\\the clusters are shared,\\abstract, interpretable};
+        \node[heading, text=mygreen] at (0, 2.3) {Result};
+      \end{scope}
+
+      \foreach \card/\step in {problem/1, method/2, result/3}
+        \node[step badge] at (\card.north west) {\step};
+    \end{tikzpicture}
+  }
+  \Takeaway{Independently trained policies share abstract and interpretable concepts}
 \end{frame}

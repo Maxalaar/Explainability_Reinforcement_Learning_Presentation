@@ -1,18 +1,34 @@
-% Clusters E-I identified by CAR in Space Invaders (layer 2, K = 5), with the
-% descriptions and metrics of the manuscript (Figure 7.16 and Table 7.9).
-\begin{frame}
+% Clusters A-E identified by CAR in Space Invaders at layer 4 with K = 5, the
+% value circled in green on the frame "Layer and number of clusters for Space
+% Invaders" (CU 0.69, AS 0.71, ACU 0.40: manuscript, Appendix "Additional
+% Results"). Shown before the four clusters, as a reminder of the five
+% clusters of the latent space in part 2.
+% Images: Zenodo archive of the results (record 23021063),
+% space_invaders/images/clusters/layer_7/5_clusters/base/version_2 (layer 7 of
+% the network is layer 4 of the manuscript); the four clusters of the next
+% frame come from the same surrogate policy (version_2). Copied in
+% figures/experiments/pictures/space_invaders/layer_4_5_clusters/cluster_<c>,
+% c being the index in the archive; two images close to the median of the
+% cluster, at two different moments.
+% First row, the phases of the episode (share of the invaders left, measured
+% on the images of the archive): A (c3) 90 %, B (c4) 43 %, C (c1) 8 %. Second
+% row, two particular behaviors: D (c0) the agent clears the left columns (65 %
+% of the invaders left, formation shifted to the right), E (c2) it tries to
+% catch the flying saucer (visible in 98 % of the images). With four clusters,
+% the next frame, D and E form one cluster.
+\begin{frame}{Five clusters in Space Invaders}
   \centering
-  \QualitativeCluster{1.8cm}{figures/experiments/pictures/space_invaders/qualitative_alt/cluster_2}{G}{Start of the episode.}%
-  \hspace{0.3cm}%
-  \QualitativeCluster{1.8cm}{figures/experiments/pictures/space_invaders/qualitative_alt/cluster_1}{F}{Middle of the episode.}%
-  \hspace{0.3cm}%
-  \QualitativeCluster{1.8cm}{figures/experiments/pictures/space_invaders/qualitative_alt/cluster_4}{I}{End of the episode.}
-
-  \vspace{0.3cm}
-  \QualitativeCluster{1.8cm}{figures/experiments/pictures/space_invaders/qualitative_alt/cluster_0}{E}{Attacks the first two\\columns of the formation.}%
-  \hspace{0.3cm}%
-  \QualitativeCluster{1.8cm}{figures/experiments/pictures/space_invaders/qualitative_alt/cluster_3}{H}{Tries to catch\\the flying saucer.}
-
-  \vspace{0.4cm}
-  {\small \SpaceInvadersName, layer 2, $K=5$: $\CU = 0.92$, $\AS = 0.49$, $\ACU = 0.41$.\par}
+  \Body{\tikz\node[inner sep=0pt, text width=14cm, align=center]{%
+    \QualitativeCluster{2.6cm}{figures/experiments/pictures/space_invaders/layer_4_5_clusters/cluster_3}{A}{Start of the episode}%
+    \hspace{0.2cm}%
+    \QualitativeCluster{2.6cm}{figures/experiments/pictures/space_invaders/layer_4_5_clusters/cluster_4}{B}{Middle of the episode}%
+    \hspace{0.2cm}%
+    \QualitativeCluster{2.6cm}{figures/experiments/pictures/space_invaders/layer_4_5_clusters/cluster_1}{C}{End of the episode}\par
+    \vspace{0.15cm}
+    \QualitativeCluster{2.6cm}{figures/experiments/pictures/space_invaders/layer_4_5_clusters/cluster_0}{D}{Clears the\\left columns}%
+    \hspace{0.2cm}%
+    \QualitativeCluster{2.6cm}{figures/experiments/pictures/space_invaders/layer_4_5_clusters/cluster_2}{E}{Tries to catch\\the flying saucer}\par
+    \vspace{0.2cm}
+    \mbox{\small\textcolor{mygreen}{\textbf{Layer 4, $K=5$}}: $\CU = 0.69$, $\AS = 0.71$, $\ACU = 0.40$}};}
+  \Takeaway{Clearing the left columns and catching the saucer are two clusters}
 \end{frame}

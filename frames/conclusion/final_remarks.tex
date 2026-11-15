@@ -1,14 +1,15 @@
-% Closing words (manuscript, Section "Final Remarks") and thanks.
+% Closing frame: thanks, and an invitation to ask questions, without a frame
+% title or a takeaway.
 \begin{frame}
   \centering
-  \begin{minipage}{0.75\textwidth}
-    \centering
-    {\large\itshape Latent representations are a language that, once deciphered,
-    reveals how an agent perceives its environment and makes decisions.\par}
-  \end{minipage}
-
-  \vspace{1.5cm}
-  {\LARGE Thank you\par}
-  \vspace{0.3cm}
-  {\large\color{black!50} Questions?\par}
+  \Body[0.6]{
+    \begin{tikzpicture}
+      % In the color of the frame titles, with a short line below
+      \node[font=\Huge, text=accent] (thanks) at (0, 0) {Thank you for your attention};
+      \draw[accent, line width=1.5pt, line cap=round]
+        ($(thanks.south) + (-2, -0.3)$) -- ($(thanks.south) + (2, -0.3)$);
+      \node[font=\LARGE, text=black!50, below=0.9cm of thanks]
+        {I am available to answer your questions};
+    \end{tikzpicture}
+  }
 \end{frame}

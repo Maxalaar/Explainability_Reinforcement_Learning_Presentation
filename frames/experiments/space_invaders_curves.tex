@@ -1,0 +1,21 @@
+% CU, AS and ACU of Space Invaders (manuscript, Appendix "Additional Results",
+% section Space Invaders; data written by scripts/experiments_data.py), as a
+% function of the layer (first row: mean across K with its standard deviation,
+% the chosen layer 4 circled in black), then of the number of clusters at
+% layer 4 (second row). The two clusterings of the next frames
+% are circled, in the color of their metrics line: K = 5 in green ("Five
+% clusters in Space Invaders"), K = 4 in red ("Four clusters in Space
+% Invaders"). The macros and styles are in setup/experiments.tex.
+\begin{frame}{Layer and number of clusters for Space Invaders}
+  \centering
+  \Body{\ExperimentRows
+    {xmin=1, xmax=6, xtick={1,...,6}, xticklabels={1, 2, 3, 4, 5, 6a}}
+    {\DetailedDepthPlot{space_invaders}{cu}{\Chosen{x == 4}{black}}{title={$\CU$}}
+     \DetailedDepthPlot{space_invaders}{as}{\Chosen{x == 4}{black}}{title={$\AS$}, xlabel={Layer}}
+     \DetailedDepthPlot{space_invaders}{acu}{\Chosen{x == 4}{black}}{title={$\ACU$}}}
+    {xmin=2, xmax=20, xtick={2, 5, 10, 15, 20}}
+    {\DetailedClustersPlot{space_invaders}{cu}{\Chosen{x == 5}{mygreen}\Chosen{x == 4}{myred}}{}
+     \DetailedClustersPlot{space_invaders}{as}{\Chosen{x == 5}{mygreen}\Chosen{x == 4}{myred}}{xlabel={Number of clusters at layer 4}}
+     \DetailedClustersPlot{space_invaders}{acu}{\Chosen{x == 5}{mygreen}\Chosen{x == 4}{myred}}{}}}
+  \Takeaway{For Space Invaders, layer 4 with 4 clusters gives the highest ACU}
+\end{frame}

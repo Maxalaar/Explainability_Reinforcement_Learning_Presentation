@@ -1,0 +1,35 @@
+% Limitations of CAR and the perspective that answers each of them (manuscript,
+% Sections "Limitations" and "Perspectives"), one row per limitation: (1) the
+% meaning of the clusters is assigned by hand, answered by an automatic
+% textual description with a vision-language model; (2) the clusters are not
+% related to the decisions, answered by the graph of the transitions between
+% clusters, a summary of the strategy; (3) one clustering method on six
+% environments, answered by the comparison with the methods based on
+% superposition, with the same metrics. Limitations in gray, perspectives in
+% the accent color, with a step badge on each row.
+\tikzset{
+  limitation/.style={draw=black!50, thick, fill=black!4, rounded corners=0.2cm,
+    text width=5.6cm, minimum height=1.35cm, align=center, font=\large},
+  perspective/.style={draw=accent, thick, fill=accent!6, rounded corners=0.2cm,
+    text width=6.6cm, minimum height=1.35cm, align=center, font=\large},
+}
+\begin{frame}{Limitations and perspectives}
+  \centering
+  \Body{
+    \begin{tikzpicture}
+      \node[font=\Large, text=black!60] at (0, 1.3) {Limitation};
+      \node[font=\Large, text=accent] at (9, 1.3) {Perspective};
+      \foreach \y/\step/\limitationtext/\perspectivetext in {
+          0/1/{The meaning of each\\cluster is assigned by hand}/{Describe each cluster automatically\\with a vision-language model},
+          -1.9/2/{The clusters are not linked\\to the decisions of the agent}/{Summarize the strategy as a graph\\of transitions between clusters},
+          -3.8/3/{One clustering method,\\on six Atari games}/{Compare with other methods\\of the literature, same metrics}} {
+        \node[limitation] (limit-\step) at (0, \y) {\limitationtext};
+        \node[perspective] (next-\step) at (9, \y) {\perspectivetext};
+        \draw[-{Stealth[length=3.5mm]}, line width=1.6pt, shorten <=2mm, shorten >=2mm]
+          (limit-\step) -- (next-\step);
+        \node[step badge] at (limit-\step.north west) {\step};
+      }
+    \end{tikzpicture}
+  }
+  \Takeaway{The next step is to explain the strategy of the agent from its clusters}
+\end{frame}

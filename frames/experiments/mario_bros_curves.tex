@@ -1,0 +1,19 @@
+% Bonus frame: CU, AS and ACU of Mario Bros (manuscript, Appendix "Additional
+% Results", section Mario Bros; data written by scripts/experiments_data.py),
+% as for Space Invaders: as a function of the layer (chosen layer 3 circled),
+% then of the number of clusters at layer 3 ( the circled values,
+% K = 3 and K = 5, are the partitions of the next bonus frames). The macros
+% and styles are in setup/experiments.tex.
+\begin{frame}{Layer and number of clusters for Mario Bros}
+  \centering
+  \Body{\ExperimentRows
+    {xmin=1, xmax=8, xtick={1,...,8}, xticklabels={1, 2, 3, 4, 5, 6b, 7b, 8b}}
+    {\DetailedDepthPlot{mario_bros}{cu}{\Chosen{x == 3}{black}}{title={$\CU$}}
+     \DetailedDepthPlot{mario_bros}{as}{\Chosen{x == 3}{black}}{title={$\AS$}, xlabel={Layer}}
+     \DetailedDepthPlot{mario_bros}{acu}{\Chosen{x == 3}{black}}{title={$\ACU$}}}
+    {xmin=2, xmax=20, xtick={2, 5, 10, 15, 20}}
+    {\DetailedClustersPlot{mario_bros}{cu}{\Chosen{x == 3 || x == 5}{myred}}{}
+     \DetailedClustersPlot{mario_bros}{as}{\Chosen{x == 3 || x == 5}{myred}}{xlabel={Number of clusters at layer 3}}
+     \DetailedClustersPlot{mario_bros}{acu}{\Chosen{x == 3 || x == 5}{myred}}{}}}
+  \Takeaway{For Mario Bros, layer 3 with 3 clusters gives the highest ACU}
+\end{frame}

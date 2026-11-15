@@ -1,8 +1,9 @@
 % Title frame, centered: the title on two lines in the main color, a short
-% rule, the author and the supervisors (in gray); at the bottom, a thin gray
-% rule and the logos. Everything is placed on the page (a beamer 16:9 page is
+% rule, the author and the supervisors (in gray); at the bottom, the logos,
+% centered on the page, with heights chosen so that they look the same size
+% (the INSA logo, much wider, is a little lower). Everything is placed on the page (a beamer 16:9 page is
 % 160 mm x 90 mm).
-\newcommand{\TitleLogo}[2]{\includegraphics[height=#1]{figures/logos/#2}}
+\newcommand{\TitleLogo}[2]{\raisebox{-0.5\height}{\includegraphics[height=#1]{figures/logos/#2}}}
 
 {
 \setbeamertemplate{footline}{}
@@ -19,11 +20,11 @@
       at ($(author.south) + (0, -4mm)$)
       {Supervisor: Laurent Vercouter \qquad Co-supervisor: Nicolas Delestre};
 
-    % Logos, below a thin rule
-    \draw[black!15, line width=0.4pt]
-      ($(current page.south west) + (12mm, 17mm)$) -- ($(current page.south east) + (-12mm, 17mm)$);
-    \node[inner sep=0pt] at ($(current page.south) + (0, 9mm)$)
-      {\TitleLogo{0.6cm}{logo_INSA_Rouen_Normandie.png}\hspace{1.5cm}\TitleLogo{0.85cm}{logo_LITIS.png}};
+    % Logos, centered vertically on the same line
+    \node[inner sep=0pt] at ($(current page.south) + (0, 11mm)$)
+      {\TitleLogo{0.95cm}{logo_Normandie_Universite.png}\hspace{1.3cm}%
+       \TitleLogo{0.65cm}{logo_INSA_Rouen_Normandie.png}\hspace{1.3cm}%
+       \TitleLogo{0.85cm}{logo_LITIS.png}};
   \end{tikzpicture}
 \end{frame}
 }

@@ -1,39 +1,95 @@
-% Trends and plot styles of the experiment frames (frames/experiments/), shared
-% by the main frames and the Mario Bros bonus frames. Defined here so that each
+% Plot styles and macros of the experiment frames (frames/experiments/), shared
+% by the main frames and the Mario Bros bonus frame. Defined here so that each
 % of these frames compiles even when the others are commented out in main.tex.
+% The data are written by scripts/experiments_data.py in figures/experiments/.
 
-% Linear trends of the six environments: \TrendCU, \TrendAS, \TrendACU (depth)
-% and \ClustersTrendCU, \ClustersTrendAS, \ClustersTrendACU (number of clusters).
-\input{figures/experiments/curves_depth_trends.tex}
-\input{figures/experiments/curves_clusters_trends.tex}
-
-% Curves of the six environments (in gray) and their trend (in blue).
 \pgfplotsset{
-  experiment curves/.style={
-    width=4.6cm, height=4.2cm,
+  % One row of three plots (CU, AS, ACU)
+  experiment row/.style={
+    width=6cm, height=3.8cm,
     axis lines=left, grid=major, grid style={black!10},
-    tick label style={font=\scriptsize}, label style={font=\small},
-    title style={font=\small, yshift=-1mm},
-    unbounded coords=jump,
+    tick label style={font=\small}, label style={font=\large},
+    title style={font=\Large},
+    ytick={0, 0.5, 1}, unbounded coords=jump,
   },
-  environment curve/.style={black!30, line width=0.6pt, mark=none},
+  % The mean of the six environments in blue, with the standard deviation
+  % around it
   summary curve/.style={accent, line width=2pt, mark=none},
-}
-
-% Curves of one detailed environment (Space Invaders, Mario Bros): mean across
-% K with its standard deviation, the trend of the six environments dashed, the
-% selected layer shaded.
-\pgfplotsset{
-  detailed environment curve/.style={accent, line width=1.5pt, mark=*, mark size=1.2pt},
+  summary spread/.style={accent!15},
+  % One detailed environment (Space Invaders, Mario Bros): in blue, with the
+  % standard deviation across K for the layers
+  detailed environment curve/.style={accent, line width=1.5pt, mark=*, mark size=1.5pt},
   detailed environment spread/.style={accent!15},
-  reference trend/.style={black!45, dashed, line width=0.8pt},
-}
-\tikzset{selected layer/.style={fill=accent!8}}
-
-% Circled values of K: detailed partitions={<condition on x>}.
-\pgfplotsset{
-  detailed partitions/.style={
-    only marks, mark=o, mark size=3pt, accent, line width=0.9pt,
+  % Circled chosen values (the layer, then K), each in its color:
+  % detailed partitions={<condition on x>}{<color>}
+  detailed partitions/.style 2 args={
+    only marks, mark=o, mark size=4pt, #2, line width=1.5pt,
     x filter/.expression={(#1) ? x : nan},
   },
+}
+
+% Lower bound of the vertical axis of each metric (the ACU can be negative).
+\def\MetricMinimumcu{0}
+\def\MetricMinimumas{0}
+\def\MetricMinimumacu{-0.2}
+
+% A band between y - std and y + std of a table, behind the curves.
+% Usage: \SpreadBand{style}{file}{column}{std column}.
+\newcommand{\SpreadBand}[4]{%
+  \addplot[name path=upper, draw=none, forget plot] table[x=x, y expr=\thisrow{#3}+\thisrow{#4}] {#2};
+  \addplot[name path=lower, draw=none, forget plot] table[x=x, y expr=\thisrow{#3}-\thisrow{#4}] {#2};
+  \addplot[#1, forget plot] fill between[of=upper and lower];
+}
+
+% Mean and standard deviation of one metric over the six environments, in a
+% groupplot.
+% Usage: \SixEnvironmentsPlot{depth|clusters}{cu|as|acu}{axis options}.
+\newcommand{\SixEnvironmentsPlot}[3]{%
+  \nextgroupplot[ymin=\csname MetricMinimum#2\endcsname, ymax=1, current row, #3]
+  \SpreadBand{summary spread}{figures/experiments/curves_#1_#2.data}{mean}{std}
+  \addplot[summary curve] table[x=x, y=mean] {figures/experiments/curves_#1_#2.data};
+}
+
+% Plot of one metric of a detailed environment as a function of the layer: the
+% mean across K with its standard deviation. The last argument circles the
+% chosen values, with \Chosen{<condition on x>}{<color>} for each of them.
+% Usage: \DetailedDepthPlot{environment}{cu|as|acu}{\Chosen{x == 4}{black}}{axis options}.
+\newcommand{\DetailedDepthPlot}[4]{%
+  \nextgroupplot[ymin=\csname MetricMinimum#2\endcsname, ymax=1, current row, #4]
+  \SpreadBand{detailed environment spread}{figures/experiments/#1_depth.data}{#2}{#2_std}
+  \addplot[detailed environment curve] table[x=x, y=#2] {figures/experiments/#1_depth.data};
+  \def\Chosen##1##2{\addplot[detailed partitions={##1}{##2}] table[x=x, y=#2] {figures/experiments/#1_depth.data};}%
+  #3
+}
+
+% Plot of one metric of a detailed environment as a function of K, at its
+% chosen layer, with the chosen values of K circled as above.
+% Usage: \DetailedClustersPlot{environment}{cu|as|acu}{\Chosen{x == 4}{myred}}{axis options}.
+\newcommand{\DetailedClustersPlot}[4]{%
+  \nextgroupplot[ymin=\csname MetricMinimum#2\endcsname, ymax=1, current row, #4]
+  \addplot[detailed environment curve] table[x=x, y=#2] {figures/experiments/#1_clusters.data};
+  \def\Chosen##1##2{\addplot[detailed partitions={##1}{##2}] table[x=x, y=#2] {figures/experiments/#1_clusters.data};}%
+  #3
+}
+
+% Two rows of plots (CU, AS, ACU), as a function of the layer and of the number
+% of clusters, in one 3 x 2 group. The x options of each row are given as a
+% style.
+% Usage: \ExperimentRows{x options of row 1}{plots of row 1}{x options of row 2}{plots of row 2}.
+% (The options of the current row are kept in a global macro: each plot of a
+% group is a TeX group, which would forget a local setting.)
+\def\CurrentRowOptions{}
+\pgfplotsset{
+  current row/.code={\expandafter\pgfplotsset\expandafter{\CurrentRowOptions}},
+}
+\newcommand{\ExperimentRows}[4]{%
+  \begin{tikzpicture}
+    \begin{groupplot}[experiment row,
+        group style={group size=3 by 2, horizontal sep=1.4cm, vertical sep=1.6cm}]
+      \gdef\CurrentRowOptions{#1}%
+      #2
+      \gdef\CurrentRowOptions{#3}%
+      #4
+    \end{groupplot}
+  \end{tikzpicture}%
 }
