@@ -1,13 +1,31 @@
 % The two approaches to explainability (manuscript, Section "Explainable
 % Artificial Intelligence"): substitutive explainability replaces the network
 % (crossed out) with an interpretable model, intrinsic explainability examines
-% the network itself (magnifying glass). Each approach is illustrated on the
-% next frames. This distinction comes from the taxonomy of the thesis, whose
-% publications are given on the previous frame.
+% the network itself (magnifying glass). This distinction comes from the
+% taxonomy of the thesis, whose publication is given on the previous frame.
+% The frame is shown twice (see main.tex): first with the substitutive approach
+% in full color and the intrinsic one grayed out, before the substitutive
+% example; then the other way round, before the intrinsic example. An approach
+% is grayed out by a gray fill in the "saturation" blend mode (it removes the
+% colors), then a white veil (it lightens it).
 % Size of the two figures, as a fraction of the body zone (1: as large as
 % possible); everything is scaled together.
 \def\ApproachesScale{0.85}
+% Opacity of the white veil over the grayed out approach.
+\def\ApproachesVeil{0.6}
+% Grays out the zone of an approach, from corner #2 to corner #3, when #1 is
+% not 0. The zone is an overlay, so that the figure does not move between the
+% two frames.
+\newcommand{\ApproachesGray}[3]{%
+  \ifdim#1pt>0pt
+    \fill[overlay, gray, blend mode=saturation] #2 rectangle #3;
+    \fill[overlay, white, opacity=#1] #2 rectangle #3;
+  \fi
+}
 
+% Usage: \ApproachesFrame{veil over substitutive}{veil over intrinsic}{takeaway},
+% each veil being 0 (full color) or \ApproachesVeil (grayed out).
+\newcommand{\ApproachesFrame}[3]{%
 \begin{frame}{Two approaches to explainability}
   \centering
   \Body[\ApproachesScale]{%
@@ -18,6 +36,7 @@
       \node[font=\large] at (2.25, 2.0) {Substitutive};
       \draw[myred, line width=4pt, line cap=round] (0.8, 1.35) -- (3.7, -1.35);
       \draw[myred, line width=4pt, line cap=round] (0.8, -1.35) -- (3.7, 1.35);
+      \ApproachesGray{#1}{(-0.4, -1.8)}{(4.7, 2.5)}
     \end{scope}
 
     % Intrinsic: the network itself is examined
@@ -25,8 +44,10 @@
       \ActivatedNetwork{intrinsic}{11}{4,5,5,3}
       \node[font=\large] at (2.25, 2.0) {Intrinsic};
       \MagnifyingGlass{(2.25, 0)}{1.05cm}
+      \ApproachesGray{#2}{(-0.3, -2.4)}{(5.2, 2.5)}
     \end{scope}
   \end{tikzpicture}%
   }
-  \Takeaway{Either replace the network, or examine it from the inside}
+  \Takeaway{#3}
 \end{frame}
+}

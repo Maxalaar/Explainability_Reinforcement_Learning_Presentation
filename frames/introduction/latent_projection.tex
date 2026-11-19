@@ -10,7 +10,8 @@
 % Same look as the policy network frames: dashed boxes with rounded corners,
 % labels above them, big double arrows, and three colors: the observations in
 % observationColor (blue), the policy and its representations in policyColor
-% (red), the latent space in mygreen, the third color, in place of the action.
+% (red), the latent space in mygreen, the third color, in place of the action;
+% the arrows in black, and the output layer of the policy grayed out.
 \begin{frame}{From observations to the latent space}
   \centering
   \Body{%
@@ -35,6 +36,13 @@
       \node[fill=policyColor!10, rounded corners=1.5mm, inner sep=1.5mm,
         fit=(policy-3-1)(policy-3-5)] (layer) {};
     \end{scope}
+    % The output layer (the actions) is grayed out: only the hidden layer is
+    % used here. Same graying as the "Two approaches to explainability" frame:
+    % a gray fill that removes the colors, then a white veil that lightens it.
+    \path (layer.east |- layer.north) coordinate (gray top left)
+      ($(policy-4-1.east |- layer.south) + (0.1, 0)$) coordinate (gray bottom right);
+    \fill[gray, blend mode=saturation] (gray top left) rectangle (gray bottom right);
+    \fill[white, opacity=0.6] (gray top left) rectangle (gray bottom right);
     \node[part box=policyColor, inner xsep=0.3cm, inner ysep=0pt,
       fit=(policy-1-1.west |- top)(policy-4-1.east |- bottom)] (policy) {};
     \node[part label=policyColor, font=\large] at ($(policy.north) + (0, 0.3)$)
@@ -55,8 +63,8 @@
 
     % Arrows
     % (thinner than on the policy network frames, since this figure is enlarged)
-    \draw[big arrow=observationColor, double distance=3pt, line width=0.8pt] (observations.east) -- (policy.west);
-    \draw[big arrow=mygreen, double distance=3pt, line width=0.8pt] (policy.east) -- (latent.west);
+    \draw[big arrow=black, double distance=3pt, line width=0.8pt] (observations.east) -- (policy.west);
+    \draw[big arrow=black, double distance=3pt, line width=0.8pt] (policy.east) -- (latent.west);
   \end{tikzpicture}%
   }
   \Takeaway{The representations of many observations form the latent space}

@@ -6,14 +6,37 @@
 % metrics" frame: (1) the same clusters across surrogate policies, Clustering
 % Universality (mygreen); (2) not a copy of a trivial baseline (the
 % observation, the action, the architecture), Abstraction Score (myblue);
-% (3) the choice of the layer and of the number of clusters, Adjusted
-% Clustering Universality (myred).
+% (3) both at once, Adjusted Clustering Universality (myred), computed from the
+% two previous metrics (ACU = CU - (1 - AS)): its icon chains the icons of
+% the first two cards, cluster = cluster, different from the baselines.
 % The cards appear one by one (three steps); the takeaway on the last one.
-% Cluster of six dots in a dashed circle. Usage: \DotCluster{x}{y}{color}.
-\newcommand{\DotCluster}[3]{%
-  \draw[#3, dashed, thick, fill=white] (#1, #2) circle (0.6);
+% Cluster of six dots in a dashed circle.
+% Usage: \DotCluster[size of the dots]{x}{y}{color} (4pt by default).
+\newcommand{\DotCluster}[4][4pt]{%
+  \draw[#4, dashed, thick, fill=white] (#2, #3) circle (0.6);
   \foreach \dx/\dy in {-0.25/0.15, 0.05/0.3, 0.28/0.05, -0.05/-0.1, -0.28/-0.25, 0.15/-0.3}
-    \node[circle, fill=#3, inner sep=0pt, minimum size=4pt] at (#1 + \dx, #2 + \dy) {};
+    \node[circle, fill=#4, inner sep=0pt, minimum size=#1] at (#2 + \dx, #3 + \dy) {};
+}
+
+% The three trivial baselines, stacked: the observation (a small screen), the
+% action (an arrow) and the architecture (a small network), between x = -1.85
+% and x = -1.15. Usage: \BaselineIcons{color}, in a shifted scope.
+\newcommand{\BaselineIcons}[1]{%
+  % Observation: a small screen
+  \draw[#1, thick, fill=white] (-1.85, 1.5) rectangle (-1.15, 2.0);
+  \foreach \x in {-1.65, -1.5, -1.35}
+    \node[circle, fill=#1, inner sep=0pt, minimum size=2.5pt] at (\x, 1.85) {};
+  \draw[#1, thick] (-1.65, 1.62) -- (-1.35, 1.62);
+  % Action: an arrow
+  \draw[#1, line width=2pt, -{Stealth[length=2.5mm]}] (-1.85, 1.0) -- (-1.15, 1.0);
+  % Architecture: a small network
+  \foreach \x in {-1.8, -1.2}
+    \foreach \y in {0.15, 0.45}
+      \node[circle, draw=#1, thick, fill=white, inner sep=0pt,
+        minimum size=0.2cm] at (\x, \y) {};
+  \foreach \y in {0.15, 0.45}
+    \foreach \z in {0.15, 0.45}
+      \draw[#1] (-1.7, \y) -- (-1.3, \z);
 }
 
 \begin{frame}{What the clusters must satisfy}
@@ -34,21 +57,7 @@
       % 2. Abstraction: not a copy of the observation, the action or the architecture
       \begin{scope}[xshift=5cm, visible on=<2->]
         \node[card=myblue] (abstraction) at (0, 0) {};
-        % Observation: a small screen
-        \draw[myblue, thick, fill=white] (-1.85, 1.5) rectangle (-1.15, 2.0);
-        \foreach \x in {-1.65, -1.5, -1.35}
-          \node[circle, fill=myblue, inner sep=0pt, minimum size=2.5pt] at (\x, 1.85) {};
-        \draw[myblue, thick] (-1.65, 1.62) -- (-1.35, 1.62);
-        % Action: an arrow
-        \draw[myblue, line width=2pt, -{Stealth[length=2.5mm]}] (-1.85, 1.0) -- (-1.15, 1.0);
-        % Architecture: a small network
-        \foreach \x in {-1.8, -1.2}
-          \foreach \y in {0.15, 0.45}
-            \node[circle, draw=myblue, thick, fill=white, inner sep=0pt,
-              minimum size=0.2cm] at (\x, \y) {};
-        \foreach \y in {0.15, 0.45}
-          \foreach \z in {0.15, 0.45}
-            \draw[myblue] (-1.7, \y) -- (-1.3, \z);
+        \BaselineIcons{myblue}
         % Not equal to the cluster
         \node[myblue, font=\Huge] at (-0.05, 1.0) {$\neq$};
         \DotCluster{1.2}{1.0}{myblue}
@@ -56,16 +65,23 @@
         \node[metric, text=myblue] at (0, -1.5) {Abstraction\\Score};
       \end{scope}
 
-      % 3. Choices: which layer, how many clusters
+      % 3. Both at once: the ACU combines the two previous metrics, a cluster
+      % equal to the cluster of another surrogate policy (1), and different
+      % from the trivial baselines (2)
       \begin{scope}[xshift=10cm, visible on=<3->]
         \node[card=myred] (choices) at (0, 0) {};
-        \foreach \x/\n in {-1.6/4, -1.0/5, -0.4/5, 0.2/3}
-          \foreach \i in {1, ..., \n}
-            \node[circle, draw=myred, thick, fill=white, inner sep=0pt,
-              minimum size=0.28cm] at (\x, {1.0 + 0.36*(\i - (\n + 1)/2)}) {};
-        \draw[myred, very thick, rounded corners=3pt] (-1.2, 0.0) rectangle (-0.8, 2.0);
-        \node[myred, font=\LARGE\bfseries] at (1.25, 1.0) {$k$};
-        \node[card label] at (0, -0.4) {Choice of the layer\\and of $k$};
+        \begin{scope}[shift={(-1.55, 1.0)}, scale=0.6, transform shape]
+          \DotCluster[6.5pt]{0}{0}{mygreen}
+        \end{scope}
+        \node[mygreen, font=\LARGE] at (-0.88, 1.0) {$=$};
+        \begin{scope}[shift={(-0.21, 1.0)}, scale=0.6, transform shape]
+          \DotCluster[6.5pt]{0}{0}{mygreen}
+        \end{scope}
+        \node[myblue, font=\LARGE] at (0.58, 1.0) {$\neq$};
+        \begin{scope}[xshift=3.1cm]
+          \BaselineIcons{myblue}
+        \end{scope}
+        \node[card label] at (0, -0.4) {Universal and\\not trivial};
         \node[metric, text=myred] at (0, -1.5) {Adjusted Clustering\\Universality};
       \end{scope}
 
