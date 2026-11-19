@@ -1,0 +1,21 @@
+% References shown in the bottom left corner of the frames (see \source in
+% setup/theme.tex), in one strict format: authors, title, venue, year.
+% The references of others are in gray (\OtherRef), my own in red (\OwnRef).
+% At most one reference per frame, and each reference on one frame only.
+\newcommand{\OtherRef}[4]{#1, \emph{#2}, #3, #4}
+\newcommand{\OwnRef}[4]{{\color{myred}\OtherRef{#1}{#2}{#3}{#4}}}
+
+% My own publications
+\newcommand{\RefCAR}{\OwnRef{Alaarabiou et al.}{Clustering Agent Representation for Explaining Reinforcement Learning Policies}{KES}{2026}}
+\newcommand{\RefTaxonomy}{\OwnRef{Alaarabiou et al.}{A Unified Taxonomy for Explainability in Reinforcement Learning}{KES}{2026}}
+
+% Others
+\newcommand{\RefSuttonBarto}{\OtherRef{Sutton \& Barto}{Reinforcement Learning: An Introduction}{MIT Press}{2018}}
+\newcommand{\RefDQN}{\OtherRef{Mnih et al.}{Playing Atari with Deep Reinforcement Learning}{NeurIPS Deep Learning Workshop}{2013}}
+\newcommand{\RefPPO}{\OtherRef{Schulman et al.}{Proximal Policy Optimization Algorithms}{arXiv}{2017}}
+\newcommand{\RefSieusahai}{\OtherRef{Sieusahai \& Guzdial}{Explaining Deep Reinforcement Learning Agents in the Atari Domain through a Surrogate Model}{AIIDE}{2021}}
+\newcommand{\RefGreydanus}{\OtherRef{Greydanus et al.}{Visualizing and Understanding Atari Agents}{ICML}{2018}}
+\newcommand{\RefBereska}{\OtherRef{Bereska \& Gavves}{Mechanistic Interpretability for AI Safety -- A Review}{TMLR}{2024}}
+\newcommand{\RefZahavy}{\OtherRef{Zahavy et al.}{Graying the Black Box: Understanding DQNs}{ICML}{2016}}
+\newcommand{\RefAmezquita}{\OtherRef{Amezquita et al.}{Orchestrating Single-Cell Analysis with Bioconductor}{Nature Methods}{2020}}
+\newcommand{\RefHubert}{\OtherRef{Hubert \& Arabie}{Comparing Partitions}{Journal of Classification}{1985}}

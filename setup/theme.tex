@@ -45,11 +45,12 @@
 }
 \makeatother
 
-% Source of an external figure or video, in the bottom left corner.
+% Reference of a frame (one at most), in the bottom left corner; a long one
+% wraps before the footline. The references are defined in setup/references.tex.
 \newcommand{\source}[1]{%
   \begin{tikzpicture}[remember picture, overlay]
-    \node[anchor=south west, font=\tiny, text=black!50]
-      at ($(current page.south west) + (3mm, 1.8mm)$) {#1};
+    \node[anchor=south west, font={\tiny\linespread{0.9}\selectfont\hyphenpenalty=10000\exhyphenpenalty=10000}, text=black!50, align=left, text width=11.6cm, inner sep=0pt]
+      at ($(current page.south west) + (3mm, 1.2mm)$) {#1};
   \end{tikzpicture}%
 }
 

@@ -2,6 +2,7 @@
 % the body zone (setup/theme.tex), with the height of the zone. It is not put
 % in \Body, since scaling an embedded movie may break its display.
 \begin{frame}{An AI playing Space Invaders}
+  \source{\RefDQN}
   \pgfmathsetlengthmacro{\AtariVideoHeight}{\BodyHeight}%
   \pgfmathsetlengthmacro{\AtariVideoWidth}{\AtariVideoHeight * 4.57 / 6}%
   \begin{tikzpicture}[remember picture, overlay]

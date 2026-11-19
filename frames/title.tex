@@ -1,4 +1,4 @@
-% Title frame, centered: the title on two lines in the main color, a short
+% Title frame, centered (with a discreet AI note in the bottom left corner): the title on two lines in the main color, a short
 % rule, the author and the supervisors (in gray); at the bottom, the logos,
 % centered on the page, with heights chosen so that they look the same size
 % (the INSA logo, much wider, is a little lower). Everything is placed on the page (a beamer 16:9 page is
@@ -22,9 +22,14 @@
 
     % Logos, centered vertically on the same line
     \node[inner sep=0pt] at ($(current page.south) + (0, 11mm)$)
-      {\TitleLogo{0.95cm}{logo_Normandie_Universite.png}\hspace{1.3cm}%
+      {\TitleLogo{0.85cm}{logo_Universite_Rouen_Normandie.png}\hspace{1.3cm}%
        \TitleLogo{0.65cm}{logo_INSA_Rouen_Normandie.png}\hspace{1.3cm}%
        \TitleLogo{0.85cm}{logo_LITIS.png}};
+
+    % Discreet note, bottom left: the slides were made with the help of an AI
+    \node[anchor=south west, inner sep=0pt, font=\tiny, text=black!40]
+      at ($(current page.south west) + (3mm, 1.8mm)$)
+      {Slides made with the help of an AI (Claude)};
   \end{tikzpicture}
 \end{frame}
 }
