@@ -15,9 +15,10 @@
 
       % The policy, drawn as on the frame "From observations to the latent
       % space": the hidden layer whose representation is analyzed highlighted
-      % in light red, the output layer grayed out, a box of fixed height.
-      \coordinate (top) at (0, -2.1);
-      \coordinate (bottom) at (0, -5.9);
+      % in light red, the output layer grayed out. No box around the three
+      % figures: their names are in black below them, at the same height.
+      \coordinate (top) at (0, -2.5);
+      \coordinate (bottom) at (0, -5.5);
       \begin{scope}[shift={(-8.25, -4.0)}]
         \ActivatedNetwork{net}{11}{4,5,5,3}
       \end{scope}
@@ -29,10 +30,9 @@
         ($(net-4-1.east |- layer.south) + (0.1, 0)$) coordinate (gray bottom right);
       \fill[gray, blend mode=saturation] (gray top left) rectangle (gray bottom right);
       \fill[white, opacity=0.6] (gray top left) rectangle (gray bottom right);
-      \node[part box=policyColor, inner xsep=0.3cm, inner ysep=0pt,
+      \node[inner xsep=0.3cm, inner ysep=0pt,
         fit=(net-1-1.west |- top)(net-4-1.east |- bottom)] (policy) {};
-      \node[part label=policyColor, font=\large] at ($(policy.north) + (0, 0.3)$)
-        {Policy \scalebox{1.4}{$\pi$}};
+      \node[font=\large, anchor=north] at (policy.south) {Policy \scalebox{1.4}{$\pi$}};
 
       % Superposition, at the center of the frame
       \begin{axis}[
@@ -48,16 +48,14 @@
         \plotPoints[color=colorB, mark=square*]{figures/latent_space_analysis/sae_right_b.data}
         \plotPoints[color=colorC, size=2pt, mark=triangle*]{figures/latent_space_analysis/sae_right_c.data}
       \end{axis}
-      \node[draw=accent, dashed, very thick, rounded corners=0.3cm,
-        minimum width=3.6cm, minimum height=3.8cm] (superposition) at (0, -4.0) {};
-      \node[part label=accent, font=\large] at ($(superposition.north) + (0, 0.3)$) {Superposition};
+      \node[minimum width=3.6cm, minimum height=3cm] (superposition) at (0, -4.0) {};
+      \node[font=\large, anchor=north] at (superposition.south) {Superposition};
 
       % The metrics of CAR
-      \node[draw=black!70, very thick, rounded corners=0.3cm, align=center,
-        minimum width=3.6cm, minimum height=3.8cm] (metrics) at (6.0, -4.0)
+      \node[align=center, minimum width=3.6cm, minimum height=3cm] (metrics) at (6.0, -4.0)
         {{\huge\bfseries CAR}\\[2mm]
          {\large $\CU$, $\AS$, $\ACU$}};
-      \node[part label=black, font=\large] at ($(metrics.north) + (0, 0.3)$) {Metrics};
+      \node[font=\large, anchor=north] at (metrics.south) {Metrics};
 
       \draw[big arrow=black] ($(policy.east) + (0.2, 0)$) -- ($(superposition.west) + (-0.2, 0)$);
       \draw[big arrow=black] ($(superposition.east) + (0.2, 0)$) -- ($(metrics.west) + (-0.2, 0)$);
