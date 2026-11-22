@@ -1,0 +1,67 @@
+% Third limitation of CAR (manuscript, Sections "Limitations" and
+% "Perspectives"): CAR tests one hypothesis on the structure of the latent
+% space, clustering. Perspective: apply the same approach to other hypotheses,
+% such as superposition (the methods of the frame "Four ways to analyze the
+% latent space"). Below the row, the same chain as CAR with superposition in
+% place of clustering: the policy, a big arrow to its latent space analyzed
+% under the superposition hypothesis (the panel of the frame "Four ways to
+% analyze the latent space", at the center of the frame), and a big arrow to
+% the metrics of CAR (CU, AS and ACU).
+\begin{frame}{Limitations and perspectives}
+  \centering
+  \Body{
+    \begin{tikzpicture}
+      \LimitationRow{3}{Only one hypothesis\\on the latent space, clustering}{Apply the same approach to other\\hypotheses, such as superposition}
+
+      % The policy, drawn as on the frame "From observations to the latent
+      % space": the hidden layer whose representation is analyzed highlighted
+      % in light red, the output layer grayed out, a box of fixed height.
+      \coordinate (top) at (0, -2.1);
+      \coordinate (bottom) at (0, -5.9);
+      \begin{scope}[shift={(-8.25, -4.0)}]
+        \ActivatedNetwork{net}{11}{4,5,5,3}
+      \end{scope}
+      \begin{scope}[on background layer]
+        \node[fill=policyColor!10, rounded corners=1.5mm, inner sep=1.5mm,
+          fit=(net-3-1)(net-3-5)] (layer) {};
+      \end{scope}
+      \path (layer.east |- layer.north) coordinate (gray top left)
+        ($(net-4-1.east |- layer.south) + (0.1, 0)$) coordinate (gray bottom right);
+      \fill[gray, blend mode=saturation] (gray top left) rectangle (gray bottom right);
+      \fill[white, opacity=0.6] (gray top left) rectangle (gray bottom right);
+      \node[part box=policyColor, inner xsep=0.3cm, inner ysep=0pt,
+        fit=(net-1-1.west |- top)(net-4-1.east |- bottom)] (policy) {};
+      \node[part label=policyColor, font=\large] at ($(policy.north) + (0, 0.3)$)
+        {Policy \scalebox{1.4}{$\pi$}};
+
+      % Superposition, at the center of the frame
+      \begin{axis}[
+        name=axisSAE, at={(0cm, -4.0cm)}, anchor=center,
+        width=4cm, height=4cm,
+        xmin=-8.5, xmax=8.5, ymin=-6, ymax=9,
+        axis lines=none, ticks=none, clip=true,
+      ]
+        \draw[colorA, thick, -{Stealth[length=5pt,width=4pt]}] (axis cs:0,0) -- (axis cs:0,7);
+        \draw[colorB, thick, -{Stealth[length=5pt,width=4pt]}] (axis cs:0,0) -- (axis cs:-6.062,-3.5);
+        \draw[colorC, thick, -{Stealth[length=5pt,width=4pt]}] (axis cs:0,0) -- (axis cs:6.062,-3.5);
+        \plotPoints[color=colorA, mark=*]{figures/latent_space_analysis/sae_right_a.data}
+        \plotPoints[color=colorB, mark=square*]{figures/latent_space_analysis/sae_right_b.data}
+        \plotPoints[color=colorC, size=2pt, mark=triangle*]{figures/latent_space_analysis/sae_right_c.data}
+      \end{axis}
+      \node[draw=accent, dashed, very thick, rounded corners=0.3cm,
+        minimum width=3.6cm, minimum height=3.8cm] (superposition) at (0, -4.0) {};
+      \node[part label=accent, font=\large] at ($(superposition.north) + (0, 0.3)$) {Superposition};
+
+      % The metrics of CAR
+      \node[draw=black!70, very thick, rounded corners=0.3cm, align=center,
+        minimum width=3.6cm, minimum height=3.8cm] (metrics) at (6.0, -4.0)
+        {{\huge\bfseries CAR}\\[2mm]
+         {\large $\CU$, $\AS$, $\ACU$}};
+      \node[part label=black, font=\large] at ($(metrics.north) + (0, 0.3)$) {Metrics};
+
+      \draw[big arrow=black] ($(policy.east) + (0.2, 0)$) -- ($(superposition.west) + (-0.2, 0)$);
+      \draw[big arrow=black] ($(superposition.east) + (0.2, 0)$) -- ($(metrics.west) + (-0.2, 0)$);
+    \end{tikzpicture}
+  }
+  \Takeaway{The metrics of CAR could test other hypotheses on the latent space}
+\end{frame}

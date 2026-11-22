@@ -39,7 +39,7 @@
         \end{scope}
         \begin{scope}[on background layer]
           \node[fill=policyColor!10, rounded corners=1.5mm, inner sep=1.5mm,
-            fit=(model\model-3-1)(model\model-3-5)] {};
+            fit=(model\model-3-1)(model\model-3-5)] (layer \model) {};
         \end{scope}
         % Same input (the same observation) and same output (the same action)
         % in both models: their input and output neurons are drawn again over
@@ -50,6 +50,12 @@
         \foreach \activation [count=\i] in {15, 90, 25}
           \node[circle, draw, thick, minimum size=7pt, inner sep=0pt, fill=accent!\activation]
             at (model\model-4-\i) {};
+        % The output layer is grayed out, as on the frame "From observations to
+        % the latent space": only the highlighted hidden layer is studied.
+        \path (layer \model.east |- layer \model.north) coordinate (gray top left)
+          ($(model\model-4-1.east |- layer \model.south) + (0.1, 0)$) coordinate (gray bottom right);
+        \fill[gray, blend mode=saturation] (gray top left) rectangle (gray bottom right);
+        \fill[white, opacity=0.6] (gray top left) rectangle (gray bottom right);
         \node[part box=policyColor, inner xsep=0.3cm, inner ysep=0.35cm,
           fit=(model\model-1-1)(model\model-2-1)(model\model-2-5)(model\model-4-1)] (model box \model) {};
         \node[part label=policyColor, font=\large] at ($(model box \model.north) + (0, 0.3)$) {Model \model};

@@ -1,0 +1,30 @@
+% Opens part 3 and answers the previous frame (car_purpose.tex): the two
+% choices of a latent space analysis, the layer and the number of clusters k,
+% are made by CAR with objective metrics (in the experiments, the layer with
+% the highest average ACU is selected, then the number of clusters). Only the
+% answer is given here; how CAR works is shown by the frame "Clustering Agent
+% Representation" (car_overview.tex), after the hypothesis it relies on.
+% Left: the two questions, in the dashed boxes and colors of the previous frame
+% (policyColor for the layer, mygreen for the clusters). A big arrow leads to
+% CAR and its objective metrics.
+
+\begin{frame}{CAR gives objective metrics for these choices}
+  \centering
+  \Body{
+    \begin{tikzpicture}
+      % The two questions of the previous frame
+      \node[part box=policyColor, minimum width=6.2cm, minimum height=1.3cm,
+        text=policyColor, font=\LARGE] (layer) at (0, 1) {Which layer?};
+      \node[part box=mygreen, minimum width=6.2cm, minimum height=1.3cm,
+        text=mygreen, font=\LARGE] (clusters) at (0, -1) {How many clusters?};
+
+      % CAR answers both, with objective metrics
+      \node[align=center, inner sep=0.2cm, anchor=west]
+        (car) at (5.8, 0)
+        {{\huge\bfseries CAR}\\[2mm]
+         {\large Objective metrics}};
+      \draw[big arrow=black] ($(layer.east)!0.5!(clusters.east) + (0.3, 0)$) -- (car.west);
+    \end{tikzpicture}
+  }
+  \Takeaway{CAR chooses the layer and the number of clusters with objective metrics}
+\end{frame}

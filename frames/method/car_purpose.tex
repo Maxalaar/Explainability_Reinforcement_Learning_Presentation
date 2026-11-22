@@ -4,15 +4,15 @@
 % layer whose representations are analyzed, and the number of clusters k (a
 % hyperparameter of the clustering algorithm). In the previous frame both were
 % chosen by hand and the clusters judged by eye ("the visual inspection of a
-% single surrogate policy does not provide an objective criterion"). CAR
-% answers both choices with objective metrics: in the experiments, the layer
-% with the highest average ACU is selected, then the number of clusters.
+% single surrogate policy does not provide an objective criterion"). This
+% frame states only the problem: done by hand, these choices do not scale (every
+% layer, every k, every agent, every game, said orally), so objective metrics are needed.
+% The answer, CAR, is given by the next frame (car_answer.tex), which opens part 3.
 % Left: the policy network, its two hidden layers in dashed boxes, each with a
 % question mark (in policyColor, the color of the policy). Middle: the same
 % point cloud (the clusters A, B and C of the latent space frames) clustered
-% with k = 2 and k = 3 (in mygreen, the color of the latent space). Both choices
-% are marked "by hand" below them; a big arrow leads to CAR, which gives them
-% with objective metrics.
+% with k = 2 and k = 3 (in mygreen, the color of the latent space). A big arrow leads to the scale of the
+% problem: too many choices to check manually.
 
 % (Styles defined outside the frame: a # in a frame body breaks beamer.)
 \tikzset{
@@ -64,18 +64,13 @@
         fit=(k2.west |- top)(k3.east |- bottom)] (clusters) {};
       \node[zone label=mygreen] at ($(clusters.north) + (0, 0.3)$) {How many clusters?};
 
-      % Today, both are chosen by hand
-      \draw[decorate, decoration={brace, mirror, amplitude=8pt}, line width=1pt, black!85]
-        ($(layers.south west) + (0, -0.2)$) -- ($(clusters.south east) + (0, -0.2)$)
-        node[midway, below=11pt, text=black!85, font=\large] {Chosen by hand, judged by eye};
-
-      % CAR gives both, with objective metrics
+      % By hand, it does not scale: too many choices to check manually
       \node[align=center, inner sep=0.2cm, anchor=west]
-        (car) at ($(clusters.east) + (1.6, 0)$)
-        {{\huge\bfseries CAR}\\[2mm]
-         {\large Objective metrics}};
-      \draw[big arrow=black] (clusters.east) -- (car.west);
+        (scale) at ($(clusters.east) + (1.6, 0)$)
+        {{\Large\bfseries\color{myred} Too many}\\[1mm]
+         {\Large\bfseries\color{myred} to check manually}};
+      \draw[big arrow=black] (clusters.east) -- (scale.west);
     \end{tikzpicture}
   }
-  \Takeaway{CAR chooses the layer and the number of clusters with objective metrics}
+  \Takeaway{Choosing by hand does not scale, so we need objective metrics}
 \end{frame}

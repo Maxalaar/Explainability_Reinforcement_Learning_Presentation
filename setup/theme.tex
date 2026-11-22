@@ -69,23 +69,24 @@
 }
 
 % Outline of the presentation: one line per part, a number in a circle and
-% the name of the part, all in black. It is shown once, after the
+% the name of the part, in the color of the part (mygreen for the background
+% parts 1-2, myred for the method and experiments 3-4, myblue for the conclusion). It is shown once, after the
 % introduction; the footline then shows the current part (see \StartPart).
 \newcommand{\OutlineParts}{%
-  1/Deep Reinforcement Learning,
-  2/Explainable Reinforcement Learning,
-  3/Clustering Agent Representation,
-  4/Experiments,
-  5/Conclusion%
+  1/Deep Reinforcement Learning/mygreen,
+  2/Explainable Reinforcement Learning/mygreen,
+  3/Clustering Agent Representation/myred,
+  4/Experiments/myred,
+  5/Conclusion/myblue%
 }
 \newcommand{\OutlineFrame}{%
   \begin{frame}{Outline}
     \Body[0.9]{%
       \begin{tikzpicture}
-        \foreach \partnumber/\partname in \OutlineParts {
-          \node[circle, draw, very thick, minimum size=0.9cm, font=\Large]
+        \foreach \partnumber/\partname/\partcolor in \OutlineParts {
+          \node[circle, draw, very thick, minimum size=0.9cm, font=\Large, text=\partcolor, draw=\partcolor]
             (number) at (0, -1.1*\partnumber) {\partnumber};
-          \node[anchor=west, font=\Large]
+          \node[anchor=west, font=\Large, text=\partcolor]
             at ($(number.east) + (0.4, 0)$) {\partname};
         }
       \end{tikzpicture}%

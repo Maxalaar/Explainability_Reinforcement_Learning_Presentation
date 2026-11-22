@@ -1,0 +1,38 @@
+% Second limitation of CAR (manuscript, Sections "Limitations" and
+% "Perspectives"): the clusters are not linked to the decisions of the agent.
+% Perspective: summarize the strategy as a graph of the transitions between
+% clusters. Below the row: the concepts A, B and C (colors and style of the
+% frame "Latent structure and concepts") as the nodes of a graph, an arrow
+% for each transition with the probability (illustrative values, which sum to
+% 100% for each node) of going from one concept to the other. The loops (a
+% concept followed by itself) are not drawn.
+\tikzset{
+  strategy concept/.style={circle, draw=#1, very thick, fill=#1!12, text=#1,
+    font=\LARGE\bfseries, minimum size=1.3cm},
+  transition/.style={-{Stealth[length=3mm, width=2.6mm]}, very thick, black!70,
+    shorten <=1mm, shorten >=1mm},
+  probability/.style={font=\large, inner sep=2pt},
+}
+\begin{frame}{Limitations and perspectives}
+  \centering
+  \Body{
+    \begin{tikzpicture}
+      \LimitationRow{2}{The clusters are not linked\\to the decisions of the agent}{Summarize the strategy as a graph\\of transitions between clusters}
+
+      % The concepts, as the nodes of the graph
+      \node[strategy concept=colorA] (A) at (0, -2.2) {A};
+      \node[strategy concept=colorB] (B) at (-3.5, -5.5) {B};
+      \node[strategy concept=colorC] (C) at (3.5, -5.5) {C};
+
+      % Transitions, with their probabilities
+      % (each pair of arrows bends apart, its labels outside the pair)
+      \draw[transition] (A) to[bend right=22] node[probability, above left] {70\%} (B);
+      \draw[transition] (B) to[bend right=22] node[probability, right] {20\%} (A);
+      \draw[transition] (A) to[bend left=22] node[probability, above right] {30\%} (C);
+      \draw[transition] (C) to[bend left=22] node[probability, left] {60\%} (A);
+      \draw[transition] (B) to[bend right=14] node[probability, below] {80\%} (C);
+      \draw[transition] (C) to[bend right=14] node[probability, above] {40\%} (B);
+    \end{tikzpicture}
+  }
+  \Takeaway{The next step is to explain the strategy of the agent from its clusters}
+\end{frame}

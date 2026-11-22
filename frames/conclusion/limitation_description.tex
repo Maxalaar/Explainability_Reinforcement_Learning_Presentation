@@ -1,0 +1,39 @@
+% First limitation of CAR (manuscript, Sections "Limitations" and
+% "Perspectives"): the meaning of each cluster is assigned by hand, by looking
+% at its observations. Perspective: describe each cluster automatically with a
+% (multimodal) LLM, a vision-language model. Below the row: a cluster of
+% Space Invaders (cluster A of the frame "Four clusters in Space Invaders",
+% two of its observations, in a dashed box), an arrow to the LLM, and the
+% textual description it writes (the description given by hand on that frame).
+% The LLM is at the center of the frame, the cluster and the description
+% symmetric on its left and right.
+\begin{frame}{Limitations and perspectives}
+  \centering
+  \Body{
+    \begin{tikzpicture}
+      \LimitationRow{1}{The meaning of each\\cluster is assigned by hand}{Describe each cluster automatically\\with an LLM}
+
+      % A cluster: two of its observations
+      \node[draw=black!70, dashed, very thick, rounded corners=0.2cm, inner sep=2mm]
+        (cluster) at (-4.9, -4.0) {%
+          \includegraphics[height=2.6cm]{figures/experiments/pictures/space_invaders/layer_4_4_clusters/cluster_3/image_1.png}\hspace{1mm}%
+          \includegraphics[height=2.6cm]{figures/experiments/pictures/space_invaders/layer_4_4_clusters/cluster_3/image_2.png}};
+      \node[font=\large, anchor=south] at (cluster.north) {Cluster};
+
+      % The LLM
+      \node[draw=accent, very thick, fill=accent!10, rounded corners=0.3cm,
+        minimum width=2.2cm, minimum height=1.5cm, font=\LARGE\bfseries, text=accent]
+        (llm) at (0, -4.0) {LLM};
+      \draw[big arrow=black] ($(cluster.east) + (0.15, 0)$) -- ($(llm.west) + (-0.15, 0)$);
+
+      % Its textual description of the cluster
+      \node[draw=black!50, thick, fill=black!4, rounded corners=0.2cm,
+        text width=3.9cm, minimum height=3.0cm, align=left, font=\large\itshape, inner sep=3mm,
+        execute at begin node={\hyphenpenalty=10000}]
+        (description) at (4.9, -4.0)
+        {``All the invaders are still there, the episode is starting''};
+      \draw[big arrow=black] ($(llm.east) + (0.15, 0)$) -- ($(description.west) + (-0.15, 0)$);
+    \end{tikzpicture}
+  }
+  \Takeaway{An LLM could describe the clusters instead of a human}
+\end{frame}

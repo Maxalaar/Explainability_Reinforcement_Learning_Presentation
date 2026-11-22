@@ -248,3 +248,31 @@
     \node[#3, inner sep=0pt, font=\tiny] at (#1 + \dx, #2 + \dy)
       {\tikz{\pgfuseplotmark{#4}}};
 }
+
+% Limitation and perspective frames of the conclusion (frames/conclusion/
+% limitation_*.tex): at the top, the limitation (gray box, with its step badge)
+% and an arrow to the perspective that answers it (accent box), symmetric about
+% x = 0, the center of the frame; the illustration of the perspective is drawn
+% below, centered on x = 0, between y = -1.6 and y = -6.3. The bounding box is
+% the same on the three frames and symmetric, so that they have the same scale,
+% the row does not move from one frame to the next, and x = 0 is the center of
+% the frame.
+% Usage, in a tikzpicture: \LimitationRow{step}{limitation}{perspective}.
+\tikzset{
+  limitation/.style={draw=black!50, thick, fill=black!4, rounded corners=0.2cm,
+    text width=6.6cm, minimum height=1.35cm, align=center, font=\large,
+    execute at begin node={\hyphenpenalty=10000}},
+  perspective/.style={draw=accent, thick, fill=accent!6, rounded corners=0.2cm,
+    text width=6.6cm, minimum height=1.35cm, align=center, font=\large,
+    execute at begin node={\hyphenpenalty=10000}},
+}
+\newcommand{\LimitationRow}[3]{%
+  \useasboundingbox (-8.6, 1.8) rectangle (8.6, -6.3);
+  \node[font=\Large, text=black!60] at (-4.6, 1.3) {Limitation};
+  \node[font=\Large, text=accent] at (4.6, 1.3) {Perspective};
+  \node[limitation] (limitation) at (-4.6, 0) {#2};
+  \node[perspective] (perspective) at (4.6, 0) {#3};
+  \draw[-{Stealth[length=3.5mm]}, line width=1.6pt, shorten <=2mm, shorten >=2mm]
+    (limitation) -- (perspective);
+  \node[step badge] at (limitation.north west) {#1};
+}
